@@ -129,6 +129,48 @@ public static class CompanionReview
         d.Perform("Read",5);
         yield return new WaitForSecondsRealtime(.36f);
         Verify(Get<PropMotion>(d,"book").root.gameObject.activeSelf,"book visible");
+        d.autonomous=false;
+        for(int k=0;k<3;k++){
+            Call(d,"ResetAll");
+            var look=d.pet.look=new PetLook();
+            int limit=k==1?-1:1;
+            PetCatalog.Preset(look,true,k*2);
+            PetCatalog.Preset(look,false,k==0?3:k==1?0:5);
+            look.modules[0].id=new[]{"dog","cat","panda"}[k];
+            look.modules[1].id=new[]{"curl","dog","none"}[k];
+            look.features[0].size=limit;look.shape[10]=limit;
+            d.pet.Apply();
+            string expected=JsonUtility.ToJson(look);
+            Call(d,"MediaLevel",3);
+            Call(d,"Hit",31,0);Call(d,"Hit",37,1);
+            Call(d,"MouseAction",1,1f,Vector2.right*10);
+            yield return new WaitForSecondsRealtime(.4f);
+            Verify(d.Mode==(M.Keyboard|M.Mouse) && d.devices[3].activeSelf,"combo "+k);
+            Call(d,"PadInput",4096|512,Vector2.one*.55f,Vector2.up,.8f,.3f);
+            yield return new WaitForSecondsRealtime(.42f);
+            Verify(d.Mode==M.Gamepad,"pad "+k);
+            Call(d,"Disconnect");
+            Call(d,"PenInput",new Vector2(.57f,.46f),.7f,true,false);
+            yield return new WaitForSecondsRealtime(.4f);
+            Verify(d.Mode==M.Tablet && JsonUtility.ToJson(d.pet.look)==expected,"pen and appearance "+k);
+            var targets=Get<Vector3[]>(d,"targets");var actual=Get<Vector3[]>(d,"palmCenter");
+            for(int side=0;side<2;side++){
+                float error=Vector3.Distance(targets[side],actual[side]);
+                Verify(error<.28f,"pen residual "+error.ToString("F3"));
+            }
+        }
+        Call(d,"ResetAll");
+        d.pet.look=new PetLook();d.pet.Apply();
+        Call(d,"Habit");
+        Verify(d.CurrentMotion!="Idle" && !d.devices[0].activeSelf,"autonomy without keyboard");
+        d.Perform("PetReaction",.3f);
+        yield return new WaitForSecondsRealtime(.55f);
+        Verify(!d.pet.HasExpression,"temporary reaction expired");
+        d.Perform("WatchVideo",5);
+        yield return new WaitForSecondsRealtime(.35f);
+        Verify(Get<PropMotion>(d,"tv").root.gameObject.activeSelf,"TV visible");
+        ScreenCapture.CaptureScreenshot(Dir+"video.png");
+        yield return new WaitForSecondsRealtime(.32f);
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode("Assets/DesktopPet/Scenes/PetCreator.unity",new LoadSceneParameters(LoadSceneMode.Single));
         yield return new WaitForSecondsRealtime(.25f);
         d=Object.FindFirstObjectByType<DesktopInputActivity>();
