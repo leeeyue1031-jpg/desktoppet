@@ -106,7 +106,9 @@ public partial class DesktopInputActivity
         float sign=right?1:-1;
         Vector3 at=Vector3.zero;
         bool use=false;
-        if(Active(M.Gamepad)){
+        if(Reading){
+            at=book.root.position+new Vector3(sign*.42f,.00f,-.02f);use=true;
+        }else if(Active(M.Gamepad)){
             var anchor=Part(2,right?"Grip_Right":"Grip_Left");
             var opposite=Part(2,right?"Grip_Left":"Grip_Right");
             if(anchor && opposite && (opposite.position-arm.position).sqrMagnitude<(anchor.position-arm.position).sqrMagnitude)anchor=opposite;
@@ -171,6 +173,6 @@ public partial class DesktopInputActivity
             nextBlink=t+UnityEngine.Random.Range(2.6f,6f);
             pet.Expression("closed",null,.11f);
         }
-        PlaceProps();Reach(0);Reach(1);
+        PlaceProps();PastimePose();Reach(0);Reach(1);
     }
 }

@@ -62,7 +62,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     void OnDisable(){
         if(motion[0]==null)return;
         Application.runInBackground=previousBackground;
-        SaveCompanion();ResetAll();ReleasePose();desktop.Dispose();if(uiFont)Destroy(uiFont);
+        SaveCompanion();ResetAll();ReleasePose();DisposeProps();desktop.Dispose();if(uiFont)Destroy(uiFont);
     }
     void ResetAll(){
         sessions.Stop((M)15);ClearInput();ReleaseAudio();
@@ -70,7 +70,8 @@ public partial class DesktopInputActivity : MonoBehaviour
         Disconnect();MediaLevel(0);mouseTravel=Vector2.zero;
         System.Array.Clear(clickEnd,0,3);System.Array.Clear(click,0,3);
         foreach(var m in motion)m?.Hide();
-        settings=false;
+        settings=false;playingVideo=false;
+        book?.Hide();tv?.Hide();
     }
     void Update(){
         RestorePose();WindowTick();
@@ -90,7 +91,7 @@ public partial class DesktopInputActivity : MonoBehaviour
         if(!tabletEnabled)sessions.Stop(M.Tablet);
         Touch();
         if(!heldPet){PenState();GamepadState();Keys();Pointer();}
-        AudioState();Life();Count();
+        AudioState();DetectPastime();Life();Count();
         motion[0].Show(Active(M.Keyboard),dt);
         motion[1].Show(Active(M.Mouse),dt);
         motion[2].Show(Active(M.Gamepad),dt);
