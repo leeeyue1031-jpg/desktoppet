@@ -58,3 +58,14 @@ Unity 6000.0.25f1c1 在原工程 Play Mode 运行。运行时程序集编译成�
 - [模拟验收原始结果](Validation/Devices/review.log) 与 [键盘](Validation/Devices/keyboard.png)、[键鼠](Validation/Devices/combo.png)、[手柄](Validation/Devices/pad.png)、[数位板](Validation/Devices/pen.png)、[帽子](Validation/Devices/hat.png)、[调色](Validation/Devices/picker.png)、[装饰](Validation/Devices/decor.png)。首轮暴露手套 FBX 100 倍坐标换算和卸载时访问销毁对象，修正后 4 组默认姿态掌心参考点残差最大 0.096 单位，通过 0.17 阈值。不是碰撞体或全参数无穿模证明。
 - 实机探针识别到支持的播放器，GSMTC 未获得播放状态，没有假定播放。未连接手柄，未验证失焦、真实压感、真实高速输入、各款播放器播放暂停、长时资源消耗或完整 Windows 发行包。Unity 授权更新网络提示未阻止执行。媒体桥编译有 System.Runtime 版本统一警告。
 - 键盘模型只有 34 个键帽，多键映射到同一帽。后台使用 Windows 当前状态采样，极短事件可能漏掉，滚轮取决于 Unity 后台投递。XInput 取首台，其他手柄取 Unity 当前设备。现有模型无独立扳机，扳机与肩键共用行程。入耳式、头带和远端笔触可能需适配极端体型。画笔降级仅在白名单前台左键时触发，不能区分画布和工具栏。
+
+## 桌面陪伴 Windows 测试版
+
+**有条件通过**。Unity 6000.0.25f1c1，Blender 4.3.2，内置管线。原始日志保留本机 Logs，完整 Unity 日志可能包含本机路径和设备信息，不进入公开仓库。仅发布模拟 Game 截图、测试结果摘录及受控的运行记录。
+
+- 编辑模式 25/25，播放模式 2/2，无跳过。套件和相机验收之后只修改了启动窗口恢复与测试开关，已重建并重跑两个独立窗口测试。小窗启动捏宠恢复到 1280×720，桌宠逻辑窗口 394×394。Windows 构建 0 警告、0 错误，压缩包校验通过。本机 Logs/EditMode-fc60901.xml、PlayMode-fc60901.xml 及同名日志。另有两个真实 Unity Play Mode 验收流程，独立于上述 NUnit 计数。运行命令入口为 CompanionReview.CommandLine、DeviceReview.CommandLine、CompanionBuild.Windows。见 [构建和套件摘要](Validation/Companion/results.txt)。
+- 动作室 [运行记录](Validation/Companion/review.log)、[运行画面](Validation/Companion/library.png)、[菜单](Validation/Companion/menu.png)、[电视](Validation/Companion/video.png)、[119 帧演示](Validation/Companion/vanilla.gif)。42 个动作逐一进入，序列化外观前后一致。对三种变体在运行时更换脸型、体型、耳尾、眼睛和身体宽度极值。用模拟设备检查键鼠与耳机、手柄抢占、断开后绘画、书本和电视显示、临时表情过期、自主动作不拿键盘、键盘中断。三组笔姿参考残差最大值从 0.193 降至 0.145。没有逐顶点碰撞检测。
+- [默认设备回归](Validation/Devices/review.log) 通过，最终默认掌心参考距离最大 0.041。音乐播放器进程能识别，GSMTC 播放状态未知时不律动。未发现可测游戏手柄，没有真机失焦或压感同步证据。该机键盘和鼠标未做真人高速输入和后台滚轮完整性测试。读书、视频的模型展示使用模拟动作，不代表真实播放器检测通过。
+- 首轮曾出现 Unity 导入增量程序集未包含新脚本、卸载场景引用已销毁的书本、D3D11 毛色函数警告和跳跃裁头。修正卸载检查、着色器和取景后再跑。首轮及中间记录在 Logs/CompanionReview.initial.log、CompanionReview.firstMoodImport.log、CompanionBuild.initialMood.log。最终检查日志为 Logs/CompanionReview.log、DeviceReview.final.log、CompanionBuild.log、PetSmoke.log、WinSmokeFinal.txt。
+- Windows 测试程序使用 --companion-smoke 跳过存档，显示真实分层窗口、庆祝和菜单后自行退出。外部 WindowFromPoint 探测稳定期透明角落穿透、中心命中。窗口样式包含置顶与不激活。未验证每一种显示比例、全屏游戏、异屏拖动、托盘每项点击、真实存档重启或全部系统焦点切换。色键边缘可能有色边。无长时 CPU、内存和 GPU 指标。
+- 本次未制作完整食物道具、精确趴卧接地、足底锁定及每项独立 Blender 动画。部分动作共用姿态。镜头演示为现有模型的 Unity 相机输出，未拍摄用户桌面内容。

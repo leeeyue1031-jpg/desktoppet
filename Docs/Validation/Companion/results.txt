@@ -1,0 +1,10 @@
+Windows x64 · Unity 6000.0.25f1c1 · Blender 4.3.2
+Runtime 004222b
+ZIP SHA256 22d35a322a0140260d50324aeca7b59e9a5730ce2d66cac4aa889aac81e8c1d4
+EditMode {'passed': '25', 'failed': '0', 'skipped': '0', 'duration': '0.5798856'}
+PlayMode {'passed': '2', 'failed': '0', 'skipped': '0', 'duration': '4.1785809'}
+COMPANION_BUILD Succeeded bytes=127265706 warnings=0 errors=0
+CREATOR_SMOKE logical=1280x720 editing=True
+COMPANION_WINDOW layered noactivate
+COMPANION_SMOKE logical=394x394 overlay=True props=Idle
+size=263x263 style=14000000 ex=8080008 cornerPass=True petHit=True

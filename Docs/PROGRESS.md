@@ -50,3 +50,5 @@ PetCreator 场景 Play 后点铅笔进入编辑，左栏看图标及中文类别
 从 feature/device-interaction 的 0009f08 创建 backup-before-desktop-companion，后续位于 feature/desktop-companion。桌面入口改为捏宠完成后右击宠物。耳机只在受支持的音乐应用运行时自动出现，或在实验室手动模拟。保留旧场景和原始 Blender 文件。
 
 核心提交按 git log 追溯。21d7f4e 代表动作，2faf0c9 窗口与托盘，d8b0dca 动态互动，9aef468 扩展轨道，36cb90c 菜单统计，087892a 书本和视频，d84bf0b 验收室和构建，e5a0190 卸载和取景修复，04856b5 多外观验收，bdd31cc 情绪计时和持笔修正。
+
+004222b 修正小窗重启捏宠尺寸，已通过 --creator-smoke 与 --companion-smoke。c09b77e 包含实录和资源来源。测试版位于 Builds/Companion，已校验的本地压缩包为 Builds/DesktopPet-Win64.zip，未将编译包加入公开源码。
