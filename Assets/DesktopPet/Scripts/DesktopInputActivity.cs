@@ -34,9 +34,18 @@ public partial class DesktopInputActivity : MonoBehaviour
     partial void InitPose();
     partial void ReleasePose();
     bool listening, wear, buds;
-    public static bool Smoke=>System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--companion-smoke")>=0;
+    public static readonly bool Smoke=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--companion-smoke")>=0;
+    public static readonly bool CheckCreator=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--creator-smoke")>=0;
     System.Collections.IEnumerator Start(){
-        if(!creator || lab || !Smoke)yield break;
+        if(!creator || lab)yield break;
+        if(CheckCreator){
+            simulate=true;
+            yield return new WaitForSecondsRealtime(2f);
+            Debug.Log($"CREATOR_SMOKE logical={Screen.width}x{Screen.height} editing={creator.editing}");
+            Application.Quit(creator.editing && Screen.width>=900 && Screen.height>=480?0:1);
+            yield break;
+        }
+        if(!Smoke)yield break;
         simulate=true;creator.editing=false;
         yield return new WaitForSecondsRealtime(1.5f);
         Debug.Log($"COMPANION_SMOKE logical={Screen.width}x{Screen.height} overlay={desktop.Active} props={Mode}");

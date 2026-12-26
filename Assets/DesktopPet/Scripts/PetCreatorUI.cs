@@ -16,7 +16,7 @@ public class PetCreatorUI : MonoBehaviour
 
     readonly string[] palette={"FDEBCD","FFF3E1","F3C6B5","D9AC83","9D7659","573C30","EFA7A8","D5D0EE","B7D5C7","C9DDEE","F5D77F","FFFFFF","E26058","FF944E","DBAD3E","9DAF69","579C8B","5291BC","8269AB","392E39"};
     void Awake() { if(!pet) pet=GetComponent<PetPreview>(); if(!previewCamera) previewCamera=Camera.main; if(pet) pet.creatorMode=true; }
-    void Start() { if(DesktopInputActivity.Smoke){editing=false;pet.Apply();return;} if(!pet) { enabled=false; return; } petName=PlayerPrefs.GetString("DesktopPet.Name","Vanilla"); try { if(File.Exists(Path.Combine(Application.persistentDataPath,"Vanilla-v2.json"))) { pet.LoadLook(); editing=PlayerPrefs.GetInt("DesktopPet.Created",0)==0; }} catch(Exception e) { Debug.LogWarning(e.Message); } pet.Apply(); }
+    void Start() { if(DesktopInputActivity.Smoke || DesktopInputActivity.CheckCreator){editing=DesktopInputActivity.CheckCreator;pet.Apply();return;} if(!pet) { enabled=false; return; } petName=PlayerPrefs.GetString("DesktopPet.Name","Vanilla"); try { if(File.Exists(Path.Combine(Application.persistentDataPath,"Vanilla-v2.json"))) { pet.LoadLook(); editing=PlayerPrefs.GetInt("DesktopPet.Created",0)==0; }} catch(Exception e) { Debug.LogWarning(e.Message); } pet.Apply(); }
     void OnDisable() { if(pet) pet.creatorMode=false; }
 
     Texture2D icons, options, mouths;

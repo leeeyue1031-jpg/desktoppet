@@ -31,7 +31,7 @@ public partial class DesktopInputActivity {
         IntPtr h;
         float x,y;
         int style,ex,placed;
-        bool pinned;
+        bool pinned,opened;
         Process tray;
         Task<string> message;
         Bounds2D Area(int px,int py){
@@ -80,7 +80,20 @@ public partial class DesktopInputActivity {
                 Home();x=PlayerPrefs.GetInt(Pref+"x",(int)x);y=PlayerPrefs.GetInt(Pref+"y",(int)y);
                 Application.targetFrameRate=60;
             }
-            if(editing){Restore();return;}
+            // Unity can remember the last native overlay dimensions as the next launch size.
+            // Only expand a small creator at startup. A saved pet retains its own window.
+            if(editing){
+                if(!opened && (Screen.width<960 || Screen.height<540)){
+                    var area=Area((int)x+size/2,(int)y+size/2);
+                    int w=Math.Min(1280,area.right-area.left-20);
+                    int height=Math.Min(720,area.bottom-area.top-52);
+                    if(w>0 && height>0)Screen.SetResolution(w,height,FullScreenMode.Windowed);
+                }
+                opened=true;
+                Restore();
+                return;
+            }
+            opened=true;
             if(!Active){
                 SetWindowLong(h,-16,style&~0x00CF0000);
                 SetWindowLong(h,-20,ex|0x08080000);
@@ -102,7 +115,7 @@ public partial class DesktopInputActivity {
         }
         public void Save(){
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-            if(h==IntPtr.Zero || Smoke)return;
+            if(h==IntPtr.Zero || Smoke || CheckCreator)return;
             PlayerPrefs.SetInt(Pref+"size",size);PlayerPrefs.SetInt(Pref+"top",top?1:0);
             PlayerPrefs.SetInt(Pref+"x",(int)x);PlayerPrefs.SetInt(Pref+"y",(int)y);
 #endif
