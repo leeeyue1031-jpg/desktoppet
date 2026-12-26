@@ -38,7 +38,13 @@ public partial class DesktopInputActivity : MonoBehaviour
         if(!pet || devices==null || devices.Length!=6){enabled=false;return;}
         creator=pet.GetComponent<PetCreatorUI>();
         if(lab){pet.creatorMode=true;pet.labMode=5;}
+        LoadPreferences();
+        var roots=gameObject.scene.GetRootGameObjects();
         for(int i=0;i<6;i++){
+            if(!devices[i]){Debug.LogError("Device reference missing: "+i);enabled=false;return;}
+            if(!devices[i].scene.IsValid()){
+                foreach(var root in roots)if(root.name==devices[i].name){devices[i]=root;break;}
+            }
             if(!devices[i].scene.IsValid())devices[i]=Instantiate(devices[i]);
             var map=parts[i]=new Dictionary<string,Transform>();
             foreach(var t in devices[i].GetComponentsInChildren<Transform>(true))map[t.name]=t;
@@ -64,6 +70,7 @@ public partial class DesktopInputActivity : MonoBehaviour
         Disconnect();MediaLevel(0);mouseTravel=Vector2.zero;
         System.Array.Clear(clickEnd,0,3);System.Array.Clear(click,0,3);
         foreach(var m in motion)m?.Hide();
+        settings=false;
     }
     void Update(){
         RestorePose();
@@ -73,7 +80,9 @@ public partial class DesktopInputActivity : MonoBehaviour
         }
         if(previousMode!=simulate || suspended){ResetAll();previousMode=simulate;suspended=false;}
         dt=paused?(step?1f/60:0):Time.unscaledDeltaTime*speed;step=false;
+        if(lab && pet.animator)pet.animator.speed=paused?0:speed;
         if(dt==0)return;
+        if(lab && paused && pet.animator)pet.animator.Update(dt);
         sessions.Advance(dt);
         if(!keyboardEnabled)sessions.Stop(M.Keyboard);
         if(!mouseEnabled)sessions.Stop(M.Mouse);
@@ -87,6 +96,6 @@ public partial class DesktopInputActivity : MonoBehaviour
         motion[4].Show(musicEnabled && wear && buds,dt);
         motion[5].Show(Active(M.Tablet),dt);
     }
-    void LateUpdate(){if(!suspended)Pose();}
+    void LateUpdate(){if(!suspended){Pose();if(lab)LabCamera();}}
     void OnGUI(){if(!suspended)Panel();}
 }

@@ -257,6 +257,7 @@ GameObject:
   - component: {fileID: 1264529613}
   - component: {fileID: 1264529612}
   - component: {fileID: 1264529611}
+  - component: {fileID: 1264529614}
   m_Layer: 0
   m_Name: Lab Camera
   m_TagString: MainCamera
@@ -264,6 +265,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1264529614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1264529610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 620011a162569a948b50bd78b0f68211, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lab: 0
+  simulate: 0
+  pet: {fileID: 2074718791}
+  devices:
+  - {fileID: 9031221186621611829, guid: 21d167cdb024d4a4f9698260f2a36575, type: 3}
+  - {fileID: 4213799743448913822, guid: f68bfce8c82a8154d8b3334734ed813d, type: 3}
+  - {fileID: 2538919361026466467, guid: cce28ec444c9a6b4e809f51cbb31e17a, type: 3}
+  - {fileID: 6830674080403059018, guid: ce0daf6550986774987c00a9ec386cf9, type: 3}
+  - {fileID: 3620979956572721678, guid: 9789a362eaadb7c4bbb4368e56173103, type: 3}
+  - {fileID: 8577355672334654393, guid: 5cd54f7f9b35f9a4b9815a71c84caab4, type: 3}
 --- !u!114 &1264529611
 MonoBehaviour:
   m_ObjectHideFlags: 0
