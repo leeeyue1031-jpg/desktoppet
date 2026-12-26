@@ -62,7 +62,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     void OnDisable(){
         if(motion[0]==null)return;
         Application.runInBackground=previousBackground;
-        ResetAll();ReleasePose();
+        ResetAll();ReleasePose();desktop.Dispose();
     }
     void ResetAll(){
         sessions.Stop((M)15);ClearInput();ReleaseAudio();
@@ -73,7 +73,7 @@ public partial class DesktopInputActivity : MonoBehaviour
         settings=false;
     }
     void Update(){
-        RestorePose();
+        RestorePose();WindowTick();
         if(creator && creator.editing){
             if(!suspended)ResetAll();
             suspended=true;return;

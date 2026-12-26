@@ -41,6 +41,7 @@ public class PetCreatorUI : MonoBehaviour
     float Scale => Mathf.Min(Screen.width/1280f,Screen.height/720f);
     Vector2 Margin => new Vector2((Screen.width-1280*Scale)/2,(Screen.height-720*Scale)/2);
 
+    public void Reopen(bool decor){category=decor?Decor:0;slot=0;picking=naming=false;gridScroll=Vector2.zero;editing=true;yaw=0;zoom=1;}
     void Update()
     {
         if(!previewCamera || !pet) return;
@@ -357,7 +358,7 @@ public class PetCreatorUI : MonoBehaviour
         if(Tool(new Rect(1150,25,98,48),39,"完成",true) && Save())
         {
             PlayerPrefs.SetInt("DesktopPet.Created",1);
-            PlayerPrefs.Save();editing=false;picking=false;naming=false;yaw=0;
+            PlayerPrefs.Save();editing=false;picking=false;naming=false;yaw=0;zoom=1;
         }
         if(!picking) Adjust();
         if(category>=2 && Current!="none") PaintButtons();
