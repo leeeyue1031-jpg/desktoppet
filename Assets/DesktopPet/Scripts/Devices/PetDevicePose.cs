@@ -20,7 +20,7 @@ public partial class DesktopInputActivity
             t.localScale=scale;t.SetLocalPositionAndRotation(position,local);saved=false;
         }
     }
-    readonly Joint[] joints=new Joint[8];
+    readonly Joint[] joints=new Joint[11];
     readonly SkinnedMeshRenderer[] paws=new SkinnedMeshRenderer[2];
     readonly Vector3[] targets=new Vector3[2],goal=new Vector3[2],palmCenter=new Vector3[2];
     readonly float[] amount=new float[2];
@@ -36,7 +36,7 @@ public partial class DesktopInputActivity
     Mesh baked;
     partial void InitPose(){
         var bones=pet.meshes[0].bones;
-        string[] names={"Arm.L","Arm.R","Head","Spine","Tail","Ear.L","Ear.R","Tuft"};
+        string[] names={"Arm.L","Arm.R","Head","Spine","Tail","Ear.L","Ear.R","Tuft","Foot.L","Foot.R","Root"};
         for(int i=0;i<names.Length;i++)joints[i]=new Joint(Array.Find(bones,b=>b && b.name==names[i]));
         paws[0]=Array.Find(pet.meshes,m=>m && m.name=="Mitten.L");
         paws[1]=Array.Find(pet.meshes,m=>m && m.name=="Mitten.R");
