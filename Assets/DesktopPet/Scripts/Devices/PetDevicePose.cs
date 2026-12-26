@@ -158,16 +158,17 @@ public partial class DesktopInputActivity
         foreach(var j in joints)j.Save();
         float t=sessions.Now;
         groove=Mathf.Lerp(groove,listening && musicEnabled?Mathf.Sin(t*5):0,1-Mathf.Exp(-dt*10));
-        joints[3].Add(Mathf.Sin(t*2)*.75f,0,groove*2);
+        LivingPose();
+        joints[3].Add(procedural?Mathf.Sin(t*2)*.75f:0,0,groove*2);
         joints[2].Add(groove*2,0,groove*4);
-        if(pet.look.modules[1].id!="none")joints[4].Add(0,Mathf.Sin(t*2.7f)*6,0);
-        if(pet.look.modules[0].id!="none"){
+        if(procedural && pet.look.modules[1].id!="none")joints[4].Add(0,Mathf.Sin(t*2.7f)*6,0);
+        if(procedural && pet.look.modules[0].id!="none"){
             joints[5].Add(0,0,Mathf.Sin(t*2.8f)*2);
             joints[6].Add(0,0,-Mathf.Sin(t*2.8f)*2);
         }
-        if(pet.look.modules[2].id!="none")joints[7].Add(0,0,Mathf.Sin(t*3)*3);
-        if(!paused && t>=nextBlink && !pet.HasExpression){
-            nextBlink=t+4.1f;
+        if(procedural && pet.look.modules[2].id!="none")joints[7].Add(0,0,Mathf.Sin(t*3)*3);
+        if(procedural && !paused && t>=nextBlink && !pet.HasExpression){
+            nextBlink=t+UnityEngine.Random.Range(2.6f,6f);
             pet.Expression("closed",null,.11f);
         }
         PlaceProps();Reach(0);Reach(1);

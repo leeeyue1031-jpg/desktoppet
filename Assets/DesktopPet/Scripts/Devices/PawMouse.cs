@@ -46,7 +46,7 @@ public partial class DesktopInputActivity
             float scroll=mouse==null || !mouse.enabled?0:mouse.scroll.ReadValue().y;
             float px=Input.mousePosition.x/Mathf.Max(1,Screen.width);
             bool onPanel=Application.isFocused && (settings || (lab && (px<.225f || px>.75f)));
-            if(!onPanel)MouseAction(buttons,Mathf.Clamp(scroll,-3,3),havePoint?point-prevPoint:Vector2.zero);
+            if(!onPanel && !overPet && !settings)MouseAction(buttons,Mathf.Clamp(scroll,-3,3),havePoint?point-prevPoint:Vector2.zero);
             prevPoint=point;havePoint=true;
         }else{havePoint=false;}
         if(!Active(M.Mouse))mouseTravel=Vector2.zero;

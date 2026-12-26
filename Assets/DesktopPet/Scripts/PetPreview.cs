@@ -27,6 +27,8 @@ public class PetPreview : MonoBehaviour {
     bool dragging;
     string SaveFile=>Path.Combine(Application.persistentDataPath,"Vanilla-v2.json");
     Vector2 gaze, gazeVelocity;
+    [NonSerialized] public bool tracking=true;
+    public Vector2 LookVector=>new(gaze.x/.057f,gaze.y/.041f);
     MaterialPropertyBlock gazeBlock;
     SkinnedMeshRenderer gazeHead;
     #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
@@ -54,7 +56,7 @@ public class PetPreview : MonoBehaviour {
         }
         Vector2 target = Vector2.ClampMagnitude(new Vector2(x,y)*1.65f,1);
         target=Vector2.Scale(target,new Vector2(.057f,.041f));
-        gaze = Vector2.SmoothDamp(gaze, target, ref gazeVelocity, .12f);
+        gaze = Vector2.SmoothDamp(gaze, tracking?target:Vector2.zero, ref gazeVelocity, .12f);
         if (!gazeHead) gazeHead = Array.Find(meshes, m => m && m.name == "Head");
         if (!gazeHead) return;
         if (gazeBlock == null) gazeBlock = new MaterialPropertyBlock();

@@ -88,7 +88,9 @@ public partial class DesktopInputActivity : MonoBehaviour
         if(!mouseEnabled)sessions.Stop(M.Mouse);
         if(!padEnabled)sessions.Stop(M.Gamepad);
         if(!tabletEnabled)sessions.Stop(M.Tablet);
-        PenState();GamepadState();Keys();Pointer();AudioState();
+        Touch();
+        if(!heldPet){PenState();GamepadState();Keys();Pointer();}
+        AudioState();Life();
         motion[0].Show(Active(M.Keyboard),dt);
         motion[1].Show(Active(M.Mouse),dt);
         motion[2].Show(Active(M.Gamepad),dt);

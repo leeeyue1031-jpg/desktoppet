@@ -13,13 +13,13 @@ public partial class DesktopInputActivity {
         public string command;
         public bool Active {get;private set;}
         public void Move(Vector2 delta){
-#if UNITY_STANDALONE_WIN
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if(!Active)return;
             x+=delta.x;y-=delta.y;
             Place(false);
 #endif
         }
-#if UNITY_STANDALONE_WIN
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
         [DllImport("user32.dll")] static extern int GetWindowLong(IntPtr h,int index);
         [DllImport("user32.dll")] static extern int SetWindowLong(IntPtr h,int index,int value);
         [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr h,IntPtr after,int x,int y,int w,int height,uint flags);
@@ -109,7 +109,7 @@ public partial class DesktopInputActivity {
         }
         public void Dispose(){
             Save();
-#if UNITY_STANDALONE_WIN
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if(tray!=null){try{tray.StandardInput.Close();}catch(Exception){}tray.Dispose();}
             Restore();
 #endif
