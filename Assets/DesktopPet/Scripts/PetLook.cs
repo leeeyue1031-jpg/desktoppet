@@ -28,6 +28,15 @@ public class PetLook {
         if (accessoryColors?.Length != accessories.Length) accessoryColors = new string[accessories.Length];
         accessoryColors[slot] = hex;
     }
+    // Secondary hat trim, petals, collar charm and pack flap keep their original materials until edited.
+    public string[] accessoryTrim;
+    public string Trim(int slot) => accessoryTrim?.Length==6 && !string.IsNullOrEmpty(accessoryTrim[slot]) ? accessoryTrim[slot] : null;
+    public void SetTrim(int slot,string hex){
+        if(accessoryTrim?.Length!=6) accessoryTrim=new string[6];
+        accessoryTrim[slot]=hex;
+    }
+    public static int PaintRegion(string name) => name.EndsWith("_wreath_Honey") ? -1 :
+        name.EndsWith("_ribbon") || name.EndsWith("_wreath_Ivory") || name.EndsWith("_charm") || name.EndsWith("_flap") ? 1 : 0;
     public float badgeSize, badgeAngle;
     public bool customSecondary, customMarking;
 
@@ -58,6 +67,8 @@ public class PetLook {
     }
     public bool Valid(){
         if(version!=2 || shape?.Length!=17 || modules?.Length!=3 || features?.Length!=5 || accessories?.Length!=6)return false;
+        if (accessoryTrim != null && accessoryTrim.Length!=0 && (accessoryTrim.Length!=6 ||
+            !accessoryTrim.All(c=>string.IsNullOrEmpty(c)||PetCatalog.ValidColor(c)))) return false;
         if (accessoryColors != null && accessoryColors.Length != 0 &&
             (accessoryColors.Length != accessories.Length || !accessoryColors.All(c=>string.IsNullOrEmpty(c)||PetCatalog.ValidColor(c)))) return false;
         if (!(Mathf.Abs(badgeAngle) <= 1 && Mathf.Abs(badgeSize) <= 1)) return false;
@@ -109,4 +120,3 @@ public static class PetCatalog {
         }
     }
 }
-

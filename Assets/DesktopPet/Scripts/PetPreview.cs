@@ -47,8 +47,14 @@ public class PetPreview : MonoBehaviour {
         if (gazeWindow == IntPtr.Zero || !GetWindowRect(gazeWindow, out var rect)) { gazeWindow = IntPtr.Zero; return; }
         float x = (cursor.x - (rect.left + rect.right) * .5f) / Mathf.Max(1, rect.right - rect.left);
         float y = ((rect.top + rect.bottom) * .5f - cursor.y) / Mathf.Max(1, rect.bottom - rect.top);
-        Vector2 target = new Vector2(Mathf.Clamp(x, -1, 1), Mathf.Clamp(y, -1, 1)) * .04f;
-        gaze = Vector2.SmoothDamp(gaze, target, ref gazeVelocity, .16f);
+        if (creatorMode && Application.isFocused && Camera.main is Camera camera) {
+            var center = camera.WorldToScreenPoint(transform.position+Vector3.up*1.51f);
+            x=(Input.mousePosition.x-center.x)/Mathf.Max(1,camera.pixelWidth);
+            y=(Input.mousePosition.y-center.y)/Mathf.Max(1,camera.pixelHeight);
+        }
+        Vector2 target = Vector2.ClampMagnitude(new Vector2(x,y)*1.65f,1);
+        target=Vector2.Scale(target,new Vector2(.057f,.041f));
+        gaze = Vector2.SmoothDamp(gaze, target, ref gazeVelocity, .12f);
         if (!gazeHead) gazeHead = Array.Find(meshes, m => m && m.name == "Head");
         if (!gazeHead) return;
         if (gazeBlock == null) gazeBlock = new MaterialPropertyBlock();
@@ -113,7 +119,9 @@ public class PetPreview : MonoBehaviour {
             block.SetColor("_BaseTint",PetCatalog.ColorOf(look.baseColor)*multiplier);
             block.SetColor("_Second",PetCatalog.ColorOf(look.secondary)*multiplier);
             block.SetColor("_Mark",PetCatalog.ColorOf(look.marking)*multiplier);
-            var paint = accessory > 0 ? look.DecorationColor(accessory) : null;
+            var paint = accessory > 0 ? PetLook.PaintRegion(name) switch {
+                0 => look.DecorationColor(accessory), 1 => look.Trim(accessory), _ => null
+            } : null;
             block.SetColor("_Color",paint == null ? m.sharedMaterial.color*multiplier : PetCatalog.ColorOf(paint));
             block.SetVector("_CoatEdits",new Vector4(look.customSecondary ? 1 : 0,look.customMarking ? 1 : 0,0,0));
             if (accessory > 0)
@@ -131,6 +139,7 @@ public class PetPreview : MonoBehaviour {
             }
             if(name=="Head"){
                 block.SetTexture("_Atlas",atlas);
+                block.SetVector("_Gaze",new Vector4(gaze.x,gaze.y,0,0));
                 block.SetVectorArray("_Feature",feature);block.SetVectorArray("_Layout",layout);block.SetVectorArray("_FeatureTint",tint);
             }
             m.SetPropertyBlock(block);
@@ -254,6 +263,3 @@ public class PetPreview : MonoBehaviour {
         GUILayout.EndArea();if(labMode==0)CameraView();
     }
 }
-
-
-

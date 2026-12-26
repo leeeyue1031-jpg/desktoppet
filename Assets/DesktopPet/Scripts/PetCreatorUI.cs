@@ -9,13 +9,14 @@ public class PetCreatorUI : MonoBehaviour
     public bool editing=true;
     float yaw, zoom=1f;
     Vector2 gridScroll;
-    string petName="Vanilla", message="";
-    GUIStyle field, hint;
+    string petName="Vanilla";
+    bool picking, naming;
+    GUIStyle field;
     readonly string[] categories={"脸型","体型","耳朵","尾巴","呆毛","眼睛","嘴巴","睫毛","胡须","腮红","毛色","装饰"};
 
     readonly string[] palette={"FDEBCD","FFF3E1","F3C6B5","D9AC83","9D7659","573C30","EFA7A8","D5D0EE","B7D5C7","C9DDEE","F5D77F","FFFFFF","E26058","FF944E","DBAD3E","9DAF69","579C8B","5291BC","8269AB","392E39"};
     void Awake() { if(!pet) pet=GetComponent<PetPreview>(); if(!previewCamera) previewCamera=Camera.main; if(pet) pet.creatorMode=true; }
-    void Start() { if(!pet) { enabled=false; return; } petName=PlayerPrefs.GetString("DesktopPet.Name","Vanilla"); try { if(File.Exists(Path.Combine(Application.persistentDataPath,"Vanilla-v2.json"))) { pet.LoadLook(); editing=PlayerPrefs.GetInt("DesktopPet.Created",0)==0; }} catch(Exception e) { message=e.Message; } pet.Apply(); }
+    void Start() { if(!pet) { enabled=false; return; } petName=PlayerPrefs.GetString("DesktopPet.Name","Vanilla"); try { if(File.Exists(Path.Combine(Application.persistentDataPath,"Vanilla-v2.json"))) { pet.LoadLook(); editing=PlayerPrefs.GetInt("DesktopPet.Created",0)==0; }} catch(Exception e) { Debug.LogWarning(e.Message); } pet.Apply(); }
     void OnDisable() { if(pet) pet.creatorMode=false; }
 
     Texture2D icons, options, mouths;
@@ -70,11 +71,11 @@ public class PetCreatorUI : MonoBehaviour
 
     static Rect Center(Rect r,float size) => new Rect(r.center.x-size/2,r.center.y-size/2,size,size);
     void Icon(Rect r,int id,Color tint) => Tile(r,icons,id,8,8,tint);
-    string tooltip;
+
     bool Button(Rect r,string title,bool active=false,bool plain=false)
     {
         bool hover=r.Contains(Event.current.mousePosition);
-        if(hover) tooltip=title;
+
         if(active || hover || !plain) Box(r,active?Orange:hover?new Color32(255,218,133,255):Paper);
         return GUI.Button(r,GUIContent.none,GUIStyle.none);
     }
@@ -93,10 +94,10 @@ public class PetCreatorUI : MonoBehaviour
             pet.Save();
             PlayerPrefs.SetString("DesktopPet.Name",petName);
             PlayerPrefs.Save();
-            message="已保存";
+
             return true;
         }
-        catch(Exception ex){message=ex.Message;return false;}
+        catch(Exception ex){Debug.LogWarning(ex.Message);return false;}
     }
 
     int Feature => category==6?2:category==7?1:category-5;
@@ -122,7 +123,7 @@ public class PetCreatorUI : MonoBehaviour
             else if(category==Coat) PetCatalog.Coat(Look,index);
             else Look.accessories[slot]=id;
         });
-        message="";
+        picking=false;
     }
 
     void Grid()
@@ -143,7 +144,7 @@ public class PetCreatorUI : MonoBehaviour
             if(category==6) Tile(Center(r,74),mouths,i,16,1,Color.white);
             else if(items[i]=="none") Icon(Center(r,step*.43f),0,selected?Color.white:Ink);
             else if(category==Decor && slot==0)
-                Icon(Center(r,step*.56f),i,selected?Color.white:PetCatalog.ColorOf(Look.DecorationColor(0) ?? PetCatalog.BadgeColors[i]));
+                Icon(Center(r,step*.56f),i,PetCatalog.ColorOf(PetCatalog.BadgeColors[i]));
             else
             {
                 int tile=category switch
@@ -159,34 +160,84 @@ public class PetCreatorUI : MonoBehaviour
 
     void Pair(int row,string title,int minus,int plus,float value,Action<float> set,float step=.1f)
     {
-        float y=(category<2?108:110)+row*51;
-        Label(new Rect(1040,y,93,42),title,16);
-        if(Tool(new Rect(1135,y,57,41),minus,title+" −"))pet.Edit(()=>set(Mathf.Max(-1,value-step)));
-        if(Tool(new Rect(1198,y,57,41),plus,title+" +"))pet.Edit(()=>set(Mathf.Min(1,value+step)));
-        Box(new Rect(1138,y+42,114,3),new Color32(241,214,165,255),2);
-        Box(new Rect(1138+108*(value+1)/2,y+40,6,6),Orange,3);
+        bool shape=category<2, vertical=minus==49;
+        float y=shape?108+row*51:239+row*75;
+        float x=shape?1135:1067, w=shape?57:87, h=shape?41:60;
+        if(shape) Label(new Rect(1040,y,93,42),title,16);
+        bool left=Tool(new Rect(x,y,w,h),vertical?plus:minus,title);
+        bool right=Tool(new Rect(x+w+10,y,w,h),vertical?minus:plus,title);
+        if(left||right) pet.Edit(()=>set(Mathf.Clamp(value+(left==vertical?step:-step),-1,1)));
+        float width=w*2+4;
+        Box(new Rect(x+3,y+h+1,width,3),new Color32(241,214,165,255),2);
+        Box(new Rect(x+3+(width-6)*(vertical?1-value:1+value)/2,y+h-1,6,6),Orange,3);
     }
 
-    void PartColors()
+    int PaintCount => category==Coat ? 3 : category==Decor && (Current=="witch"||Current=="wreath"||Current=="bell"||Current=="pack") ? 2 : 1;
+    PartLook Part => category<5 ? Look.modules[category-2] : Look.features[Feature];
+    string Swatch(int i)
     {
-        bool decor=category==Decor;
-        var part=decor?null:category<5?Look.modules[category-2]:Look.features[Feature];
-        string current=decor?Look.DecorationColor(slot):part.tint;
-        Label(new Rect(1052,324,121,36),(decor?Slots[slot]:categories[category])+"颜色");
-        if(Tool(new Rect(1176,324,76,36),37,"恢复原色"))
-            pet.Edit(()=>{
-                if(decor) Look.TintDecoration(slot,null);
-                else part.tint=category<5?"FFFFFF":new PetLook().features[Feature].tint;
-            });
-        for(int i=0;i<palette.Length;i++)
-        {
-            var r=new Rect(1056+i%4*51,368+i/4*50,46,46);
-            var hex=palette[i];
-            if(Button(r,"选色",current==hex,true))
-                pet.Edit(()=>{if(decor) Look.TintDecoration(slot,hex); else part.tint=hex;});
-            var color=PetCatalog.ColorOf(hex);
-            Box(Center(r,37),color,18);
-            if(current==hex) Icon(Center(r,21),39,color.grayscale>.5f?Ink:Color.white);
+        if(category==Coat)return ColorAt(i);
+        if(category!=Decor)return Part.tint;
+        string paint=i==0?Look.DecorationColor(slot):Look.Trim(slot);
+        if(paint!=null)return paint;
+        if(slot==0)return PetCatalog.BadgeColors[Array.IndexOf(Items,Current)];
+        foreach(var m in pet.meshes)
+            if(m && m.enabled && m.name.StartsWith("Acc_") && PetLook.PaintRegion(m.name)==i)
+                return ColorUtility.ToHtmlStringRGB(m.sharedMaterial.color);
+        return "FFFFFF";
+    }
+    void Paint(string hex)
+    {
+        pet.Edit(()=>{
+            if(category==Coat){
+                if(hex==null){
+                    var preset=new PetLook();
+                    PetCatalog.Coat(preset,Array.IndexOf(PetCatalog.Coats,Look.coat));
+                    if(channel==0) Look.baseColor=preset.baseColor;
+                    if(channel==1){Look.secondary=preset.secondary;Look.customSecondary=false;}
+                    if(channel==2){Look.marking=preset.marking;Look.customMarking=false;}
+                }else Look.SetCoatColor(channel,hex);
+            }else if(category==Decor){
+                if(channel==0) Look.TintDecoration(slot,hex); else Look.SetTrim(slot,hex);
+            }else Part.tint=hex??(category<5?"FFFFFF":new PetLook().features[Feature].tint);
+        });
+    }
+    void PaintButtons()
+    {
+        int count=PaintCount;
+        for(int i=0;i<count;i++){
+            float y=category==Coat?210+i*86:count==1?138:99+i*66;
+            var r=new Rect(1067,y,184,57);
+            Box(new Rect(r.x,y+5,r.width,r.height),new Color32(233,203,143,255));
+            if(Button(r,"",picking && channel==i)){channel=i;picking=true;}
+            Icon(new Rect(r.x+14,y+11,35,35),category==Coat?56+i:26,Ink);
+            Box(new Rect(r.x+62,y+9,109,39),new Color32(233,218,189,255),13);
+            Box(new Rect(r.x+64,y+11,105,35),PetCatalog.ColorOf(Swatch(i)),12);
+        }
+    }
+    void Picker()
+    {
+        Box(new Rect(565,118,477,496),Paper,32);
+        if(Tool(new Rect(591,137,64,52),46,""))picking=false;
+        if(Tool(new Rect(953,137,64,52),39,"",true))picking=false;
+        var hex=Swatch(channel);
+        Box(new Rect(683,143,240,42),PetCatalog.ColorOf(hex),21);
+        for(int i=0;i<palette.Length;i++){
+            var r=new Rect(599+i%5*83,208+i/5*77,71,71);
+            bool active=hex==palette[i];
+            if(Button(r,"",active,true))Paint(palette[i]);
+            var c=PetCatalog.ColorOf(palette[i]);
+            Box(Center(r,60),new Color32(235,216,185,255),30);
+            Box(Center(r,56),c,28);
+            if(active)Icon(Center(r,29),39,c.grayscale>.55f?Ink:Color.white);
+        }
+        for(int i=0;i<3;i++){
+            var c=PetCatalog.ColorOf(hex);
+            int x=591+i*145;
+            Box(new Rect(x,552,22,22),i==0?Color.red:i==1?Color.green:Color.blue,11);
+            bool down=Tool(new Rect(x+23,540,52,46),50,"");
+            bool up=Tool(new Rect(x+76,540,52,46),51,"");
+            if(down||up){c[i]=Mathf.Clamp01(c[i]+(up?.05f:-.05f));Paint(ColorUtility.ToHtmlStringRGB(c));}
         }
     }
 
@@ -206,7 +257,7 @@ public class PetCreatorUI : MonoBehaviour
             }
             return;
         }
-        if(category==Coat){Colors();return;}
+        if(category==Coat)return;
         if(category==Decor)
         {
             for(int i=0;i<Slots.Length;i++)
@@ -225,7 +276,7 @@ public class PetCreatorUI : MonoBehaviour
                 Pair(2,"大小",45,44,Look.badgeSize,v=>Look.badgeSize=v);
                 Pair(3,"旋转",43,42,Look.badgeAngle,v=>Look.badgeAngle=v);
             }
-            if(Button(new Rect(798,25,117,48),"还原装饰位置"))
+            if(Tool(new Rect(1116,553,86,48),37,"还原装饰位置"))
                 pet.Edit(()=>{Look.Place(slot,Vector2.zero);if(slot==0)Look.badgeSize=Look.badgeAngle=0;});
             return;
         }
@@ -242,45 +293,41 @@ public class PetCreatorUI : MonoBehaviour
             Pair(2,"上下",49,48,part.y,v=>part.y=v);
             Pair(3,"旋转",43,42,part.angle,v=>part.angle=v);
         }
-        if(Button(new Rect(798,25,117,48),"还原部件"))
+        if(Tool(new Rect(1116,553,86,48),37,"还原部件"))
             pet.Edit(()=>part.x=part.y=part.z=part.size=part.angle=0);
     }
 
     string ColorAt(int n)=>n==0?Look.baseColor:n==1?Look.secondary:Look.marking;
 
-    void Colors()
+    // Rounded silhouettes keep the pet parts legible at small sizes.
+    void PetIcon(Rect r,int i,bool active)
     {
-        for(int i=0;i<3;i++)
+        var fur=active?Orange:Color.white;
+        var blush=new Color32(255,143,121,255);
+        void Dot(float x,float y,float w,float h,Color c)
         {
-            var r=new Rect(1054+i*69,113,62,64);
-            if(Button(r,Channels[i],channel==i)) channel=i;
-            var c=PetCatalog.ColorOf(ColorAt(i));
-            var dot=Center(r,32);dot.y-=10;Box(dot,c,16);
-            Label(new Rect(r.x,r.y+39,r.width,22),Channels[i],15);
+            Box(new Rect(r.center.x+x-w/2,r.center.y+y-h/2,w,h),c,Mathf.Min(w,h)/2);
         }
-        for(int i=0;i<palette.Length;i++)
-        {
-            var r=new Rect(1056+i%4*51,201+i/4*51,46,46);
-            string hex=palette[i];
-            bool current=ColorAt(channel)==hex;
-            if(Button(r,Channels[channel],current,true)) pet.Edit(()=>Look.SetCoatColor(channel,hex));
-            Box(Center(r,38),PetCatalog.ColorOf(hex),19);
-            if(current) Icon(Center(r,22),39,PetCatalog.ColorOf(hex).grayscale>.5f?Ink:Color.white);
-        }
-        for(int i=0;i<3;i++)
-        {
-            int k=i;
-            Color c=PetCatalog.ColorOf(ColorAt(channel));
-            float y=477+i*50;
-            Box(new Rect(1057,y+14,18,18),i==0?Color.red:i==1?Color.green:Color.blue,9);
-            if(Tool(new Rect(1083,y,76,42),50,Channels[channel]+" −")) Change(k,c,-.05f);
-            if(Tool(new Rect(1168,y,76,42),51,Channels[channel]+" +")) Change(k,c,.05f);
-        }
-        void Change(int index,Color c,float delta)
-        {
-            c[index]=Mathf.Clamp01(c[index]+delta);
-            pet.Edit(()=>Look.SetCoatColor(channel,ColorUtility.ToHtmlStringRGB(c)));
-        }
+        if(i==0){Icon(Center(r,44),54,active?Orange:Color.white);return;}
+        if(i==1){
+            Dot(0,0,31,37,fur);Dot(0,3,19,22,new Color32(255,218,159,255));
+            for(int sign=-1;sign<=1;sign+=2){Dot(sign*15,-5,11,19,fur);Dot(sign*10,16,14,10,fur);}
+            Dot(0,3,5,4,blush);
+        }else if(i==2){
+            for(int sign=-1;sign<=1;sign+=2){Dot(sign*12,-6,16,29,fur);Dot(sign*12,-7,8,18,blush);}
+            Dot(0,7,38,22,fur);
+            Dot(-7,6,4,5,Ink);Dot(7,6,4,5,Ink);Dot(0,10,5,3,blush);
+        }else if(i==3){
+            Dot(-5,13,24,10,fur);Dot(7,6,19,22,fur);Dot(10,-6,20,23,fur);
+            Dot(5,-11,22,15,fur);Dot(1,-13,10,8,blush);
+        }else if(i==4){
+            Dot(0,11,36,12,fur);Dot(5,0,9,20,fur);
+            Dot(0,-9,19,16,fur);Dot(-7,-6,11,14,fur);
+            Dot(-3,-6,7,6,active?Cream:Gold);
+            Dot(-9,11,4,4,Ink);Dot(9,11,4,4,Ink);
+        }else if(i==6) Tile(Center(r,40),mouths,0,16,1,Color.white);
+        else if(i==8 || i==9) Tile(Center(r,40),options,i==8?122:130,10,15,Color.white);
+        else Icon(Center(r,39),16+i,active?Orange:Color.white);
     }
 
     void Creator()
@@ -291,55 +338,42 @@ public class PetCreatorUI : MonoBehaviour
             var r=new Rect(9,7+i*59,70,56);
             bool active=category==i;
             if(active)Box(new Rect(r.x,r.y,88,56),Cream,22);
-            if(r.Contains(Event.current.mousePosition))tooltip=categories[i];
-            var icon=Center(r,29);
-            icon.y-=9;
-            if(i>=1 && i<=4)
-            {
-                Box(Center(icon,32),Paper,14);
-                Tile(Center(icon,33),options,i*10,10,15,Color.white);
-            }
-            else if(i==6) Tile(Center(icon,30),mouths,0,16,1,Color.white);
-            else if(i==8 || i==9) Tile(Center(icon,34),options,i==8?122:130,10,15,Color.white);
-            else Icon(icon,16+i,active?Orange:Ink);
-            Label(new Rect(r.x,r.y+32,r.width,22),categories[i],15);
+            PetIcon(r,i,active);
             if(GUI.Button(r,GUIContent.none,GUIStyle.none))
             {
                 if(category==Decor && slot==5)yaw=0;
-                category=i;slot=0;gridScroll=Vector2.zero;message="";
+                naming=false;
+                category=i;slot=0;gridScroll=Vector2.zero;picking=false;
             }
         }
-        if(Button(new Rect(110,25,125,48),"朝向正面"))yaw=0;
-        Icon(new Rect(122,34,30,30),54,Ink);
-        Label(new Rect(154,25,73,48),"正面",16);
+        if(Tool(new Rect(177,25,58,48),54,"朝向正面"))yaw=0;
         if(Tool(new Rect(244,25,58,48),41,"缩小"))zoom=Mathf.Max(.65f,zoom-.1f);
         if(Tool(new Rect(311,25,58,48),40,"放大"))zoom=Mathf.Min(1.6f,zoom+.1f);
-        if(Tool(new Rect(378,25,58,48),34,"撤销"))pet.Undo();
-        if(Tool(new Rect(445,25,58,48),35,"重做"))pet.Redo();
-        if(Tool(new Rect(929,25,58,48),36,"随机"))pet.MakeRandom();
-        if(Tool(new Rect(996,25,58,48),37,"全部还原"))pet.Edit(()=>pet.look=new PetLook());
+        if(!picking && Tool(new Rect(378,25,58,48),34,"撤销"))pet.Undo();
+        if(!picking && Tool(new Rect(445,25,58,48),35,"重做"))pet.Redo();
+        if(!picking && Tool(new Rect(929,25,58,48),36,"随机"))pet.MakeRandom();
+        if(!picking && Tool(new Rect(996,25,58,48),37,"全部还原"))pet.Edit(()=>pet.look=new PetLook());
         if(Tool(new Rect(1063,25,78,48),38,"保存并退出",true) && Save())Application.Quit();
         if(Tool(new Rect(1150,25,98,48),39,"完成",true) && Save())
         {
             PlayerPrefs.SetInt("DesktopPet.Created",1);
-            PlayerPrefs.Save();editing=false;yaw=0;
+            PlayerPrefs.Save();editing=false;picking=false;naming=false;yaw=0;
         }
-        Label(new Rect(515,25,270,48),category==Decor?"装饰 · "+Slots[slot]:category==Coat?"花纹与颜色":categories[category],23);
-        Adjust();
-        if(category>=2 && category!=Coat && (category!=Decor || Current!="none"))
-            Label(new Rect(798,25,117,48),category==Decor?"重置位置":"重置形状");
-        if(category>=2 && category!=Coat && Current!="none") PartColors();
-        Grid();
-        Box(new Rect(183,645,276,49),Paper,24);
-        Icon(new Rect(201,657,24,24),53,Ink);
-        petName=GUI.TextField(new Rect(229,645,210,49),petName,24,field);
+        if(!picking) Adjust();
+        if(category>=2 && Current!="none") PaintButtons();
+        if(picking) Picker(); else Grid();
+        if(Tool(new Rect(294,650,56,48),53,"改名",naming))naming=!naming;
+        if(naming){
+            Box(new Rect(356,650,207,48),Paper,22);
+            petName=GUI.TextField(new Rect(360,650,199,48),petName,24,field);
+        }
         var e=Event.current;
         if(new Rect(80,84,484,550).Contains(e.mousePosition))
         {
             if(e.type==EventType.MouseDrag && e.button==0){yaw+=e.delta.x*.5f;e.Use();}
             if(e.type==EventType.ScrollWheel){zoom=Mathf.Clamp(zoom-e.delta.y*.04f,.65f,1.6f);e.Use();}
         }
-        GUI.Label(new Rect(562,655,688,38),string.IsNullOrEmpty(tooltip)?message:tooltip,hint);
+
     }
 
     void OnGUI()
@@ -353,12 +387,12 @@ public class PetCreatorUI : MonoBehaviour
             field=new GUIStyle(GUI.skin.label){fontSize=22,alignment=TextAnchor.MiddleCenter,normal={textColor=Ink}};
             if(Application.platform==RuntimePlatform.WindowsPlayer || Application.platform==RuntimePlatform.WindowsEditor)
                 field.font=Font.CreateDynamicFontFromOSFont(new[]{"Microsoft YaHei","SimHei","Arial"},22);
-            hint=new GUIStyle(field){fontSize=16};
-            caption=new GUIStyle(hint);
+
+            caption=new GUIStyle(field);
         }
         var matrix=GUI.matrix;
         GUI.matrix=Matrix4x4.TRS(Margin,Quaternion.identity,new Vector3(Scale,Scale,1));
-        tooltip="";
+
         if(editing)
         {
             float dx=Margin.x/Scale,dy=Margin.y/Scale;
@@ -376,4 +410,3 @@ public class PetCreatorUI : MonoBehaviour
         GUI.matrix=matrix;
     }
 }
-
