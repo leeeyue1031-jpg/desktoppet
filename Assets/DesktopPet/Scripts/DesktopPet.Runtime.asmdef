@@ -1,1 +1,1 @@
-{"name":"DesktopPet.Runtime","references":["Unity.ugui"],"autoReferenced":true}
+{"name":"DesktopPet.Runtime","references":["Unity.ugui","Unity.InputSystem"],"autoReferenced":true}
