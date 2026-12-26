@@ -34,6 +34,19 @@ public partial class DesktopInputActivity : MonoBehaviour
     partial void InitPose();
     partial void ReleasePose();
     bool listening, wear, buds;
+    public static bool Smoke=>System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--companion-smoke")>=0;
+    System.Collections.IEnumerator Start(){
+        if(!creator || lab || !Smoke)yield break;
+        simulate=true;creator.editing=false;
+        yield return new WaitForSecondsRealtime(1.5f);
+        Debug.Log($"COMPANION_SMOKE logical={Screen.width}x{Screen.height} overlay={desktop.Active} props={Mode}");
+        Perform("Celebrate");
+        yield return new WaitForSecondsRealtime(1.4f);
+        settings=true;
+        yield return new WaitForSecondsRealtime(1.2f);
+        Application.Quit(desktop.Active?0:1);
+    }
+    float reviewStep=1f/60;
     void Awake(){
         if(!pet || devices==null || devices.Length!=6){enabled=false;return;}
         creator=pet.GetComponent<PetCreatorUI>();
@@ -80,7 +93,7 @@ public partial class DesktopInputActivity : MonoBehaviour
             suspended=true;return;
         }
         if(previousMode!=simulate || suspended){ResetAll();previousMode=simulate;suspended=false;}
-        dt=paused?(step?1f/60:0):Time.unscaledDeltaTime*speed;step=false;
+        dt=paused?(step?reviewStep:0):Time.unscaledDeltaTime*speed;step=false;
         if(lab && pet.animator)pet.animator.speed=paused?0:speed;
         if(dt==0)return;
         if(lab && paused && pet.animator)pet.animator.Update(dt);

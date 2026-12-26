@@ -102,7 +102,7 @@ public partial class DesktopInputActivity {
         }
         public void Save(){
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
-            if(h==IntPtr.Zero)return;
+            if(h==IntPtr.Zero || Smoke)return;
             PlayerPrefs.SetInt(Pref+"size",size);PlayerPrefs.SetInt(Pref+"top",top?1:0);
             PlayerPrefs.SetInt(Pref+"x",(int)x);PlayerPrefs.SetInt(Pref+"y",(int)y);
 #endif

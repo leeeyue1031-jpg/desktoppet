@@ -126,7 +126,7 @@ public partial class DesktopInputActivity
         GUILayout.BeginArea(new Rect(0,lab?0:68,w*.225f,lab?h:h-68),GUI.skin.box);
         leftScroll=GUILayout.BeginScrollView(leftScroll);
         if(lab){
-            L("设备交互验收室");
+            if(motionLab)LibraryUI();else L("设备交互验收室");
             if(B(simulate?"手动模拟   →   切换真实":"真实输入   →   切换模拟")){simulate=!simulate;ResetAll();}
             if(simulate)SimulateControls();
             else{
