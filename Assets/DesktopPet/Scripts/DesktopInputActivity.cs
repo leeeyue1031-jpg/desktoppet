@@ -47,9 +47,10 @@ public partial class DesktopInputActivity : MonoBehaviour
         // A manually attached preview controller must never show just because a pad is connected.
         foreach(var t in pet.GetComponentsInChildren<Transform>(true))
             if(t.name=="Gamepad")t.gameObject.SetActive(false);
-        InitKeys();InitPose();
+        InitKeys();
     }
     void OnEnable(){
+        if(motion[0]!=null)InitPose();
         previousBackground=Application.runInBackground;Application.runInBackground=true;
     }
     void OnDisable(){
@@ -59,10 +60,13 @@ public partial class DesktopInputActivity : MonoBehaviour
     }
     void ResetAll(){
         sessions.Stop((M)15);ClearInput();ReleaseAudio();
-        wear=listening=false;
+        wear=listening=tipDown=havePoint=false;
+        Disconnect();MediaLevel(0);mouseTravel=Vector2.zero;
+        System.Array.Clear(clickEnd,0,3);System.Array.Clear(click,0,3);
         foreach(var m in motion)m?.Hide();
     }
     void Update(){
+        RestorePose();
         if(creator && creator.editing){
             if(!suspended)ResetAll();
             suspended=true;return;
