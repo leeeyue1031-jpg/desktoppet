@@ -73,7 +73,9 @@ public partial class DesktopInputActivity
     #endif
     bool ActiveForTyping=>!Active(M.Gamepad) && !Active(M.Tablet);
     void Hit(int index,int side){
-        if(!keyboardEnabled || !ActiveForTyping)return;
+        if(!keyboardEnabled)return;
+        if(Counting)totals.keys++;
+        if(!ActiveForTyping)return;
         sessions.Touch(M.Keyboard,keyboardIdle);
         if(Active(M.Keyboard))beats[side].Strike(sessions.Now,index);
     }

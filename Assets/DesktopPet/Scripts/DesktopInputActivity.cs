@@ -38,7 +38,7 @@ public partial class DesktopInputActivity : MonoBehaviour
         if(!pet || devices==null || devices.Length!=6){enabled=false;return;}
         creator=pet.GetComponent<PetCreatorUI>();
         if(lab){pet.creatorMode=true;pet.labMode=5;}
-        LoadPreferences();
+        LoadPreferences();LoadCompanion();
         var roots=gameObject.scene.GetRootGameObjects();
         for(int i=0;i<6;i++){
             if(!devices[i]){Debug.LogError("Device reference missing: "+i);enabled=false;return;}
@@ -62,7 +62,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     void OnDisable(){
         if(motion[0]==null)return;
         Application.runInBackground=previousBackground;
-        ResetAll();ReleasePose();desktop.Dispose();
+        SaveCompanion();ResetAll();ReleasePose();desktop.Dispose();if(uiFont)Destroy(uiFont);
     }
     void ResetAll(){
         sessions.Stop((M)15);ClearInput();ReleaseAudio();
@@ -90,7 +90,7 @@ public partial class DesktopInputActivity : MonoBehaviour
         if(!tabletEnabled)sessions.Stop(M.Tablet);
         Touch();
         if(!heldPet){PenState();GamepadState();Keys();Pointer();}
-        AudioState();Life();
+        AudioState();Life();Count();
         motion[0].Show(Active(M.Keyboard),dt);
         motion[1].Show(Active(M.Mouse),dt);
         motion[2].Show(Active(M.Gamepad),dt);

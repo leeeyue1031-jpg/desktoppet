@@ -379,7 +379,7 @@ public class PetCreatorUI : MonoBehaviour
 
     void OnGUI()
     {
-        if(!Application.isPlaying || !pet)return;
+        if(!Application.isPlaying || !pet || !editing)return;
         if(!icons)icons=Resources.Load<Texture2D>("Creator/Icons");
         if(!mouths)mouths=Resources.Load<Texture2D>("Creator/Mouths");
         if(!options)options=Resources.Load<Texture2D>("Creator/Options");

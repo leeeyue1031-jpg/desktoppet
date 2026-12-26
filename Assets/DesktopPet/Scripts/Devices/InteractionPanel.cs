@@ -107,10 +107,7 @@ public partial class DesktopInputActivity
     string Activity=>Active(M.Tablet)?"绘画 · 数位板与笔":Active(M.Gamepad)?"游戏 · 手柄":
         Active(M.Mouse)&&Active(M.Keyboard)?"键盘 + 鼠标":Active(M.Mouse)?"鼠标":Active(M.Keyboard)?"键盘":"待机";
     partial void Panel(){
-        if(!lab){
-            if(GUI.Button(new Rect(12,14,54,38),"☷"))settings=!settings;
-            if(!settings)return;
-        }
+        if(!lab){Menu();return;}
         if(text==null){
             text=new GUIStyle(GUI.skin.label){fontSize=16,wordWrap=true};
             button=new GUIStyle(GUI.skin.button){fontSize=16,fixedHeight=32};
