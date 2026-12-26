@@ -1,0 +1,58 @@
+Unity 6000.0.25f1c1 / synthetic only
+OK simulation lab active
+OK Keyboard hidden at rest
+OK Mouse hidden at rest
+OK Gamepad hidden at rest
+OK Headphones hidden at rest
+OK Earbuds hidden at rest
+OK DrawingTablet hidden at rest
+OK passive motion does not open props
+OK music and keyboard
+Game view keyboard 1103x621 Keyboard
+target (-0.40, 0.73, 0.60) (0.35, 0.73, 0.60) actual (-0.40, 0.73, 0.60) (0.35, 0.73, 0.60)
+palm distances 0.000 0.000
+OK palm target 0
+OK palm target 1
+OK keyboard plus mouse
+Game view combo 1103x621 Keyboard, Mouse
+target (-0.58, 0.74, 0.67) (0.89, 0.70, 0.60) actual (-0.58, 0.73, 0.67) (0.88, 0.71, 0.60)
+palm distances 0.000 0.012
+OK palm target 0
+OK palm target 1
+OK stick drift ignored
+OK controller priority and music
+Game view pad 1103x621 Gamepad
+target (-0.38, 0.78, 0.75) (0.36, 0.74, 0.75) actual (-0.38, 0.78, 0.75) (0.36, 0.75, 0.74)
+palm distances 0.000 0.012
+OK palm target 0
+OK palm target 1
+OK disconnected controller released
+OK tablet + paused earbuds; shortcut ignored
+Game view pen 1103x621 Tablet
+target (-0.48, 0.48, 0.63) (0.18, 0.57, 0.69) actual (-0.48, 0.53, 0.59) (0.22, 0.63, 0.62)
+palm distances 0.065 0.096
+OK palm target 0
+OK palm target 1
+OK tip lifted
+OK keyboard retracts
+Live availability: 未连接 / 播放器已打开 · 播放状态未知
+OK PetCreator references
+Game view hat 1103x621 Idle
+target (0.00, 0.00, 0.00) (0.00, 0.00, 0.00) actual (0.00, 0.00, 0.00) (0.00, 0.00, 0.00)
+palm distances 0.000 0.000
+OK accessory trim persistence
+Game view picker 1103x621 Idle
+target (0.00, 0.00, 0.00) (0.00, 0.00, 0.00) actual (0.00, 0.00, 0.00) (0.00, 0.00, 0.00)
+palm distances 0.000 0.000
+Game view decor 1103x621 Idle
+target (0.00, 0.00, 0.00) (0.00, 0.00, 0.00) actual (0.00, 0.00, 0.00) (0.00, 0.00, 0.00)
+palm distances 0.000 0.000
+OK no auto equipment in simulated idle
+OK keyboard captured
+OK combo captured
+OK pad captured
+OK pen captured
+OK hat captured
+OK picker captured
+OK decor captured
+PASS

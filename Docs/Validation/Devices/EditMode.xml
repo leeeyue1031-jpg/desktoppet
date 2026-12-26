@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="25" result="Passed" total="25" passed="25" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-26 19:08:16Z" end-time="2026-12-26 19:08:17Z" duration="0.6661383">
+  <test-suite type="TestSuite" id="1000" name="Momo Desktop Pet" fullname="Momo Desktop Pet" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-26 19:08:16Z" end-time="2026-12-26 19:08:17Z" duration="0.666138" total="25" passed="25" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1030" name="DesktopPet.Tests.dll" fullname="E:/unityproject/DesktopPet/Library/ScriptAssemblies/DesktopPet.Tests.dll" runstate="Runnable" testcasecount="25" result="Passed" start-time="2026-12-26 19:08:16Z" end-time="2026-12-26 19:08:17Z" duration="0.656493" total="25" passed="25" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="92928" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1031" name="DesktopPet" fullname="DesktopPet" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-26 19:08:16Z" end-time="2026-12-26 19:08:17Z" duration="0.650901" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1032" name="Tests" fullname="DesktopPet.Tests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-26 19:08:16Z" end-time="2026-12-26 19:08:17Z" duration="0.650351" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1006" name="AppearanceTests" fullname="DesktopPet.Tests.AppearanceTests" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-26 19:08:16Z" end-time="2026-12-26 19:08:17Z" duration="0.605126" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1007" name="CreatorOffsetsRoundTripAndClampPerSlot" fullname="DesktopPet.Tests.AppearanceTests.CreatorOffsetsRoundTripAndClampPerSlot" methodname="CreatorOffsetsRoundTripAndClampPerSlot" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" seed="438640536" result="Passed" start-time="2026-12-26 19:08:16Z" end-time="2026-12-26 19:08:17Z" duration="0.052121" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="CreatorPaletteKeepsChannelsIndependent" fullname="DesktopPet.Tests.AppearanceTests.CreatorPaletteKeepsChannelsIndependent" methodname="CreatorPaletteKeepsChannelsIndependent" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" seed="584637988" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.001350" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1014" name="ExtremeProfilesGenerateFiniteGeometry" fullname="DesktopPet.Tests.AppearanceTests.ExtremeProfilesGenerateFiniteGeometry" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.402125" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1010" name="ExtremeProfilesGenerateFiniteGeometry(0.75f,0.65f,Droop,Long)" fullname="DesktopPet.Tests.AppearanceTests.ExtremeProfilesGenerateFiniteGeometry(0.75f,0.65f,Droop,Long)" methodname="ExtremeProfilesGenerateFiniteGeometry" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" seed="1074977066" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.223523" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1011" name="ExtremeProfilesGenerateFiniteGeometry(1.3f,1.35f,Point,Curl)" fullname="DesktopPet.Tests.AppearanceTests.ExtremeProfilesGenerateFiniteGeometry(1.3f,1.35f,Point,Curl)" methodname="ExtremeProfilesGenerateFiniteGeometry" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" seed="1259726180" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.086294" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="ExtremeProfilesGenerateFiniteGeometry(1.3f,0.65f,Round,None)" fullname="DesktopPet.Tests.AppearanceTests.ExtremeProfilesGenerateFiniteGeometry(1.3f,0.65f,Round,None)" methodname="ExtremeProfilesGenerateFiniteGeometry" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" seed="1727406686" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.039011" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="ExtremeProfilesGenerateFiniteGeometry(0.75f,1.35f,None,None)" fullname="DesktopPet.Tests.AppearanceTests.ExtremeProfilesGenerateFiniteGeometry(0.75f,1.35f,None,None)" methodname="ExtremeProfilesGenerateFiniteGeometry" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" seed="424893666" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.044756" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1016" name="HandCurvesAreDetachedAndCanBeAsymmetric" fullname="DesktopPet.Tests.AppearanceTests.HandCurvesAreDetachedAndCanBeAsymmetric" methodname="HandCurvesAreDetachedAndCanBeAsymmetric" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" seed="1268368415" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.012227" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="PartialLegacyDataKeepsDefaultsAndClamps" fullname="DesktopPet.Tests.AppearanceTests.PartialLegacyDataKeepsDefaultsAndClamps" methodname="PartialLegacyDataKeepsDefaultsAndClamps" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" seed="1825694306" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.003530" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="PreviewRebuildMovesHitSurfaceAndRetainsPose" fullname="DesktopPet.Tests.AppearanceTests.PreviewRebuildMovesHitSurfaceAndRetainsPose" methodname="PreviewRebuildMovesHitSurfaceAndRetainsPose" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" seed="2127182786" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.089938" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="ReshapingUpdatesAnchorsAndPoseLeavesAppearanceIntact" fullname="DesktopPet.Tests.AppearanceTests.ReshapingUpdatesAnchorsAndPoseLeavesAppearanceIntact" methodname="ReshapingUpdatesAnchorsAndPoseLeavesAppearanceIntact" classname="DesktopPet.Tests.AppearanceTests" runstate="Runnable" seed="1118325535" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.001787" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1018" name="PetTests" fullname="DesktopPet.Tests.PetTests" classname="DesktopPet.Tests.PetTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.043707" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1025" name="AccuracyIncludesExtraCharacters" fullname="DesktopPet.Tests.PetTests.AccuracyIncludesExtraCharacters" methodname="AccuracyIncludesExtraCharacters" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="1846139557" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.001569" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="ClockRollbackDoesNotReward" fullname="DesktopPet.Tests.PetTests.ClockRollbackDoesNotReward" methodname="ClockRollbackDoesNotReward" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="1796250639" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.001713" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="ExperienceCarriesAcrossLevels" fullname="DesktopPet.Tests.PetTests.ExperienceCarriesAcrossLevels" methodname="ExperienceCarriesAcrossLevels" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="1941879384" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.000301" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="FeedingCostsCoinsAndCapsFood" fullname="DesktopPet.Tests.PetTests.FeedingCostsCoinsAndCapsFood" methodname="FeedingCostsCoinsAndCapsFood" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="1518603700" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.000387" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="FutureVersionIsNeverOverwritten" fullname="DesktopPet.Tests.PetTests.FutureVersionIsNeverOverwritten" methodname="FutureVersionIsNeverOverwritten" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="1811572988" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.017159" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="OfflineIsCappedAndIdempotent" fullname="DesktopPet.Tests.PetTests.OfflineIsCappedAndIdempotent" methodname="OfflineIsCappedAndIdempotent" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="5745556" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.000417" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="RestRecoversEnergy" fullname="DesktopPet.Tests.PetTests.RestRecoversEnergy" methodname="RestRecoversEnergy" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="1685998439" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.000686" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="SaveRoundTripAndBackupRecovery" fullname="DesktopPet.Tests.PetTests.SaveRoundTripAndBackupRecovery" methodname="SaveRoundTripAndBackupRecovery" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="1764456706" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.014611" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="TypingRejectsIncompleteAndDuplicateRewards" fullname="DesktopPet.Tests.PetTests.TypingRejectsIncompleteAndDuplicateRewards" methodname="TypingRejectsIncompleteAndDuplicateRewards" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="7461587" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.000745" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="UnicodeCombiningCharacterCountsOnce" fullname="DesktopPet.Tests.PetTests.UnicodeCombiningCharacterCountsOnce" methodname="UnicodeCombiningCharacterCountsOnce" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="464456031" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.000317" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="VisitRequestIsIdempotentAndRejectsUnknownFriend" fullname="DesktopPet.Tests.PetTests.VisitRequestIsIdempotentAndRejectsUnknownFriend" methodname="VisitRequestIsIdempotentAndRejectsUnknownFriend" classname="DesktopPet.Tests.PetTests" runstate="Runnable" seed="113659421" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.001246" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+      <test-suite type="TestFixture" id="1001" name="DeviceSessionTests" fullname="DeviceSessionTests" classname="DeviceSessionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.004674" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1002" name="KeyboardDeadlineAndIndependentMouse" fullname="DeviceSessionTests.KeyboardDeadlineAndIndependentMouse" methodname="KeyboardDeadlineAndIndependentMouse" classname="DeviceSessionTests" runstate="Runnable" seed="406819829" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.001102" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="PadDisconnectRestoresEligibleActivity" fullname="DeviceSessionTests.PadDisconnectRestoresEligibleActivity" methodname="PadDisconnectRestoresEligibleActivity" classname="DeviceSessionTests" runstate="Runnable" seed="1169202851" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.000394" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="TabletShortcutDoesNotQueueKeyboard" fullname="DeviceSessionTests.TabletShortcutDoesNotQueueKeyboard" methodname="TabletShortcutDoesNotQueueKeyboard" classname="DeviceSessionTests" runstate="Runnable" seed="436831945" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.000278" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="TwoTonesSurviveRoundTrip" fullname="DeviceSessionTests.TwoTonesSurviveRoundTrip" methodname="TwoTonesSurviveRoundTrip" classname="DeviceSessionTests" runstate="Runnable" seed="708300218" result="Passed" start-time="2026-12-26 19:08:17Z" end-time="2026-12-26 19:08:17Z" duration="0.001304" asserts="0">
+          <properties>
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+          <output><![CDATA[Saving results to: C:/Users/20327/AppData/LocalLow/DesktopPetPrototype/Momo Desktop Pet\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

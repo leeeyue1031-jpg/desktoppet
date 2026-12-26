@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-26 19:08:48Z" end-time="2026-12-26 19:08:52Z" duration="4.1546436">
+  <test-suite type="TestSuite" id="1010" name="Momo Desktop Pet" fullname="Momo Desktop Pet" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 19:08:48Z" end-time="2026-12-26 19:08:52Z" duration="4.154644" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1004" name="DesktopPet.PlayTests.dll" fullname="E:/unityproject/DesktopPet/Library/ScriptAssemblies/DesktopPet.PlayTests.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 19:08:48Z" end-time="2026-12-26 19:08:52Z" duration="4.146813" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="93032" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1005" name="DesktopPet" fullname="DesktopPet" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 19:08:48Z" end-time="2026-12-26 19:08:52Z" duration="4.145795" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1006" name="Tests" fullname="DesktopPet.Tests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 19:08:48Z" end-time="2026-12-26 19:08:52Z" duration="4.145303" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="RuntimeTests" fullname="DesktopPet.Tests.RuntimeTests" classname="DesktopPet.Tests.RuntimeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 19:08:48Z" end-time="2026-12-26 19:08:52Z" duration="4.143785" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="PreviewGeneratesHandsInPlayMode" fullname="DesktopPet.Tests.RuntimeTests.PreviewGeneratesHandsInPlayMode" methodname="PreviewGeneratesHandsInPlayMode" classname="DesktopPet.Tests.RuntimeTests" runstate="Runnable" seed="2134582854" result="Passed" start-time="2026-12-26 19:08:48Z" end-time="2026-12-26 19:08:48Z" duration="0.347431" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="SceneCreatesPetUiAndRespondsToInteraction" fullname="DesktopPet.Tests.RuntimeTests.SceneCreatesPetUiAndRespondsToInteraction" methodname="SceneCreatesPetUiAndRespondsToInteraction" classname="DesktopPet.Tests.RuntimeTests" runstate="Runnable" seed="417495093" result="Passed" start-time="2026-12-26 19:08:48Z" end-time="2026-12-26 19:08:52Z" duration="3.780188" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/20327/AppData/LocalLow/DesktopPetPrototype/Momo Desktop Pet\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

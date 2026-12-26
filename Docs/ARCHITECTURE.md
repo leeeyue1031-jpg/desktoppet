@@ -54,3 +54,9 @@ PetCreatorUI 使用 1280×720 逻辑坐标和缩放后的独立相机视口。Cr
 
 ### PetCreator 部件色
 PetLook v2 用可选 accessoryColors 按六个槽位存储覆盖色，空值沿用原色。五官复用 features.tint，耳尾和呆毛使用 modules.tint 乘色。Tools/Blender/face_atlas.py 统一生成 16 款嘴型遮罩与透明选项图。DesktopInputActivity 初始化关闭耳机，不再查询音乐进程。预制体编辑上下文不绘制旧调试面板。
+
+
+## 输入设备层
+PetCreator 和 InputInteractionLab 的相机绑定 DesktopInputActivity，复用同一组设备 Prefab。运行时只维护瞬时按下状态、每个键帽的弹簧和左右手最后一次动画冲量，不组成文本、不保存键序。ActivitySessions 跟踪四个截止时间，键鼠并行；手柄和数位板独占手部，新独占活动保护 220 ms。快捷键不排队，断开后按仍有效的会话恢复。音乐与手部独立。
+每帧先卸除上次关节偏移，Animator 更新后再加呼吸、头部、耳尾、呆毛、双手。道具从静态变换计算，掌心使用手套蒙皮局部空间、导入比例及骨骼局部参考点。手臂有伸展和位移上限。宠物编辑时暂停采样，退出时释放媒体管道。
+PetLook v2 兼容可选 accessoryTrim。区域按原部件名字匹配，花心保留原色。编辑网格和缩略图互不染色。名字通过铅笔临时展开，分类保留图标，形体参数显示名称。

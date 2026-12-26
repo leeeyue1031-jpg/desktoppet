@@ -38,3 +38,7 @@ Phase 2 的工作是建立弹簧、表情和次级运动，将形体参数用于
 
 ### 捏宠分类和调色
 PetCreator 场景 Play 后点铅笔进入编辑，左栏看图标及中文类别，选部件后在右侧选色，颜色旁的回转箭头恢复原色。体型和脸型每组按钮显示参数名。取消待机播放键和音乐软件自动戴耳机。见 Docs/Validation/CreatorColors。
+
+
+## 设备联动
+开发前备份 91731fb，标签 backup-before-device-interaction。分支 feature/device-interaction。[初学者操作](Tutorials/设备验收.md) 和 [测试](TEST_REPORT.md)。正式入口 PetCreator，独立验收 InputInteractionLab。设备程序不保存输入或屏幕；只有显式启动编辑器验收时才对合成示例导出 Game 视图。

@@ -51,3 +51,10 @@ Unity 6000.0.25f1c1 打开已保存的 GhostCatPreview.unity。实际编辑器 G
 
 ### PetCreator 部件色与可读性
 Unity 6000.0.25f1c1 在原工程 Play Mode 运行。运行时程序集编译成功。[嘴型](Validation/CreatorColors/6.png)、[体型](Validation/CreatorColors/1.png)、[装饰](Validation/CreatorColors/11.png)、[毛色](Validation/CreatorColors/10.png)、[眼睛](Validation/CreatorColors/5.png)、[退出编辑](Validation/CreatorColors/finished.png)。临时采样脚本在内存设置外观并切页，JSON 往返通过，切换 editing=false 后等待 3.3 秒耳机仍关闭，见 [原始结果](Validation/CreatorColors/review.log)。未点保存、未写入玩家存档，未逐项点击所有配件，未重跑完整测试套件或构建发行包。画面左侧手柄来自现有预制体。[编辑器日志摘录](Validation/CreatorColors/editor-excerpt.log) 含未用 callback 和字体引用清理提示，运行截图中文可见。
+
+
+## 设备交互与图标编辑器
+- 本机 Unity 6000.0.25f1c1。独立运行时编译与 Tools/Checks/SessionCheck.cs 验证截止、并行、独占、防抖及断开恢复。最终 [EditMode 25/25](Validation/Devices/EditMode.xml)，[PlayMode 2/2](Validation/Devices/PlayMode.xml)，PlayMode 两项覆盖原有预览与主场景。原始编辑器日志保留本机 Logs/DeviceReview.log、Logs/*Mode-5ca582a.log。
+- [模拟验收原始结果](Validation/Devices/review.log) 与 [键盘](Validation/Devices/keyboard.png)、[键鼠](Validation/Devices/combo.png)、[手柄](Validation/Devices/pad.png)、[数位板](Validation/Devices/pen.png)、[帽子](Validation/Devices/hat.png)、[调色](Validation/Devices/picker.png)、[装饰](Validation/Devices/decor.png)。首轮暴露手套 FBX 100 倍坐标换算和卸载时访问销毁对象，修正后 4 组默认姿态掌心参考点残差最大 0.096 单位，通过 0.17 阈值。不是碰撞体或全参数无穿模证明。
+- 实机探针识别到支持的播放器，GSMTC 未获得播放状态，没有假定播放。未连接手柄，未验证失焦、真实压感、真实高速输入、各款播放器播放暂停、长时资源消耗或完整 Windows 发行包。Unity 授权更新网络提示未阻止执行。媒体桥编译有 System.Runtime 版本统一警告。
+- 键盘模型只有 34 个键帽，多键映射到同一帽。后台使用 Windows 当前状态采样，极短事件可能漏掉，滚轮取决于 Unity 后台投递。XInput 取首台，其他手柄取 Unity 当前设备。现有模型无独立扳机，扳机与肩键共用行程。入耳式、头带和远端笔触可能需适配极端体型。画笔降级仅在白名单前台左键时触发，不能区分画布和工具栏。

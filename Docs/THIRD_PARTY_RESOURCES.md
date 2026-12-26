@@ -12,3 +12,14 @@ KuroCat 仍作为技术参考，沿用现有 KUROCAT_REFERENCE.md。没有新增
  
 ## PetCreator 图形选项
 使用 Tabler Icons 3.34.1（https://github.com/tabler/tabler-icons/tree/v3.34.1），MIT 授权，版权和许可见 Assets/DesktopPet/Resources/Creator/Tabler-LICENSE.txt。离线用 @resvg/resvg-js 2.6.2 将 SVG 栅格化到 Icons.png。图集前两行兼作胸饰透明度蒙版。Options.png 由项目自有模型和五官通道离线生成。沿用现有 IMGUI 和 Built-In，未新增运行时包、付费资产或原生依赖。Windows 实机验证范围见 TEST_REPORT，Android 未测试。
+
+
+## Windows 设备联动
+复核与选型。Unity 6000.0.25f1c1 Built-In。沿用项目已锁定的 com.unity.inputsystem 1.11.2、Unity 的包许可证与已有 .NET 框架。未安装外部输入 DLL 或付费资产。
+- [ayangweb/BongoCat](https://github.com/ayangweb/BongoCat) Apache-2.0，延用已有输入与角色映射分离思路。[Mver](https://github.com/MMmmmoko/Bongo-Cat-Mver) MIT，C++ overlay 只作左右手响应参考。
+- [qianyiai/KuroCat](https://github.com/qianyiai/KuroCat) MIT，见 KUROCAT_REFERENCE.md 关于 Spring1D/3D、独立动作与静止挂点的分析。不同于同名的 [chanke17/KuroCat](https://github.com/chanke17/KuroCat)。不复制模型或上游代码。
+- [Vortice.Windows](https://github.com/amerkoleci/Vortice.Windows) MIT，维护中的 .NET 绑定，当前只需单个 XInput 调用。[OpenUPM HIDrogen](https://openupm.com/packages/com.thenathannator.hidrogen/) 与 [Asset Store Input Hub](https://assetstore.unity.com/packages/tools/input-management/input-hub-a-complete-input-management-system-for-unity-408138) 增加原生后端或控制框架，未确认全部目标版本与再分发条件，未引入。Windows 专用功能不声明 Android 支持。
+- [Unity InputSettings](https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/api/UnityEngine.InputSystem.InputSettings.html) 与 [Windows Raw Input](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerrawinputdevices)。避免抢占 Unity 已有窗口注册。使用 Unity 当前设备、现有 Win32 按下状态及 [XInputGetState](https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetstate)，不用全局钩子。
+- [GSMTC](https://learn.microsoft.com/uwp/api/windows.media.control.globalsystemmediatransportcontrolssession.getplaybackinfo) 经 Tools/Media/PetMedia.cs 构建的本地子进程读取白名单播放状态，无标题、歌词、封面或音频采集。Windows SDK 10.0.26100.0 和 .NET Framework 4.7.1 引用程序集可通过 Tools/Media/Build.ps1 重建。
+- [WM_POINTERUPDATE](https://learn.microsoft.com/windows/win32/inputmsg/wm-pointerupdate) 与 [Wacom Wintab 压力示例](https://github.com/Wacom-Developer/wacom-device-kit-windows)（MIT 示例）。指针投递和驱动存在窗口限制，先用 Unity Pen，未安装驱动或 WinTab 运行库。
+
