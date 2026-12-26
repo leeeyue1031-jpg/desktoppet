@@ -23,3 +23,14 @@ KuroCat 仍作为技术参考，沿用现有 KUROCAT_REFERENCE.md。没有新增
 - [GSMTC](https://learn.microsoft.com/uwp/api/windows.media.control.globalsystemmediatransportcontrolssession.getplaybackinfo) 经 Tools/Media/PetMedia.cs 构建的本地子进程读取白名单播放状态，无标题、歌词、封面或音频采集。Windows SDK 10.0.26100.0 和 .NET Framework 4.7.1 引用程序集可通过 Tools/Media/Build.ps1 重建。
 - [WM_POINTERUPDATE](https://learn.microsoft.com/windows/win32/inputmsg/wm-pointerupdate) 与 [Wacom Wintab 压力示例](https://github.com/Wacom-Developer/wacom-device-kit-windows)（MIT 示例）。指针投递和驱动存在窗口限制，先用 Unity Pen，未安装驱动或 WinTab 运行库。
 
+## 桌面陪伴资源复核
+
+已在 Blender 4.3.2 导入 [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47) 的 Knight.glb、spellbook_open.fbx。[原始许可](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/blob/672074b73ba276876a19e8816ecdc5241817ab47/LICENSE.txt) 随文件保存在 ArtSource/KayKit。作者 Kay Lousberg，CC0，允许商业使用、修改、再分发，无强制署名。只取公开基础包，未引入收费包。游戏只加载 Vanilla 骨架的采样轨道和书本几何。小电视用项目材质自行组合。未导入第三方代码、额外 UPM 包或未经许可的贴图。
+
+筛选依据是短肢双足动作、公开仓库可再分发、能在 Blender 批量提取、无需改变 Unity Generic Rig 和内置渲染。检索词包括卡通动物、双足、Chibi、Mascot、Low Poly Pet、Cartoon Animal、Procedural Animation、Animation Retargeting。以下为候选与排除记录，未下载项不授权本项目使用。
+
+- [itch.io KayKit](https://kaylousberg.itch.io/kaykit-character-animations) 与 [Quaternius Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) 是可继续考察的动画来源。本轮固定到附许可、可直接取得 GLB 的 KayKit GitHub 快照。不同来源的额外包需另核。
+- [Unity Asset Store Cartoon Cat](https://assetstore.unity.com/packages/3d/characters/animals/mammals/cartoon-cat-70180)、[Mixamo](https://www.mixamo.com/)、[Sketchfab 双足猫](https://sketchfab.com/3d-models/bipedal-cat-rigged-and-animated-0ca48b993335464d8ceeab27a75c4984)、[Superhive](https://superhivemarket.com/products/cartoon-dog-)、[Fab](https://www.fab.com/listings/cffb557b-de6e-4aee-ade0-01f933794d3f)、[CGTrader](https://www.cgtrader.com/3d-models/animal/mammal/dog-pack) 有购买、登录、物种或再发布适用范围问题，未确认全部源码再分发权，排除。
+- [Mesh2Motion](https://mesh2motion.org/) 属重新绑定工具，现有绑定可用。[Hugging Face 动作集](https://huggingface.co/datasets/Kinemiq/free-game-animations) 未逐资产核授权。OpenGameArt、Kenney 家具页访问受限，BlenderKit 仅得到状态信息，均未导入。
+- 对读 [VPet MainLogic](https://github.com/LorisYounger/VPet/blob/main/VPet-Simulator.Core/Display/MainLogic.cs) 与 [MainDisplay](https://github.com/LorisYounger/VPet/blob/main/VPet-Simulator.Core/Display/MainDisplay.cs) 的随机动作池、触摸和屏幕边界思路。与上文 KuroCat 和 BongoCat 一样仅参考设计。对比 [UniWindowController](https://github.com/kirurobo/UniWindowController) 和 [OpenUPM](https://openupm.com/packages/com.kirurobo.uniwinc/)，保留项目原有 Win32 色键技术，避免增加原生插件与平台维护面。
+- [Unity Generic 动画](https://docs.unity3d.com/Manual/GenericAnimations.html) 适合原有非人形小骨架，单节手臂不适合直接挂双节 IK。沿用已有手掌目标解算器和已锁定的输入包，Blender 只用内置 glTF 和 FBX 导入器。Windows 64 位专用窗口与媒体桥不承诺 Android 兼容。

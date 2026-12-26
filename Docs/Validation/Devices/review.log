@@ -15,22 +15,22 @@ OK palm target 0
 OK palm target 1
 OK keyboard plus mouse
 Game view combo 1103x621 Keyboard, Mouse
-target (-0.58, 0.74, 0.67) (0.89, 0.70, 0.60) actual (-0.58, 0.73, 0.67) (0.88, 0.71, 0.60)
-palm distances 0.000 0.012
+target (-0.58, 0.74, 0.67) (0.89, 0.70, 0.60) actual (-0.58, 0.73, 0.67) (0.87, 0.72, 0.58)
+palm distances 0.000 0.038
 OK palm target 0
 OK palm target 1
 OK stick drift ignored
 OK controller priority and music
 Game view pad 1103x621 Gamepad
-target (-0.38, 0.78, 0.75) (0.36, 0.74, 0.75) actual (-0.38, 0.78, 0.75) (0.36, 0.75, 0.74)
-palm distances 0.000 0.012
+target (-0.38, 0.78, 0.75) (0.36, 0.74, 0.75) actual (-0.38, 0.78, 0.75) (0.36, 0.74, 0.74)
+palm distances 0.000 0.003
 OK palm target 0
 OK palm target 1
 OK disconnected controller released
 OK tablet + paused earbuds; shortcut ignored
 Game view pen 1103x621 Tablet
-target (-0.48, 0.48, 0.63) (0.18, 0.57, 0.69) actual (-0.48, 0.53, 0.59) (0.22, 0.63, 0.62)
-palm distances 0.065 0.096
+target (-0.48, 0.48, 0.63) (0.18, 0.57, 0.69) actual (-0.48, 0.49, 0.62) (0.19, 0.60, 0.66)
+palm distances 0.009 0.041
 OK palm target 0
 OK palm target 1
 OK tip lifted

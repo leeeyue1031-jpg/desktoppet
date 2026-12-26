@@ -42,3 +42,11 @@ PetCreator 场景 Play 后点铅笔进入编辑，左栏看图标及中文类别
 
 ## 设备联动
 开发前备份 91731fb，标签 backup-before-device-interaction。分支 feature/device-interaction。[初学者操作](Tutorials/设备验收.md) 和 [测试](TEST_REPORT.md)。正式入口 PetCreator，独立验收 InputInteractionLab。设备程序不保存输入或屏幕；只有显式启动编辑器验收时才对合成示例导出 Game 视图。
+
+## 当前交付 · Windows 桌面陪伴测试版
+
+以此段为准。[启动与验收](Tutorials/桌面陪伴.md) · [动作清单](ANIMATION_LIBRARY.md) · [测试结果](TEST_REPORT.md) · [相机实录](Validation/Companion/vanilla.gif)。
+
+从 feature/device-interaction 的 0009f08 创建 backup-before-desktop-companion，后续位于 feature/desktop-companion。桌面入口改为捏宠完成后右击宠物。耳机只在受支持的音乐应用运行时自动出现，或在实验室手动模拟。保留旧场景和原始 Blender 文件。
+
+核心提交按 git log 追溯。21d7f4e 代表动作，2faf0c9 窗口与托盘，d8b0dca 动态互动，9aef468 扩展轨道，36cb90c 菜单统计，087892a 书本和视频，d84bf0b 验收室和构建，e5a0190 卸载和取景修复，04856b5 多外观验收，bdd31cc 情绪计时和持笔修正。
