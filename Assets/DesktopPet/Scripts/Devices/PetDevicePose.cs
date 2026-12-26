@@ -8,16 +8,16 @@ public partial class DesktopInputActivity
     sealed class Joint {
         public readonly Transform t;
         Quaternion local;
-        Vector3 position;
+        Vector3 position,scale;
         bool saved;
         public Joint(Transform bone){t=bone;}
-        public void Save(){if(!t)return;local=t.localRotation;position=t.localPosition;saved=true;}
+        public void Save(){if(!t)return;local=t.localRotation;position=t.localPosition;scale=t.localScale;saved=true;}
         public void Add(float pitch,float yaw,float roll){
             if(t)t.rotation=Quaternion.Euler(pitch,yaw,roll)*t.rotation;
         }
         public void Restore(){
             if(!saved || !t)return;
-            t.SetLocalPositionAndRotation(position,local);saved=false;
+            t.localScale=scale;t.SetLocalPositionAndRotation(position,local);saved=false;
         }
     }
     readonly Joint[] joints=new Joint[8];
@@ -30,7 +30,7 @@ public partial class DesktopInputActivity
     readonly float[] depth=new float[11],velocity=new float[11];
     readonly int[] masks={8192,32768,16384,4096,256,512,32,16,64,128,15};
     Transform pen,tip,grip,head,earL,earR;
-    Quaternion penRotation;
+    
     Vector2 inkPoint;
     float inkHeight=.15f,groove,nextBlink;
     Mesh baked;
@@ -45,7 +45,7 @@ public partial class DesktopInputActivity
         foreach(var r in devices[4].GetComponentsInChildren<Renderer>(true))
             r.enabled=(earL && r.transform.IsChildOf(earL)) || (earR && r.transform.IsChildOf(earR));
         pen=Part(5,"Stylus");tip=Part(5,"Tip");grip=Part(5,"Grip");
-        if(pen)penRotation=pen.rotation;
+
         string[] parts={"Button_0","Button_1","Button_2","Button_3","Shoulder_Left","Shoulder_Right","Menu_Left","Menu_Right","Stick_Left","Stick_Right","DPad"};
         for(int i=0;i<parts.Length;i++){
             var t=controls[i]=Part(2,parts[i]);
@@ -82,7 +82,7 @@ public partial class DesktopInputActivity
         if(pen && tip && motion[5].Weight>0){
             inkPoint=Vector2.Lerp(inkPoint,nib,1-Mathf.Exp(-dt*25));
             inkHeight=Mathf.MoveTowards(inkHeight,tipDown?0:.15f,dt*1.6f);
-            pen.rotation=Quaternion.AngleAxis(-54+pressure*12,Vector3.forward)*penRotation;
+            pen.rotation=Quaternion.FromToRotation(grip.position-tip.position,new Vector3(.85f,1+pressure*.3f,-.45f))*pen.rotation;
             var center=Part(5,"SurfaceCenter");
             Vector3 at=center?center.position:motion[5].root.position+Vector3.up*.14f;
             pen.position+=at+new Vector3((inkPoint.x-.5f)*.92f,inkHeight,(.5f-inkPoint.y)*.60f)*motion[5].Weight-tip.position;
@@ -93,8 +93,8 @@ public partial class DesktopInputActivity
         phones.SetPositionAndRotation(head.position+Vector3.up*.10f+Vector3.forward*.12f,Quaternion.Euler(0,0,groove*4)*motion[3].rest);
         if(motion[3].Weight>0)phones.localScale=Vector3.Scale(phones.localScale,new Vector3((pet.look.modules[0].id=="dog"?1.19f:1)*width,1+.13f*pet.look.Weight(1),1));
         if(motion[4].Weight>0 && earL && earR){
-            var center=head.position+new Vector3(0,.06f,.26f);
-            var offset=Vector3.right*(.60f*width*motion[4].Weight);
+            var center=head.position+new Vector3(0,.40f,.38f);
+            var offset=Vector3.right*(.70f*width*motion[4].Weight);
             earL.position=center-offset;earR.position=center+offset;
         }
     }
@@ -113,6 +113,7 @@ public partial class DesktopInputActivity
             if(anchor){
                 var stick=right?stickR:stickL;
                 float action=right?Mathf.Max(Mathf.Max(depth[0],depth[1]),Mathf.Max(depth[2],depth[3])):depth[10];
+                action=Mathf.Max(action,right?depth[5]:depth[4]);
                 at=anchor.position+new Vector3(-sign*.04f+stick.x*.06f,.095f+stick.y*.052f-.034f*action,.04f);
                 use=true;
             }
@@ -127,7 +128,7 @@ public partial class DesktopInputActivity
             at=motion[0].root.position+new Vector3(sign*.36f,.345f,0);
             if(beat.cap>=0 && caps[beat.cap].t){
                 var key=caps[beat.cap].t;
-                at.x=Mathf.Lerp(at.x,key.position.x,.62f);
+                at.x=Mathf.Lerp(at.x,motion[0].root.position.x+sign*Mathf.Abs(key.position.x-motion[0].root.position.x),.65f);
                 at.z=Mathf.Lerp(at.z,key.position.z,.72f);
                 at.y=Mathf.Lerp(at.y,key.position.y+.175f,strike);
             }
@@ -135,14 +136,23 @@ public partial class DesktopInputActivity
         }
         amount[index]=Mathf.MoveTowards(amount[index],use?1:0,dt*10);
         if(amount[index]<=0)return;
+        // Mitten is rigidly weighted to Arm. BakeMesh uses mesh-local coordinates
+        // (the imported FBX transform has a 100x scale). Sample on the palm side.
         hand.BakeMesh(baked,true);
-        Vector3 palm=hand.transform.position+hand.transform.rotation*baked.bounds.center;
-        if(use)goal[index]=Vector3.Lerp(goal[index],at,1-Mathf.Exp(-dt*45));
+        Vector3 center=hand.transform.TransformPoint(baked.bounds.center);
+        Vector3 palm=arm.position+1.36f*(center-arm.position);
+        if(amount[index]<=dt*10)goal[index]=palm;
+        if(use)goal[index]=Vector3.Lerp(goal[index],at,1-Mathf.Exp(-dt*55));
         targets[index]=Vector3.Lerp(palm,goal[index],amount[index]);
-        arm.rotation=Quaternion.FromToRotation(palm-arm.position,targets[index]-arm.position)*arm.rotation;
-        var predicted=hand.transform.position+hand.transform.rotation*baked.bounds.center;
-        arm.position+=Vector3.ClampMagnitude(targets[index]-predicted,.19f);
-        palmCenter[index]=hand.transform.position+hand.transform.rotation*baked.bounds.center;
+        var attachment=arm.InverseTransformPoint(palm);
+        var distance=(targets[index]-arm.position).magnitude;
+        float extend=Mathf.Clamp(distance/Mathf.Max(.01f,(palm-arm.position).magnitude),.85f,1.73f);
+        arm.localScale=Vector3.Scale(arm.localScale,new Vector3(1,extend,1));
+        var projected=arm.TransformPoint(attachment);
+        arm.rotation=Quaternion.FromToRotation(projected-arm.position,targets[index]-arm.position)*arm.rotation;
+        var predicted=arm.TransformPoint(attachment);
+        arm.position+=Vector3.ClampMagnitude(targets[index]-predicted,.14f);
+        palmCenter[index]=arm.TransformPoint(attachment);
     }
     partial void Pose(){
         foreach(var j in joints)j.Save();
@@ -156,7 +166,7 @@ public partial class DesktopInputActivity
             joints[6].Add(0,0,-Mathf.Sin(t*2.8f)*2);
         }
         if(pet.look.modules[2].id!="none")joints[7].Add(0,0,Mathf.Sin(t*3)*3);
-        if(t>=nextBlink && !pet.HasExpression){
+        if(!paused && t>=nextBlink && !pet.HasExpression){
             nextBlink=t+4.1f;
             pet.Expression("closed",null,.11f);
         }

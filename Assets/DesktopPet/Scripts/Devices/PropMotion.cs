@@ -5,7 +5,7 @@ public sealed class PropMotion {
     readonly Vector3 scale;
     public float Weight {get;private set;}
     public PropMotion(Transform t){root=t;rest=t.rotation;scale=t.localScale;Hide();}
-    public void Hide(){Weight=0;root.gameObject.SetActive(false);}
+    public void Hide(){Weight=0;if(root)root.gameObject.SetActive(false);}
     public void Show(bool show,float dt){
         Weight=Mathf.MoveTowards(Weight,show?1:0,dt*8);
         if(root.gameObject.activeSelf!=(Weight>0))root.gameObject.SetActive(Weight>0);

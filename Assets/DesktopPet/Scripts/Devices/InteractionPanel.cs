@@ -90,7 +90,7 @@ public partial class DesktopInputActivity
         if(B("松开"))PadInput(0,Vector2.zero,Vector2.zero,0,0);
         EndRow();
         StartRow();
-        if(B("归中")){stickL=stickR=Vector2.zero;triggerL=triggerR=buttons=0;}
+        if(B("仅连接")){connected=true;padInfo="模拟";}
         if(B("断开"))Disconnect();
         EndRow();
         L("笔尖 X / Y / 压力");
@@ -119,6 +119,13 @@ public partial class DesktopInputActivity
         var matrix=GUI.matrix;float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f);
         GUI.matrix=Matrix4x4.Scale(new Vector3(scale,scale,1));
         float w=Screen.width/scale,h=Screen.height/scale;
+        if(lab){
+            var old=GUI.color;
+            GUI.color=new Color32(62,67,81,255);
+            GUI.DrawTexture(new Rect(0,0,w*.225f,h),Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(w*.75f,0,w*.25f,h),Texture2D.whiteTexture);
+            GUI.color=old;
+        }
         GUILayout.BeginArea(new Rect(0,lab?0:68,w*.225f,lab?h:h-68),GUI.skin.box);
         leftScroll=GUILayout.BeginScrollView(leftScroll);
         if(lab){
@@ -129,6 +136,7 @@ public partial class DesktopInputActivity
                 L("键鼠 · Unity / Windows 当前状态");
                 L("手柄 · "+padInfo);
                 L(padBackground?"已收到失焦手柄输入":"失焦手柄输入未验证");
+                L(Application.isFocused?"当前有焦点":"当前失焦");
                 L(penAvailable?"Unity Pen 已连接":"未发现可读压感笔");
                 L(inDrawingApp?"前台为绘画软件":"前台非白名单绘画软件");
             }

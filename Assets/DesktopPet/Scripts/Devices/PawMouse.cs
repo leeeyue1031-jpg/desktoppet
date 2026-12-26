@@ -9,7 +9,7 @@ public partial class DesktopInputActivity
     readonly Transform[] switches=new Transform[3];
     Vector2 mouseTravel, prevPoint;
     float wheel;
-    int mouseHeld;
+
     bool havePoint;
     #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
     [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
@@ -43,10 +43,12 @@ public partial class DesktopInputActivity
                 if(mouse.rightButton.wasPressedThisFrame)buttons|=2;
                 if(mouse.middleButton.wasPressedThisFrame)buttons|=4;
             }
-            float scroll=mouse==null?0:mouse.scroll.ReadValue().y;
-            MouseAction(buttons,Mathf.Clamp(scroll,-3,3),havePoint?point-prevPoint:Vector2.zero);
-            prevPoint=point;havePoint=true;mouseHeld=buttons;
-        }else{mouseHeld=0;havePoint=false;}
+            float scroll=mouse==null || !mouse.enabled?0:mouse.scroll.ReadValue().y;
+            float px=Input.mousePosition.x/Mathf.Max(1,Screen.width);
+            bool onPanel=Application.isFocused && (settings || (lab && (px<.225f || px>.75f)));
+            if(!onPanel)MouseAction(buttons,Mathf.Clamp(scroll,-3,3),havePoint?point-prevPoint:Vector2.zero);
+            prevPoint=point;havePoint=true;
+        }else{havePoint=false;}
         if(!Active(M.Mouse))mouseTravel=Vector2.zero;
         for(int i=0;i<3;i++){
             click[i]=Mathf.MoveTowards(click[i],sessions.Now<clickEnd[i]?1:0,dt*24);

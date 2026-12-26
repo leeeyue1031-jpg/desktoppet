@@ -38,7 +38,7 @@ public class PetPreview : MonoBehaviour {
     #endif
     void UpdateGaze(){
         #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
-        if (!Application.isPlaying || meshes == null || !look.Valid()) return;
+        if (!Application.isPlaying || meshes == null || look?.features?.Length!=5 || look.features[0]==null) return;
         string eye = expressionEye ?? look.features[0].id;
         if (eye != null && eye.IndexOf("closed", StringComparison.OrdinalIgnoreCase) >= 0) return;
         if (animator && animator.GetCurrentAnimatorStateInfo(0).IsName("Sleep")) return;
