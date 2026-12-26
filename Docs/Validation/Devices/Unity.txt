@@ -1,0 +1,7 @@
+Device | mesh parts | imported vertices | triangles | x y z bounds | tested transforms
+Keyboard | 41 | 6832 | 3740 | (1.520, 0.224, 0.685) | SlopedDeck Space Key_1_01 Key_4_10
+Mouse | 6 | 1390 | 756 | (0.452, 0.299, 0.611) | Click_Left Click_Right ScrollWheel
+Gamepad | 17 | 3634 | 2032 | (1.191, 0.290, 0.625) | Stick_Left Stick_Right DPad Button_3 Shoulder_Left Shoulder_Right
+Headphones | 20 | 5408 | 3000 | (2.068, 1.293, 0.496) | Headband SoftLining Hinge_Left Hinge_Right CupPivot_Left CupPivot_Right Cushion_Left Cushion_Right Wear Neck Carry
+Earbuds | 20 | 5988 | 3268 | (0.753, 0.694, 0.775) | LidHinge Bud_Left Bud_Right CaseBody TrayBed
+DrawingTablet | 16 | 3396 | 1876 | (1.440, 0.296, 0.973) | Stylus Tip Grip DrawingArea Shortcut_3

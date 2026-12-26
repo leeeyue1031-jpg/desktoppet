@@ -1,0 +1,112 @@
+{
+    "version": 2,
+    "shape": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+    ],
+    "face": "Round",
+    "body": "Standard",
+    "coat": "cream",
+    "baseColor": "FDE8CD",
+    "secondary": "FFF3E1",
+    "marking": "9D7659",
+    "modules": [
+        {
+            "id": "dog",
+            "tint": "FFFFFF",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "size": 0.0,
+            "angle": 0.0
+        },
+        {
+            "id": "curl",
+            "tint": "FFFFFF",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "size": 0.0,
+            "angle": 0.0
+        },
+        {
+            "id": "curl",
+            "tint": "FFFFFF",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "size": 0.0,
+            "angle": 0.0
+        }
+    ],
+    "features": [
+        {
+            "id": "oval",
+            "tint": "573C30",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "size": 0.0,
+            "angle": 0.0
+        },
+        {
+            "id": "none",
+            "tint": "573C30",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "size": 0.0,
+            "angle": 0.0
+        },
+        {
+            "id": "cat",
+            "tint": "573C30",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "size": 0.0,
+            "angle": 0.0
+        },
+        {
+            "id": "double",
+            "tint": "654635",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "size": 0.0,
+            "angle": 0.0
+        },
+        {
+            "id": "oval",
+            "tint": "F2B8AC",
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "size": 0.0,
+            "angle": 0.0
+        }
+    ],
+    "accessories": [
+        "star",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+    ]
+}

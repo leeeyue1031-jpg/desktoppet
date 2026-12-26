@@ -1,0 +1,32 @@
+{
+  "Keyboard": {
+    "vertices": 1952,
+    "triangles": 3740,
+    "parts": 41
+  },
+  "Mouse": {
+    "vertices": 390,
+    "triangles": 756,
+    "parts": 6
+  },
+  "Gamepad": {
+    "vertices": 1050,
+    "triangles": 2032,
+    "parts": 17
+  },
+  "Headphones": {
+    "vertices": 1536,
+    "triangles": 3000,
+    "parts": 20
+  },
+  "Earbuds": {
+    "vertices": 1664,
+    "triangles": 3268,
+    "parts": 20
+  },
+  "DrawingTablet": {
+    "vertices": 970,
+    "triangles": 1876,
+    "parts": 16
+  }
+}

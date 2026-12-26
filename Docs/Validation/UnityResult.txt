@@ -1,0 +1,3 @@
+PET CHECK 24 animated skin combinations passed
+PET VERIFIED Idle,Walk,Wave meshes=34 shapes=12 bounds=Center: (0.00, 1.21, -0.11), Extents: (1.16, 1.33, 0.69)
+Exiting without the bug reporter. Application will terminate with return code 0

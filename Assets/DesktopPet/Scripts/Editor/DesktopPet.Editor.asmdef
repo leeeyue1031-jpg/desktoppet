@@ -1,0 +1,1 @@
+{"name":"DesktopPet.Editor","references":["DesktopPet.Runtime"],"includePlatforms":["Editor"],"autoReferenced":true}

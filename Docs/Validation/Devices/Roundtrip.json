@@ -1,0 +1,123 @@
+[
+  {
+    "device": "Keyboard",
+    "dimensions": [
+      1.52,
+      0.681,
+      0.2232
+    ],
+    "pivots": 45,
+    "articulated": [
+      "Key_2_02",
+      "Space"
+    ],
+    "vertices": 1952,
+    "triangles": 3740,
+    "parts": 41
+  },
+  {
+    "device": "Mouse",
+    "dimensions": [
+      0.452,
+      0.6106,
+      0.299
+    ],
+    "pivots": 8,
+    "articulated": [
+      "Click_Left",
+      "ScrollWheel"
+    ],
+    "vertices": 390,
+    "triangles": 756,
+    "parts": 6
+  },
+  {
+    "device": "Gamepad",
+    "dimensions": [
+      1.1911,
+      0.6249,
+      0.29
+    ],
+    "pivots": 22,
+    "articulated": [
+      "Button_2",
+      "DPad",
+      "Stalk",
+      "ThumbPad",
+      "Stalk.001",
+      "ThumbPad.001"
+    ],
+    "vertices": 1050,
+    "triangles": 2032,
+    "parts": 17
+  },
+  {
+    "device": "Headphones",
+    "dimensions": [
+      2.068,
+      0.496,
+      1.293
+    ],
+    "pivots": 30,
+    "articulated": [
+      "Headband",
+      "CupInset_Left",
+      "CupShell_Left",
+      "Cushion_Left",
+      "Paw_0",
+      "Paw_1",
+      "Paw_2",
+      "Paw_3",
+      "Speaker_Left",
+      "Yoke_Left",
+      "CupInset_Right",
+      "CupShell_Right",
+      "Cushion_Right",
+      "Paw_0.001",
+      "Paw_1.001",
+      "Paw_2.001",
+      "Paw_3.001",
+      "Speaker_Right",
+      "Yoke_Right",
+      "SoftLining"
+    ],
+    "vertices": 1536,
+    "triangles": 3000,
+    "parts": 20
+  },
+  {
+    "device": "Earbuds",
+    "dimensions": [
+      0.753,
+      0.746,
+      0.6939
+    ],
+    "pivots": 26,
+    "articulated": [
+      "LidCrown",
+      "LidLining",
+      "LidShell"
+    ],
+    "vertices": 1664,
+    "triangles": 3268,
+    "parts": 20
+  },
+  {
+    "device": "DrawingTablet",
+    "dimensions": [
+      1.44,
+      0.973,
+      0.296
+    ],
+    "pivots": 21,
+    "articulated": [
+      "Shortcut_1",
+      "Barrel",
+      "Nib",
+      "PenGrip"
+    ],
+    "vertices": 970,
+    "triangles": 1876,
+    "parts": 16
+  }
+]

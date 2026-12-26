@@ -1,0 +1,53 @@
+# Phase 0 测试基线 · 2026-12-03
+
+使用本机 D:/unity/6000.0.25f1c1/Editor/Unity.exe，依次执行 -batchmode -nographics -projectPath E:/unityproject/DesktopPet -runTests -testPlatform EditMode 或 PlayMode，分别指定 -testResults 与 -logFile。
+
+|本轮实测|结果|覆盖|
+|---|---|---|
+|EditMode|11/11 通过|经验跨级、离线封顶及回拨、喂食、休息、练习准确率与重复领奖、Unicode、好友访问幂等、存档恢复与未来版本保护。|
+|PlayMode|1/1 通过|加载 DesktopPet，创建 UI，互动、休息、睡眠帧进入循环及醒来、暂停经验、移动布局。测试使用隔离存档目录。|
+
+原始结果见 [EditMode](Validation/dp-phase0-EditMode.xml) 和 [PlayMode](Validation/dp-phase0-PlayMode.xml)。启动日志出现 LicensingClient 校验和访问令牌提示，测试仍正常完成。历史构建日志单独保存在 Validation。本轮未构建新版 Player。
+
+阶段 1–6 验收尚未执行。后续用 Window > Analysis > Profiler，连接同分辨率的 Windows Development Player，关闭 Deep Profile，分别记录空闲、睡眠、隐藏、持续打字和抚摸的 CPU Timeline、GC Alloc、GPU、帧时中位数与 P95。先取旧版基准，再以同配置采新版；记录硬件、分辨率、实际帧率与采样时长。建议持续运行至少一小时，对预热后、100 次换角后、运行结束的 Mesh、Material、Texture 数和托管内存做对照。GPU 模块不可用时单列缺项。无图形 batchmode 结果不足以判断外观、色键、真实键鼠或长期性能。
+
+## Phase 1 · Unity 渲染与几何回归
+
+用 Unity 6000.0.25f1c1 图形 batchmode 执行 DesktopPet.Editor.GhostCatPreviewCapture.Create，在 Built-In 相机输出 640×640 PNG。复核了三个模板的颜色、轮廓、耳尾差异，以及 Momo 正交、22° 透视和转身压缩的截图。原图按可见边界裁切，用于同屏比较。预览使用深色背景，桌面色键边缘留到 Windows Player 集成验证。
+
+- EditMode 18/18。包含 11 项原测试和 7 项外观测试。覆盖缺字段旧配置、越界、未知版本、极端胖瘦与眼型组合、三种耳形和隐藏耳尾、有限网格顶点、形体调整后的挂点、压缩后的命中和换形时保留姿态。
+- PlayMode 1/1。原生产场景、成长暂停、睡眠序列和移动布局通过。
+- 当前碰撞体仅在生成或姿态变化时重建。持续动画的 CPU、GPU、GC 与资源长期测试留待 Phase 2–6。附加配件目前提供配置槽和挂点，真实输入会话与键盘道具留待 Phase 3。
+
+[对照图](Validation/Phase1/comparison.png) · [EditMode XML](Validation/Phase1/EditMode.xml) · [PlayMode XML](Validation/Phase1/PlayMode.xml)
+
+## Phase 1 整改实测
+
+Unity 6000.0.25f1c1 打开已保存的 GhostCatPreview.unity。实际编辑器 Game 视图显示 Momo；旧 Scene 取景距离过远时角色只占十余像素。专用菜单现在重设 Scene 正面取景并选中 Ghost Cat。场景内一个摄像机，MonoBehaviour、模板和材质 GUID 与迁移后元文件一致。图形批处理直接加载同一场景，以 DX11 渲染十张 PNG，验证新版双手、三套模板和姿态。迁移时原编辑器曾命中旧脚本路径，后续导入编译成功。验证副本首次打开时 Unity API Updater 报旧 Pixel Perfect 包类型名，随后导入完成并正常出图；没有为此改动项目依赖。
+
+- [三套角色同屏对照](Validation/Phase1/remediation-characters.png) · [正侧面、体型和姿态](Validation/Phase1/remediation-shapes.png) · [Unity 编辑器窗口](Validation/Phase1/unity-editor-window.png)
+- [EditMode 19/19](Validation/Phase1/remediation-EditMode.xml) · [PlayMode 2/2](Validation/Phase1/remediation-PlayMode.xml)。PlayMode 含持久化预览场景生成双手并移动右手末端，以及原主场景回归。
+- 完整自交检测、通用部件高级形状编辑、 Windows Player 透明窗口及完整动作接触仍待后续阶段验证。手姿态、命中与生成网格已测，完整外观极限组合仍分阶段回归。
+
+在隔离验证副本的可见编辑器中拖动脸颊宽度和左手末端。Scene 与 Game 同时更新。Ctrl+Z 恢复手形，Ctrl+Y 重新应用。Save as New Template 生成 Custom Momo.asset，检查序列化脸颊和手部控制点，并与工作区内置 Momo 模板比较哈希，确认原模板内容一致。
+
+[身体编辑实拍](Validation/Phase1/unity-width-handles.png) · [手部编辑实拍](Validation/Phase1/unity-hand-handles.png) · [Inspector 入口](Validation/Phase1/unity-editor-inspector.png)
+
+
+## 资产整理与验收室
+
+九场景短时播放检查通过。Renderer2D 遗留六项外部引用待查，单骨试配存在接触间距。 [测试与限制](Validation/Labs/验收结果.md) · [新手操作](Tutorials/新手操作.md) · [资产目录](AssetCatalog.md)
+
+## PetCreator 图形选项回归（Unity 6000.0.25f1c1，Built-In）
+使用临时副本，仅构建 PetCreator 场景，Windows x64 Mono，DX11，1280×720。隔离产品名及存档目录，采样脚本仅存在于副本。项目脚本、场景、着色器与两张图集已比对哈希。首次隐藏窗口采集全黑，改为正常窗口抓取。首轮预览底边露黑，修正相机坐标并重新构建，以下为最终运行截图。
+
+- [嘴型](Validation/Creator/mouth.png) 显示八种透明底预览。
+- [胸饰](Validation/Creator/decor.png) 将默认星星改为爱心并向右上移动，脚本执行撤销、重做后截图。
+- [次色](Validation/Creator/secondary.png) 奶色预设新增蓝色肚皮、脚部。[再改花纹色](Validation/Creator/coat.png) 耳部与额头变紫，保留蓝色次色。
+- [脸型](Validation/Creator/face.png) 使用模型缩略图。操作步骤见 PROGRESS.md。
+- [运行日志](Validation/Creator/player.log) 和 [构建日志](Validation/Creator/build.filtered.log)。编辑器日志副本过滤授权、设备标识相关行，原始日志在本机临时目录 CreatorQA-70a2a0fc。
+- 截图由脚本设置分类和外观后通过 ScreenCapture 获取，没有逐个模拟鼠标点击。未逐项检查全部花纹及配件在运动中的极限位置，未验证 Android、其他宽高比、用户本人存档和正式发行包。
+- 最终独立复测 [EditMode 21/21](Validation/Creator/EditMode.xml) 含装饰偏移、旧空数组、15 种图案序列化及三色独立性。[PlayMode 2/2](Validation/Creator/PlayMode.xml) 为原有预览双手与生产场景交互回归。Windows QA 构建成功。
+
+### PetCreator 部件色与可读性
+Unity 6000.0.25f1c1 在原工程 Play Mode 运行。运行时程序集编译成功。[嘴型](Validation/CreatorColors/6.png)、[体型](Validation/CreatorColors/1.png)、[装饰](Validation/CreatorColors/11.png)、[毛色](Validation/CreatorColors/10.png)、[眼睛](Validation/CreatorColors/5.png)、[退出编辑](Validation/CreatorColors/finished.png)。临时采样脚本在内存设置外观并切页，JSON 往返通过，切换 editing=false 后等待 3.3 秒耳机仍关闭，见 [原始结果](Validation/CreatorColors/review.log)。未点保存、未写入玩家存档，未逐项点击所有配件，未重跑完整测试套件或构建发行包。画面左侧手柄来自现有预制体。[编辑器日志摘录](Validation/CreatorColors/editor-excerpt.log) 含未用 callback 和字体引用清理提示，运行截图中文可见。

@@ -1,0 +1,2 @@
+PET STAGE 2: 14 feature combinations, 26 front/rear coats, JSON round trip passed.
+PET PLAY PASS: 120 samples; 24 distinct motion sequences; save/load undo/redo and timed expression restoration passed

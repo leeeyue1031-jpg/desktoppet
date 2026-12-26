@@ -1,0 +1,8 @@
+桌宠开发进度（2026-12-23）
+体验：用 Unity 6000.0.25f1c1 打开 Assets/DesktopPet/Scenes/PetCreator.unity，点击 Play；调整外观和名字后点「完成」，可点「重新捏宠」返回。
+已验证：真实模型的脸型、耳朵切换和撤销；命名、完成保存后重启 Play 可恢复。截图：Docs/PetCreator_Runtime.png。
+这仍是捏宠原型：文字缩略项和加减按钮尚未达到正式 UI 要求；所有资产、组合及极端形变未全面验收。运行场景不是透明桌面模式。
+鼠标眼睛追踪已加入，但效果与闭眼、不同脸型适配尚未可靠验证，不能算完成。
+键盘、鼠标、音乐、手柄、数位板及多道具联动未完成。测试输入后远程控制未送达；试验钩子和自动安装已禁用，原因未确认。请勿重新启用未经测试的钩子。手柄、数位板未真机验证。
+测试：禁用后场景可进入 Play；运行后 Console 为 0 错误。编译有一条未使用 callback 的警告。原场景保留；修改前检查点：E:\unityproject\DesktopPet_checkpoint_20261223。
+参考：Kuro MIT；BongoCat（ayangweb）Apache-2.0，已查看 Windows Raw Input 源码，尚未移植其实现。

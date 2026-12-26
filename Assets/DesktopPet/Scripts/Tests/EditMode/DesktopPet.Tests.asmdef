@@ -1,0 +1,1 @@
+{"name":"DesktopPet.Tests","references":["DesktopPet.Runtime"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"]}

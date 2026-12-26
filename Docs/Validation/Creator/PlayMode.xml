@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Passed" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-26 13:34:43Z" end-time="2026-12-26 13:34:47Z" duration="4.1981171">
+  <test-suite type="TestSuite" id="1010" name="Proof70a2" fullname="Proof70a2" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 13:34:43Z" end-time="2026-12-26 13:34:47Z" duration="4.198117" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1004" name="DesktopPet.PlayTests.dll" fullname="C:/Users/20327/AppData/Local/Temp/CreatorQA-70a2a0fc/Library/ScriptAssemblies/DesktopPet.PlayTests.dll" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 13:34:43Z" end-time="2026-12-26 13:34:47Z" duration="4.190694" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="93884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1005" name="DesktopPet" fullname="DesktopPet" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 13:34:43Z" end-time="2026-12-26 13:34:47Z" duration="4.189853" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1006" name="Tests" fullname="DesktopPet.Tests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 13:34:43Z" end-time="2026-12-26 13:34:47Z" duration="4.189189" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="RuntimeTests" fullname="DesktopPet.Tests.RuntimeTests" classname="DesktopPet.Tests.RuntimeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-26 13:34:43Z" end-time="2026-12-26 13:34:47Z" duration="4.187596" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="PreviewGeneratesHandsInPlayMode" fullname="DesktopPet.Tests.RuntimeTests.PreviewGeneratesHandsInPlayMode" methodname="PreviewGeneratesHandsInPlayMode" classname="DesktopPet.Tests.RuntimeTests" runstate="Runnable" seed="1527484207" result="Passed" start-time="2026-12-26 13:34:43Z" end-time="2026-12-26 13:34:43Z" duration="0.390427" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="SceneCreatesPetUiAndRespondsToInteraction" fullname="DesktopPet.Tests.RuntimeTests.SceneCreatesPetUiAndRespondsToInteraction" methodname="SceneCreatesPetUiAndRespondsToInteraction" classname="DesktopPet.Tests.RuntimeTests" runstate="Runnable" seed="1174047377" result="Passed" start-time="2026-12-26 13:34:43Z" end-time="2026-12-26 13:34:47Z" duration="3.779187" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/20327/AppData/LocalLow/LocalQA/Proof70a2\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
