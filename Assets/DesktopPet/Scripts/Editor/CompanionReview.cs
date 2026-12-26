@@ -87,7 +87,7 @@ public static class CompanionReview
             var rect=cam.rect;
             float size=cam.orthographicSize;
             cam.targetTexture=rt;cam.rect=new Rect(0,0,1,1);
-            cam.orthographicSize=1.72f;cam.backgroundColor=new Color32(255,235,193,255);
+            cam.orthographicSize=1.89f;cam.backgroundColor=new Color32(185,220,211,255);
             cam.Render();RenderTexture.active=rt;
             output.ReadPixels(new Rect(0,0,n,n),x,y,false);
             cam.targetTexture=null;cam.rect=rect;cam.orthographicSize=size;RenderTexture.active=prev;
@@ -103,7 +103,7 @@ public static class CompanionReview
         tiny.Apply();
         File.WriteAllBytes("Assets/DesktopPet/Resources/MotionSheet.png",tiny.EncodeToPNG());
         Verify(saved==JsonUtility.ToJson(d.pet.look),"42 motions preserve look");
-        d.Perform("Read",6);
+        Set(d,"group",1);d.Perform("Read",6);
         yield return new WaitForSecondsRealtime(.35f);
         ScreenCapture.CaptureScreenshot(Dir+"library.png");
         yield return new WaitForSecondsRealtime(.5f);

@@ -12,7 +12,7 @@ public partial class DesktopInputActivity
     }
     readonly System.Collections.Generic.List<Binding> bindings=new();
     readonly MovingKey[] caps=new MovingKey[40];
-    readonly bool[] held=new bool[40];
+    readonly bool[] held=new bool[40],physicalDown=new bool[256];
     readonly bool[] seen=new bool[40];
     readonly PawBeat[] beats={new(),new()};
     sealed class PawBeat {
@@ -86,7 +86,8 @@ public partial class DesktopInputActivity
             foreach(var b in bindings){
                 var control=Application.isFocused && board!=null?board[b.key]:null;
                 bool down=control!=null?control.isPressed:Down(b.vk);
-                bool pressed=control!=null?control.wasPressedThisFrame:down&&!held[b.cap];
+                bool pressed=control!=null?control.wasPressedThisFrame:down&&!physicalDown[b.vk];
+                physicalDown[b.vk]=down;
                 if(pressed) Hit(b.cap,b.vk==66?0:b.cap%10<(b.cap/10+7)/2?0:1);
                 seen[b.cap]|=down;
             }
@@ -102,6 +103,7 @@ public partial class DesktopInputActivity
     }
     partial void ClearInput(){
         System.Array.Clear(held,0,held.Length);
+        System.Array.Clear(physicalDown,0,physicalDown.Length);
         foreach(var key in caps)key?.Clear();
         foreach(var beat in beats)beat.cap=-1;
     }

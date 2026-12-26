@@ -16,7 +16,7 @@ float3 fur(float3 p, float part,float coat,float3 base,float3 second,float3 mark
     float cap=edge(z-1.50+.09*n)*max(1-front,1-blaze);
     float a=0,b=0;
     if(coat<3.5) {
-        if(_CoatEdits.x==0 && _CoatEdits.y==0) return base;
+        // Zero weights already produce the base colour.
     } else if(coat==4 || coat==5 || coat==10 || coat==11 || coat==20) {
         float patch=noiseF(p*1.28)+.60*(z-1);
         a=edge(patch-.10)*(1-.75*bib);

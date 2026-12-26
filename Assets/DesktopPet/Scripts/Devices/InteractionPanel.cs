@@ -31,11 +31,12 @@ public partial class DesktopInputActivity
     void LabCamera(){
         if(!view)view=GetComponent<Camera>();
         if(!view)return;
+        if(motionLab)view.backgroundColor=new Color32(185,220,211,255);
         view.rect=new Rect(.225f,0,.525f,1);
         Vector3 center=new(0,1.24f,.18f);
         view.transform.position=center+Quaternion.Euler(elevation,angle,0)*Vector3.forward*6;
         view.transform.LookAt(center);view.orthographic=true;
-        view.orthographicSize=1.6f/zoom/Mathf.Min(1,Mathf.Max(.3f,view.aspect));
+        view.orthographicSize=(motionLab?1.88f:1.6f)/zoom/Mathf.Min(1,Mathf.Max(.3f,view.aspect));
     }
     void Marker(Vector3 point,Color color,float radius){
         var at=view.WorldToScreenPoint(point);

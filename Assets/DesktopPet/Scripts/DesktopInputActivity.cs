@@ -72,10 +72,12 @@ public partial class DesktopInputActivity : MonoBehaviour
         if(motion[0]!=null)InitPose();
         previousBackground=Application.runInBackground;Application.runInBackground=true;
     }
+    bool quitting;
+    void OnApplicationQuit()=>quitting=true;
     void OnDisable(){
         if(motion[0]==null)return;
         Application.runInBackground=previousBackground;
-        SaveCompanion();ResetAll();ReleasePose();DisposeProps();desktop.Dispose();if(uiFont)Destroy(uiFont);
+        SaveCompanion();ResetAll();ReleasePose();DisposeProps();desktop.Dispose(quitting);if(uiFont)Destroy(uiFont);
     }
     void ResetAll(){
         sessions.Stop((M)15);ClearInput();ReleaseAudio();
@@ -89,14 +91,14 @@ public partial class DesktopInputActivity : MonoBehaviour
     void Update(){
         RestorePose();WindowTick();
         if(creator && creator.editing){
-            if(!suspended)ResetAll();
+            if(!suspended){ResetAll();manual=false;Perform("Idle");}
             suspended=true;return;
         }
         if(previousMode!=simulate || suspended){ResetAll();previousMode=simulate;suspended=false;}
         dt=paused?(step?reviewStep:0):Time.unscaledDeltaTime*speed;step=false;
         if(lab && pet.animator)pet.animator.speed=paused?0:speed;
         if(dt==0)return;
-        if(lab && paused && pet.animator)pet.animator.Update(dt);
+        if(lab && paused && pet.animator){pet.animator.speed=1;pet.animator.Update(dt);pet.animator.speed=0;}
         sessions.Advance(dt);
         if(!keyboardEnabled)sessions.Stop(M.Keyboard);
         if(!mouseEnabled)sessions.Stop(M.Mouse);

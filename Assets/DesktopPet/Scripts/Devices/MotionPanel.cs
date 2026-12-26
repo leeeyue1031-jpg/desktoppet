@@ -33,7 +33,7 @@ public partial class DesktopInputActivity {
             GUILayout.BeginVertical(GUILayout.Width(82));
             Rect r=GUILayoutUtility.GetRect(80,70);
             if(thumbs)GUI.DrawTextureWithTexCoords(r,thumbs,new Rect(i%7/7f,1-(i/7+1)/6f,1f/7,1f/6));
-            if(GUI.Button(r,GUIContent.none,GUIStyle.none) || B(Labels[i]))Request(LibraryNames[i]);
+            if(GUI.Button(r,GUIContent.none,GUIStyle.none) | B(Labels[i]))Request(LibraryNames[i]);
             GUILayout.EndVertical();
             if(col==2 || i+1==bounds[group+1])EndRow();
         }

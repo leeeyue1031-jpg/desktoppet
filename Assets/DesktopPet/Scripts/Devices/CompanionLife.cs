@@ -53,7 +53,7 @@ public partial class DesktopInputActivity {
     }
     void Touch(){
         overPet=false;
-        if(!creator || lab)return;
+        if(!creator || lab || Smoke)return;
         var p=DesktopPoint();
         var delta=p-lastPoint;lastPoint=p;
         if(delta.sqrMagnitude>2)lastInput=sessions.Now;
@@ -75,10 +75,10 @@ public partial class DesktopInputActivity {
             float age=sessions.Now-pressTime;
             if(!left){
                 Perform(draggingPet?"LandingBounce":"PokeReaction");
-                draggingPet=heldPet=false;desktop.Save();lastInput=sessions.Now;
+                draggingPet=heldPet=false;desktop.Move(Vector2.zero);desktop.Save();lastInput=sessions.Now;
             }else if(draggingPet || (p-pressPoint).sqrMagnitude>36 || age>.33f){
                 if(!draggingPet){draggingPet=true;Perform("PickedUp");}
-                desktop.Move(delta);dragSpeed=Mathf.Clamp(delta.x*.65f,-22,22);
+                desktop.Move(delta,true);dragSpeed=Mathf.Clamp(delta.x*.65f,-22,22);
                 if(age>2.7f && action!="Struggle")Perform("Struggle",3600);
                 else if(age>.65f && age<=2.7f && action!="Dangling")Perform("Dangling",3);
             }
@@ -145,16 +145,19 @@ public partial class DesktopInputActivity {
         if(action=="Idle" || Mode!=M.Idle)return;
         SampleMotion(track,action=="Run"||action=="Sleep"||action=="SitIdle"?Mathf.Repeat(Elapsed/track.seconds,1):u,b);
         switch(action){
-            case "Walk": case "Run":angle=direction*4;break;
-            case "Jump":lift=.44f*hop;raise=42;squeeze=-.10f*hop;break;
+            case "Walk": case "Run":angle=direction*4;
+                if(root)root.Rotate(Vector3.up,-direction*31*b,Space.World);
+                break;
+            case "Jump":lift=.31f*hop;raise=42;squeeze=-.10f*hop;break;
             case "Land":case "PutDown":case "LandingBounce":squeeze=.26f*Mathf.Sin(11*u)*Mathf.Exp(-3*u);break;
             case "SitDown":case "SitIdle":case "StandUp":squeeze=.16f;reach=31;break;
             case "LieDown":case "Sleep":squeeze=.26f;angle=-12;reach=52;joints[2].Add(13*b,0,8*b);break;
             case "RollOver":if(root)root.RotateAround(new Vector3(0,1.18f,0),Vector3.forward,360*Mathf.SmoothStep(0,1,u));break;
             case "WakeUp":case "Stretch":raise=96*hop;squeeze=-.08f*hop;break;
             case "Yawn":case "Sleepy":joints[2].Add(-16*b,0,0);squeeze=.06f;break;
+            case "Wave":joints[1].Add(-28*b,0,(77+w*22)*b);break;
             case "GroomFace":case "ScratchHead":case "Think":case "Eat":case "Drink":case "TurnPage":
-                joints[1].Add((105+14*w)*b,0,(action=="ScratchHead"?84:25)*b);angle=6;break;
+                joints[1].Add(-(103+14*w)*b,0,(action=="ScratchHead"?84:25)*b);angle=6;break;
             case "Dance":case "Celebrate":case "Excited":case "Happy":raise=90+22*w;angle=7*w;lift=.08f*Mathf.Abs(w);break;
             case "Bored":case "Sad":case "Cry":squeeze=.085f;angle=4;joints[2].Add(11*b,0,0);break;
             case "Shy":reach=116;break;

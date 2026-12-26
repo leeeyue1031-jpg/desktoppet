@@ -12,11 +12,11 @@ public partial class DesktopInputActivity {
         public Vector2 pointer;
         public string command;
         public bool Active {get;private set;}
-        public void Move(Vector2 delta){
+        public void Move(Vector2 delta,bool drag=false){
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if(!Active)return;
             x+=delta.x;y-=delta.y;
-            Place(false);
+            Place(false,drag);
 #endif
         }
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
@@ -39,9 +39,9 @@ public partial class DesktopInputActivity {
             GetMonitorInfo(MonitorFromPoint(new Cursor{x=px,y=py},2),ref m);
             return m.work;
         }
-        void Place(bool refresh){
+        void Place(bool refresh,bool drag=false){
             var a=Area((int)x+size/2,(int)y+size/2);
-            x=Mathf.Clamp(x,a.left,a.right-size);y=Mathf.Clamp(y,a.top,a.bottom-size);
+            if(!drag){x=Mathf.Clamp(x,a.left,a.right-size);y=Mathf.Clamp(y,a.top,a.bottom-size);}
             SetWindowPos(h,new IntPtr(top?-1:-2),(int)x,(int)y,size,size,refresh?0x30u:0x15u);
             pinned=top;placed=size;
         }
@@ -107,11 +107,12 @@ public partial class DesktopInputActivity {
             PlayerPrefs.SetInt(Pref+"x",(int)x);PlayerPrefs.SetInt(Pref+"y",(int)y);
 #endif
         }
-        public void Dispose(){
+        public void Dispose()=>Dispose(false);
+        public void Dispose(bool quitting){
             Save();
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
             if(tray!=null){try{tray.StandardInput.Close();}catch(Exception){}tray.Dispose();}
-            Restore();
+            if(!quitting)Restore();
 #endif
         }
     }

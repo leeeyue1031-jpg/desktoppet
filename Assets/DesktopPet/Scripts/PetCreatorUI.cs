@@ -54,7 +54,7 @@ public class PetCreatorUI : MonoBehaviour
         cam.transform.position=center+Quaternion.Euler(0,yaw,0)*new Vector3(0,.63f,6);
         cam.transform.LookAt(center);
         cam.orthographic=true;
-        cam.orthographicSize=1.58f/zoom;
+        cam.orthographicSize=editing?1.58f/zoom:1.84f;
     }
 
     static void Box(Rect r,Color color,float radius=16)

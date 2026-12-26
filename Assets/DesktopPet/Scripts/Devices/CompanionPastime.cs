@@ -88,6 +88,8 @@ public partial class DesktopInputActivity {
     }
     void DisposeProps(){
         if(book==null)return;
-        Destroy(book.root.gameObject);Destroy(tv.root.gameObject);Destroy(coverMat);Destroy(paperMat);Destroy(pages);book=tv=null;
+        if(book.root)Destroy(book.root.gameObject);
+        if(tv.root)Destroy(tv.root.gameObject);
+        Destroy(coverMat);Destroy(paperMat);Destroy(pages);book=tv=null;
     }
 }

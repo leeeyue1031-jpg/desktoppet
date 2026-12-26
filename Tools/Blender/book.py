@@ -15,7 +15,7 @@ paper=[]
 cover=[]
 for tri in mesh.loop_triangles:
     ids=list(tri.vertices)
-    (cover if sum(xyz[i]['y'] for i in ids)/3<-.025 else paper).extend(ids[::-1])
+    (cover if sum(xyz[i]['y'] for i in ids)/3<.024 else paper).extend(ids[::-1])
 print(len(xyz),len(paper),len(cover))
 assert len(paper)*len(cover)>0
 (root/'Assets/DesktopPet/Resources/OpenBook.json').write_text(json.dumps(dict(points=xyz,cover=cover,paper=paper))+'\n')
