@@ -89,7 +89,7 @@ public partial class DesktopInputActivity {
                 Place(true);
                 Debug.Log("COMPANION_WINDOW layered noactivate");
             }
-            if(placed!=size || pinned!=top)Place(true);
+            if(placed!=size || pinned!=top){Place(true);Save();}
             cam.backgroundColor=Color.magenta;
             if(!trayFailed)Tray();
             if(GetCursorPos(out var c)){

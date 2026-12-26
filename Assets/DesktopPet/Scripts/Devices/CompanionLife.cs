@@ -49,11 +49,11 @@ public partial class DesktopInputActivity {
             pet.animator.CrossFadeInFixedTime(id=="Walk"||id=="Wave"?id:"Idle",.14f);
         if(id=="LandingBounce"||id=="Land")earSpeed+=110;
         if(id=="PokeReaction"||id=="PetReaction")earSpeed-=95;
-        React(id);
+        MoodFrom(id);React(id);
     }
     void Touch(){
         overPet=false;
-        if(!creator || lab || Smoke)return;
+        if(!creator || lab || simulate)return;
         var p=DesktopPoint();
         var delta=p-lastPoint;lastPoint=p;
         if(delta.sqrMagnitude>2)lastInput=sessions.Now;
@@ -65,7 +65,7 @@ public partial class DesktopInputActivity {
         if(right && !oldRight && overPet && !heldPet)settings=!settings;
         if(!settings && overPet && left && !oldLeft){
             if(Counting)totals.touches++;
-            heldPet=true;pressPoint=p;pressTime=sessions.Now;lastInput=sessions.Now;
+            manual=false;heldPet=true;pressPoint=p;pressTime=sessions.Now;lastInput=sessions.Now;
             sessions.Stop((M)15);
         }
         if(settings && oldLeft && !left)released=true;
@@ -133,6 +133,7 @@ public partial class DesktopInputActivity {
         var spine=joints[3].t;
         var root=joints[10].t;
         var gaze=pet.LookVector;
+        MoodPose();
         if(procedural){
             Spring(ref tilt,ref tiltSpeed,dragSpeed,dt);
             Spring(ref ear,ref earSpeed,-tilt*.62f+Mathf.Sin(t*4)*2,dt);

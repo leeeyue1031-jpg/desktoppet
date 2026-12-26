@@ -148,12 +148,12 @@ public partial class DesktopInputActivity
         targets[index]=Vector3.Lerp(palm,goal[index],amount[index]);
         var attachment=arm.InverseTransformPoint(palm);
         var distance=(targets[index]-arm.position).magnitude;
-        float extend=Mathf.Clamp(distance/Mathf.Max(.01f,(palm-arm.position).magnitude),.85f,1.73f);
+        float extend=Mathf.Clamp(distance/Mathf.Max(.01f,(palm-arm.position).magnitude),.85f,Active(M.Tablet)?1.84f:1.73f);
         arm.localScale=Vector3.Scale(arm.localScale,new Vector3(1,extend,1));
         var projected=arm.TransformPoint(attachment);
         arm.rotation=Quaternion.FromToRotation(projected-arm.position,targets[index]-arm.position)*arm.rotation;
         var predicted=arm.TransformPoint(attachment);
-        arm.position+=Vector3.ClampMagnitude(targets[index]-predicted,.14f);
+        arm.position+=Vector3.ClampMagnitude(targets[index]-predicted,Active(M.Tablet)?.16f:.14f);
         palmCenter[index]=arm.TransformPoint(attachment);
     }
     partial void Pose(){

@@ -50,7 +50,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     void Awake(){
         if(!pet || devices==null || devices.Length!=6){enabled=false;return;}
         creator=pet.GetComponent<PetCreatorUI>();
-        if(lab){pet.creatorMode=true;pet.labMode=5;}
+        if(lab){pet.expressionClock=0;pet.creatorMode=true;pet.labMode=5;}
         LoadPreferences();LoadCompanion();
         var roots=gameObject.scene.GetRootGameObjects();
         for(int i=0;i<6;i++){
@@ -77,6 +77,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     void OnDisable(){
         if(motion[0]==null)return;
         Application.runInBackground=previousBackground;
+        if(pet && lab)pet.expressionClock=-1;
         SaveCompanion();ResetAll();ReleasePose();DisposeProps();desktop.Dispose(quitting);if(uiFont)Destroy(uiFont);
     }
     void ResetAll(){
@@ -100,6 +101,7 @@ public partial class DesktopInputActivity : MonoBehaviour
         if(dt==0)return;
         if(lab && paused && pet.animator){pet.animator.speed=1;pet.animator.Update(dt);pet.animator.speed=0;}
         sessions.Advance(dt);
+        if(lab)pet.expressionClock=sessions.Now;
         if(!keyboardEnabled)sessions.Stop(M.Keyboard);
         if(!mouseEnabled)sessions.Stop(M.Mouse);
         if(!padEnabled)sessions.Stop(M.Gamepad);

@@ -48,7 +48,7 @@ public partial class DesktopInputActivity {
         sessions.Stop((PetActivityMode)15);manual=id!="Idle";Perform(id,seconds);settings=false;menuPage=0;
     }
     void Menu(){
-        if(!settings){menuPage=0;return;}
+        if(!settings){released=false;menuPage=0;return;}
         if(menuLabel==null){
             menuIcons=Resources.Load<Texture2D>("Creator/Icons");
             menuLabel=new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,normal={textColor=coffee}};

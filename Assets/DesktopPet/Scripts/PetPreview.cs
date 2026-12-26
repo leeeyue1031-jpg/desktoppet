@@ -28,6 +28,8 @@ public class PetPreview : MonoBehaviour {
     string SaveFile=>Path.Combine(Application.persistentDataPath,"Vanilla-v2.json");
     Vector2 gaze, gazeVelocity;
     [NonSerialized] public bool tracking=true;
+    [NonSerialized] public float expressionClock=-1;
+    float ExpressionTime=>expressionClock<0?Time.unscaledTime:expressionClock;
     public Vector2 LookVector=>new(gaze.x/.057f,gaze.y/.041f);
     MaterialPropertyBlock gazeBlock;
     SkinnedMeshRenderer gazeHead;
@@ -70,10 +72,10 @@ public class PetPreview : MonoBehaviour {
     void Update(){
         if (Application.IsPlaying(gameObject)) { Application.runInBackground = true; UpdateGaze(); }
 
-        if(Application.isPlaying && expressionEye!=null && Time.unscaledTime>=expressionUntil){expressionEye=expressionMouth=null;Apply();}
+        if(Application.isPlaying && expressionEye!=null && ExpressionTime>=expressionUntil){expressionEye=expressionMouth=null;Apply();}
     }
     public void Expression(string eye,string mouth,float seconds){
-        expressionEye=eye;expressionMouth=mouth;expressionUntil=Time.unscaledTime+seconds;Apply();
+        expressionEye=eye;expressionMouth=mouth;expressionUntil=ExpressionTime+seconds;Apply();
     }
     static int Module(string name)=>name.StartsWith("Ear_")?0:name.StartsWith("Tail_")?1:name.StartsWith("Tuft_")?2:-1;
     public void Apply(){

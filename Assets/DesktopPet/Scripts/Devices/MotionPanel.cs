@@ -14,7 +14,7 @@ public partial class DesktopInputActivity {
     int group;
     Texture2D thumbs;
     void LibraryUI(){
-        L("动作库  ·  "+action);
+        L("动作库  ·  "+action+"  /  "+Mood);
         StartRow();
         for(int i=0;i<groups.Length;i++)if(B(groups[i]))group=i;
         EndRow();
