@@ -81,10 +81,20 @@ public partial class DesktopInputActivity
         if(!keyboardEnabled)return;
         if(Counting){totals.keys++;diary.Key(local,Clock);}
         if(!ActiveForTyping)return;
-        sessions.Touch(M.Keyboard,keyboardIdle);
+        sessions.Touch(M.Keyboard,tune?.idle??keyboardIdle);
+        if(deck!=null&&!tune.privacy)deck.Find(index,side).pulse=.145f;
         if(Active(M.Keyboard))beats[side].Strike(sessions.Now,index);
     }
+    KeyDeck deck;
+    readonly bool[] pushed=new bool[256];
+    void EnsureDeck(){
+        if(tune==null || (deck!=null&&deck.mini==tune.mini))return;
+        deck?.Dispose();deck=new KeyDeck(tune.mini,typingProfile.keyMaterial);
+        motion[0]=new PropMotion(deck.Root);
+    }
     partial void Keys(){
+        EnsureDeck();
+        System.Array.Clear(pushed,0,pushed.Length);
         System.Array.Clear(seen,0,seen.Length);
         if(keyboardEnabled && !simulate){
             var board=Keyboard.current;
@@ -93,9 +103,18 @@ public partial class DesktopInputActivity
                 bool down=control!=null?control.isPressed:Down(b.vk);
                 bool pressed=control!=null?control.wasPressedThisFrame:down&&!physicalDown[b.vk];
                 physicalDown[b.vk]=down;
-                if(pressed) Hit(b.cap,b.vk==66?0:b.cap%10<(b.cap/10+7)/2?0:1);
+                if(deck!=null){
+                    int side=System.Array.IndexOf(typingProfile.left,b.vk)>=0?0:1;
+                    if(pressed)Hit(b.vk,side);
+                    if(down)pushed[deck.Find(b.vk,side).vk]=true;
+                }else if(pressed)Hit(b.cap,b.vk==66?0:b.cap%10<(b.cap/10+7)/2?0:1);
                 seen[b.cap]|=down;
             }
+        }
+        if(deck!=null){
+            if(Active(M.Keyboard)&&(!tune.hide||System.Array.IndexOf(pushed,true)>=0))sessions.Touch(M.Keyboard,tune.idle);
+            if(Active(M.Keyboard)||motion[0].Weight>0)deck.Animate(dt,tune,pushed);
+            return;
         }
         float l=beats[0].Amount(sessions.Now),r=beats[1].Amount(sessions.Now);
         for(int i=0;i<caps.Length;i++){

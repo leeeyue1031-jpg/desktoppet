@@ -15,6 +15,8 @@ namespace PetGames {
         readonly Transform lamp,stream,button;
         const int Ivory=0xfff3d9,Coral=0xff8069,Teal=0x288e94,Sky=0x72ddd7,Sun=0xffbf4b,
             Ink=0x483444,Wood=0xd79062,Edge=0xa36551,Plum=0x605478;
+        public PlayTable(string propName){Root=Group(null,propName,Vector3.zero);}
+        public Material ColorMaterial(int rgb)=>Paint(rgb);
         public PlayTable(MiniSettings config){
             this.config=config;
             Root=Group(null,"小小游乐桌",Vector3.zero);

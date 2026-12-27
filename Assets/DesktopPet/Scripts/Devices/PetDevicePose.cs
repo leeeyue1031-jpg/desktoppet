@@ -74,7 +74,12 @@ public partial class DesktopInputActivity
         float height=.055f*pet.look.Weight(12)+.035f*pet.look.Weight(13);
         float front=.09f*pet.look.Weight(11)+.04f*pet.look.Weight(13);
         bool both=Active(M.Keyboard)&&Active(M.Mouse);
-        motion[0].root.position=new Vector3(both?-.22f:0,.39f+height,.67f+front);
+        if(tune==null)motion[0].root.position=new Vector3(both?-.22f:0,.39f+height,.67f+front);
+        else if(motion[0].Weight>0){
+            var keyboard=motion[0].root;
+            keyboard.SetPositionAndRotation(new Vector3(tune.offset+(both?-.24f:0),tune.height+height,tune.front+front),Quaternion.Euler(tune.tilt,0,0));
+            keyboard.localScale*=tune.scale*(both?.82f:1);
+        }
         motion[1].root.position=new Vector3((both?.88f:.51f)+mouseTravel.x,.34f+height,.56f+front+mouseTravel.y);
         motion[2].root.position=new Vector3(0,.69f+height,.51f+front);
         if(motion[2].Weight>0)PadPose();
@@ -128,7 +133,7 @@ public partial class DesktopInputActivity
         }else if(Active(M.Keyboard)){
             var beat=beats[side];float strike=beat.Amount(sessions.Now);
             at=motion[0].root.position+new Vector3(sign*.36f,.345f,0);
-            if(beat.cap>=0 && caps[beat.cap].t){
+            if(deck==null && beat.cap>=0 && caps[beat.cap].t){
                 var key=caps[beat.cap].t;
                 at.x=Mathf.Lerp(at.x,motion[0].root.position.x+sign*Mathf.Abs(key.position.x-motion[0].root.position.x),.65f);
                 at.z=Mathf.Lerp(at.z,key.position.z,.72f);

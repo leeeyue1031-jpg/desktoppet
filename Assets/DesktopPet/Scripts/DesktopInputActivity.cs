@@ -85,6 +85,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     }
     bool quitting;
     void OnApplicationQuit()=>quitting=true;
+    void OnDestroy(){deck?.Dispose();}
     void OnDisable(){
         SaveDaily();
         if(motion[0]==null)return;
@@ -128,7 +129,7 @@ public partial class DesktopInputActivity : MonoBehaviour
         Touch();
         if(!heldPet){PenState();GamepadState();Keys();Pointer();}
         AudioState();DetectPastime();Life();Count();
-        motion[0].Show(Active(M.Keyboard),dt);
+        motion[0].Show(Active(M.Keyboard),dt,tune?.appear??.125f);
         motion[1].Show(Active(M.Mouse),dt);
         motion[2].Show(Active(M.Gamepad),dt);
         motion[3].Show(musicEnabled && wear && !buds,dt);
