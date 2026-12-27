@@ -1,0 +1,26 @@
+FinalTyping-EditMode-3ecc621.xml {'id': '2', 'testcasecount': '41', 'result': 'Passed', 'total': '41', 'passed': '41', 'failed': '0', 'inconclusive': '0', 'skipped': '0', 'asserts': '0', 'engine-version': '3.5.0.0', 'clr-version': '4.0.30319.42000', 'start-time': '2026-12-27 18:48:48Z', 'end-time': '2026-12-27 18:48:49Z', 'duration': '0.9948972'}
+FinalTyping-PlayMode-3ecc621.xml {'id': '2', 'testcasecount': '2', 'result': 'Passed', 'total': '2', 'passed': '2', 'failed': '0', 'inconclusive': '0', 'skipped': '0', 'asserts': '0', 'engine-version': '3.5.0.0', 'clr-version': '4.0.30319.42000', 'start-time': '2026-12-27 18:49:17Z', 'end-time': '2026-12-27 18:49:22Z', 'duration': '4.1427933'}
+TypingPlay C# errors 0
+ChestPlay C# errors 0
+TypingBuild C# errors 0
+COMPANION_BUILD Succeeded bytes=127560511 warnings=0 errors=0
+TypeEdgePost C# errors 0
+TYPE ready True
+TYPE focusLostHits=10 isolatedPoints=10 online=8.1 visible=True retracted=True overlay=True frames=77
+TypeNotepadPost C# errors 0
+TYPE ready True
+TYPE focusLostHits=10 isolatedPoints=10 online=8.6 visible=True retracted=True overlay=True frames=78
+TypingSmoke C# errors 0
+MINI desktop 394x394 overlay=True
+MINI games 958x684 overlay=False
+MINI Nine winner=2 turns=6
+MINI Bomb winner=1 turns=6
+MINI Water winner=2 turns=5
+MINI restored overlay=True
+DAILY view=0 isolated=True managed=3698688
+DAILY view=1 isolated=True managed=3768320
+DAILY view=2 isolated=True managed=3874816
+DAILY view=3 isolated=True managed=4075520
+DAILY view=4 isolated=True managed=3903488
+DAILY view=5 isolated=True managed=4218880
+DAILY checks=True restored=True
