@@ -172,7 +172,7 @@ public partial class DesktopInputActivity {
         currentMove=move;
         if(replacement.IsValid())replacement.Destroy();
         int i=(int)move;
-        if(pet.animator && miniSettings.clips!=null && i<miniSettings.clips.Length && miniSettings.clips[i]){
+        if(pet.animator && i>=0 && miniSettings.clips!=null && i<miniSettings.clips.Length && miniSettings.clips[i] && !miniSettings.clips[i].legacy && !miniSettings.clips[i].humanMotion){
             AnimationPlayableUtilities.PlayClip(pet.animator,miniSettings.clips[i],out replacement);
             replacement.SetTimeUpdateMode(DirectorUpdateMode.Manual);
         }
@@ -185,7 +185,7 @@ public partial class DesktopInputActivity {
             Move.LookAround or Move.Peek or Move.Smug=>("squint","smirk"),
             Move.PretendSleep or Move.CoverEyes or Move.CoverEars=>("closed","pucker"),
             Move.Relief=>("closed","smile"),Move.TurnAway=>("deadpan","deadpan"),_=>(null,null)};
-        pet.Expression(e.eye,e.mouth,600);
+        pet.Expression(e.eye,e.mouth,600,move==Move.Guilty || move==Move.Smug);
     }
     partial void GameLate(){
         if(table==null || !playCam)return;

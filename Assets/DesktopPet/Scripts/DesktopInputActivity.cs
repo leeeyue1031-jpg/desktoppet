@@ -87,7 +87,13 @@ public partial class DesktopInputActivity : MonoBehaviour
     void OnApplicationQuit()=>quitting=true;
     void OnDisable(){
         if(motion[0]==null)return;
-        CloseGames();Application.runInBackground=previousBackground;
+        if(PlayingGames){
+            // During unload the skinned children may have been destroyed before this camera.
+            if(!quitting && pet && pet.isActiveAndEnabled && pet.meshes!=null && System.Array.TrueForAll(pet.meshes,m=>m))
+                CloseGames();
+            else {PlayingGames=false;EndGames();}
+        }
+        Application.runInBackground=previousBackground;
         if(pet && lab)pet.expressionClock=-1;
         SaveCompanion();ResetAll();ReleasePose();DisposeProps();desktop.Dispose(quitting);if(uiFont)Destroy(uiFont);
     }

@@ -72,9 +72,11 @@ public class PetPreview : MonoBehaviour {
     void Update(){
         if (Application.IsPlaying(gameObject)) { Application.runInBackground = true; UpdateGaze(); }
 
-        if(Application.isPlaying && expressionEye!=null && ExpressionTime>=expressionUntil){expressionEye=expressionMouth=null;Apply();}
+        if(Application.isPlaying && expressionEye!=null && ExpressionTime>=expressionUntil){expressionEye=expressionMouth=null;flushCheeks=false;Apply();}
     }
-    public void Expression(string eye,string mouth,float seconds){
+    bool flushCheeks;
+    public void Expression(string eye,string mouth,float seconds,bool blush=false){
+        flushCheeks=blush;
         expressionEye=eye;expressionMouth=mouth;expressionUntil=ExpressionTime+seconds;Apply();
     }
     static int Module(string name)=>name.StartsWith("Ear_")?0:name.StartsWith("Tail_")?1:name.StartsWith("Tuft_")?2:-1;
@@ -83,8 +85,9 @@ public class PetPreview : MonoBehaviour {
         for(int i=0;i<5;i++){
             var f=look.features[i];
             string id=i==0 && expressionEye!=null?expressionEye:i==2 && expressionMouth!=null?expressionMouth:f.id;
+            if(i==4 && flushCheeks)id="oval";
             feature[i].x=Array.IndexOf(PetCatalog.Features[i],id);
-            var featureColor=PetCatalog.ColorOf(f.tint);
+            var featureColor=PetCatalog.ColorOf(i==4 && flushCheeks?"FF777F":f.tint);
               tint[i]=QualitySettings.activeColorSpace==ColorSpace.Linear ? featureColor.linear : featureColor;
             layout[i]=new Vector4(f.x*.085f,f.y*.075f,1+f.size*.48f,f.angle*.65f);
         }

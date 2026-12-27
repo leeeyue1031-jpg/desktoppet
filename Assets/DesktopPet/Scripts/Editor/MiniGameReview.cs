@@ -82,9 +82,12 @@ public static class MiniGameReview
         Shot("choose");
         yield return new WaitForSecondsRealtime(.22f);
         var gameView=EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView"));
+        var measured=Vector2.zero;
+        var correction=Vector2.zero;
+        d.PreviewPointer=p=>measured=p;
         void Click(float x,float y){
             float scale=Mathf.Min(Screen.width/960f,Screen.height/720f);
-            var pixel=new Vector2((Screen.width-960*scale)*.5f+x*scale,(Screen.height-720*scale)*.5f+y*scale);
+            var pixel=new Vector2((Screen.width-960*scale)*.5f+x*scale,(Screen.height-720*scale)*.5f+y*scale)+correction*scale;
             var center=gameView.position.size*.5f;
             var at=center+(pixel-new Vector2(Screen.width,Screen.height)*.5f)/EditorGUIUtility.pixelsPerPoint+new Vector2(0,10);
             foreach(var kind in new[]{EventType.MouseDown,EventType.MouseUp})
@@ -92,19 +95,24 @@ public static class MiniGameReview
         }
         Record($"View {gameView.position.size} screen {Screen.width}x{Screen.height} dpi {EditorGUIUtility.pixelsPerPoint}");
         Click(750,378);yield return new WaitForSecondsRealtime(.32f);
-        Record("UI click select "+Get<Step>(d,"screen"));
+        Record("UI click select "+Get<Step>(d,"screen")+" "+Get<Game>(d,"selected")+" "+measured);
+        correction=new Vector2(750,378)-measured;
         if(Get<Step>(d,"screen")==Step.Rules){
             Click(802,610);yield return new WaitForSecondsRealtime(.38f);
-            Record("UI click start "+Get<Step>(d,"screen"));
+            Record("UI click start "+Get<Step>(d,"screen")+" "+measured);
             Click(630,334);yield return new WaitForSecondsRealtime(.24f);
-            Record("UI number button "+Get<string>(d,"entry"));
+            Record("UI number button "+Get<string>(d,"entry")+" "+measured);
             gameView.SendEvent(new Event{type=EventType.KeyDown,keyCode=KeyCode.Alpha7,character='7'});
             gameView.SendEvent(new Event{type=EventType.KeyUp,keyCode=KeyCode.Alpha7});
             yield return new WaitForSecondsRealtime(.22f);
             Record("UI number keyboard "+Get<string>(d,"entry"));
             Click(852,490);yield return new WaitForSecondsRealtime(.19f);
             Record("UI confirm moves "+d.GameRound?.Turns);
+            Verify(d.GameRound!=null && d.GameRound.Last==17 && d.GameRound.Turns==1,"GUI start, number pad, keyboard and submit");
         }
+        Verify(Get<Step>(d,"screen")!=Step.Shelf,"UI clicked");
+        d.PreviewPointer=null;
+        if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"-miniInputOnly")>=0)yield break;
         Call(d,"Shelf");yield return new WaitForSecondsRealtime(.18f);
         foreach(var game in new[]{Game.Nine,Game.Bomb,Game.Water}){
             string tag=game.ToString();
@@ -181,5 +189,7 @@ public static class MiniGameReview
             Call(d,"Hit",37,1);yield return new WaitForSecondsRealtime(.22f);
             Verify(d.devices[0].activeSelf,"desktop keyboard restored "+game);
         }
+        d.OpenGames();d.SelectGame(Game.Bomb);d.NewMatch();
+        yield return new WaitForSecondsRealtime(.22f);
     }
 }

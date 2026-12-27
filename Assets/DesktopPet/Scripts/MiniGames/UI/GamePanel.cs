@@ -224,8 +224,6 @@ public partial class DesktopInputActivity {
         var bubble=BoxAt(278,644,325,50);
         Soft(bubble,Milk,24);TextAt(bubble,line,19);
         var face=Project(new Vector3(0,1.6f,.68f));
-        if(currentMove==Move.Guilty || currentMove==Move.Smug)
-            for(int s=-1;s<=1;s+=2)Card(BoxAt(face.x+s*76,face.y,41,20),Fade(Peach,.83f),10);
         if(r.Trying || currentMove is Move.Angry or Move.Shocked or Move.Guilty)
             TextAt(new Rect(397,105,65,68),currentMove==Move.Guilty?"?":"!",42,false,C(0xd45f49));
         if(currentMove is Move.Nervous or Move.Cry or Move.ShakeWater){
@@ -276,6 +274,9 @@ public partial class DesktopInputActivity {
         }
         TextAt(new Rect(578,635,320,44),"回合 "+(GameRound?.Turns??0)+"   /   "+currentMove,16);
     }
+    #if UNITY_EDITOR
+    public System.Action<Vector2> PreviewPointer;
+    #endif
     partial void DrawGames(){
         if(!playCam || table==null)return;
         if(gameLabel==null){
@@ -284,6 +285,9 @@ public partial class DesktopInputActivity {
         }
         var old=GUI.matrix;var off=offset;float k=uiScale;
         GUI.matrix=Matrix4x4.TRS(off,Quaternion.identity,new Vector3(k,k,1));uiMouse=Event.current.mousePosition;
+        #if UNITY_EDITOR
+        if(miniPreview && Event.current.type==EventType.MouseDown)PreviewPointer?.Invoke(uiMouse);
+        #endif
         if(ButtonAt(new Rect(27,30,118,46),"退出游戏",Milk,17)){CloseGames();GUI.matrix=old;return;}
         if(miniPreview && ButtonAt(new Rect(362,30,162,46),showDebug?"收起验收":"调试与验收",Milk,17))showDebug=!showDebug;
         Soft(new Rect(553,30,380,660),Milk,30);
