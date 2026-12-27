@@ -75,21 +75,39 @@ public static class TypingReview
         var d=Object.FindFirstObjectByType<DesktopInputActivity>();
 
 
-        Verify(d&&d.lab,"isolated rig");
-        var cam=Camera.main;
-        var p=new Vector3(0,1.26f,0);
-        d.enabled=false;d.enabled=true;
-        d.paused=true;
-        for(int i=0;i<22;i++){
-            if(i==0)Call(d,"Hit",21,0);
-            Set(d,"step",true);
-            yield return new WaitForSecondsRealtime(.04f);
-            cam.transform.position=p+new Vector3(0,.63f,6);cam.transform.LookAt(p);cam.orthographic=true;cam.orthographicSize=1.84f;
-            var w=Get<PropMotion[]>(d,"motion")[0].Weight;
-            var arms=Get<SkinnedMeshRenderer[]>(d,"paws");
-            Record("sample "+i+" visibility "+w+" mittens "+(arms[0]&&arms[1])+" palm "+Get<Vector3[]>(d,"palmCenter")[0]);
-            if(i==1||i==8)ScreenCapture.CaptureScreenshot(Dir+"before"+i+".png");
+
+        Verify(d&&d.typingPreview&&d.lab,"typing rig");
+        string frames="Logs/TypingFrames/";Directory.CreateDirectory(frames);
+        void Snap(string name)=>ScreenCapture.CaptureScreenshot(Dir+name+".png");
+        var v=d.typingProfile.settings.Copy();Set(d,"tune",v);
+        Snap("controls");yield return new WaitForSecondsRealtime(.25f);
+        Set(d,"cleanType",true);Snap("idle");yield return new WaitForSecondsRealtime(.24f);
+        v.idle=1;v.privacy=false;v.precise=v.sink=v.glow=v.bubble=true;
+        for(int i=0;i<3;i++){
+            var src=d.comparisons[i].settings;
+            v.pitch=src.pitch;v.yaw=src.yaw;v.face=src.face;
+            d.TypeDemo(65);d.TypeDemo(76);yield return new WaitForSecondsRealtime(.4f);
+            Snap("ABC"[i].ToString());yield return new WaitForSecondsRealtime(.25f);
+        }
+        d.TypeDemo(65);yield return new WaitForSecondsRealtime(.07f);Snap("feedback");yield return new WaitForSecondsRealtime(.3f);
+        v.privacy=true;d.TypeDemo(76);yield return new WaitForSecondsRealtime(.08f);Snap("privacy");yield return new WaitForSecondsRealtime(.3f);
+        v.privacy=false;v.mini=true;yield return new WaitForSecondsRealtime(.26f);Snap("mini");yield return new WaitForSecondsRealtime(.25f);v.mini=false;
+        for(int j=0;j<4;j++){
+            int rate=new[]{2,5,12,24}[j];
+            Set(d,"repeatTyping",(float)rate);yield return new WaitForSecondsRealtime(.45f);
+            Verify((d.Mode&PetActivityMode.Keyboard)!=0,"typing "+rate);
+        }
+        Set(d,"repeatTyping",0f);
+        yield return new WaitForSecondsRealtime(1.6f);
+        Verify(!Get<PropMotion[]>(d,"motion")[0].root.gameObject.activeSelf,"hidden");
+        for(int i=0;i<86;i++){
+            if(i==3||i==13||i==23||i==33)d.TypeDemo(i%20==3?65:76);
+            if(i==41)Set(d,"repeatTyping",12f);
+            if(i==64)Set(d,"repeatTyping",0f);
+            ScreenCapture.CaptureScreenshot(frames+i+".png");
+            yield return new WaitForSecondsRealtime(.052f);
         }
         yield return new WaitForSecondsRealtime(.4f);
+        Verify(d.diary==null,"no daily data");
     }
 }

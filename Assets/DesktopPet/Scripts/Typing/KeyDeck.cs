@@ -43,7 +43,7 @@ public sealed class KeyDeck {
     label.transform.SetParent(t,false);label.transform.localPosition=Vector3.up*.032f;
     label.transform.localRotation=Quaternion.Euler(90,180,0);
     label.font=font;label.fontSize=48;label.text=name;label.anchor=TextAnchor.MiddleCenter;
-    label.color=new Color32(73,47,50,255);label.fontStyle=FontStyle.Bold;
+    label.color=new Color32(52,28,34,255);label.fontStyle=FontStyle.Bold;
     label.characterSize=name.Length==1?.0225f:name.Length<=3?.014f:.011f;
     label.GetComponent<MeshRenderer>().sharedMaterial=font.material;
     var mesh=t.GetComponent<MeshRenderer>();if(custom)mesh.sharedMaterial=custom;
@@ -70,7 +70,7 @@ public sealed class KeyDeck {
   foreach(var c in all){
    bool held=down[c.vk];c.pulse=Mathf.Max(0,c.pulse-dt);
    bool press=!t.privacy&&(held||c.pulse>0);
-   c.travel=Mathf.MoveTowards(c.travel,press&&t.sink?1:0,dt*22);
+   c.travel=t.privacy?0:Mathf.MoveTowards(c.travel,press&&t.sink?1:0,dt*22);
    var p=c.key.localPosition;p.y=.089f-c.travel*t.depth;c.key.localPosition=p;
    c.mesh.sharedMaterial=press&&t.glow?lit:c.rest;
    c.legend.gameObject.SetActive(t.letters);

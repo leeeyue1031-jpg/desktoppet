@@ -10,6 +10,16 @@ public partial class DesktopInputActivity {
   tune=typingPreview?typingProfile.settings:typingProfile.settings.Copy();
   if(!lab&&PlayerPrefs.HasKey(ProfilePref))JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString(ProfilePref),tune);
  }
+ MaterialPropertyBlock pawShade;
+ float lastShade;
+ void ShadeHands(){
+  float shade=tune==null||PlayingGames||suspended?0:motion[0].Weight;
+  if(shade==0&&lastShade==0)return;
+  lastShade=shade;pawShade??=new MaterialPropertyBlock();
+  foreach(var hand in paws)if(hand){
+   hand.GetPropertyBlock(pawShade);pawShade.SetFloat("_TypingShade",shade);hand.SetPropertyBlock(pawShade);
+  }
+ }
  void TypeView(){
   if(tune==null)return;
   var cam=GetComponent<Camera>();

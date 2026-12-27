@@ -101,10 +101,11 @@ public partial class DesktopInputActivity
     bool ActiveForTyping=>!Active(M.Gamepad) && !Active(M.Tablet);
     void Hit(int index,int side){
         if(!keyboardEnabled)return;
+        if(TypeTest&&!Application.isFocused)testHits++;
         if(Counting){totals.keys++;diary.Key(local,Clock);}
         if(!ActiveForTyping)return;
         sessions.Touch(M.Keyboard,tune?.idle??keyboardIdle);
-        if(deck!=null&&!tune.privacy)deck.Find(index,side).pulse=.145f;
+        if(deck!=null&&!tune.privacy)deck.Find(index,side).pulse=.21f;
         if(!Active(M.Keyboard))return;
         if(deck==null){beats[side].Strike(sessions.Now,index);return;}
         if(tune.sound&&miniSettings&&miniSettings.sounds.Length>0){

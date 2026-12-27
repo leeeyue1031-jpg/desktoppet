@@ -37,7 +37,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     public static readonly bool Smoke=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--companion-smoke")>=0;
     public static readonly bool CheckCreator=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--creator-smoke")>=0;
     System.Collections.IEnumerator Start(){
-        StartDaily();if(dailyPreview)DailyOpen(0);else if(miniPreview)OpenGames();
+        if(TypeTest){yield return RunTypeCheck();yield break;}StartDaily();if(dailyPreview)DailyOpen(0);else if(miniPreview)OpenGames();
         if(!creator || lab)yield break;
         if(GameCheck){yield return CheckWindow();yield break;}
         if(CheckCreator){
@@ -85,7 +85,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     }
     bool quitting;
     void OnApplicationQuit()=>quitting=true;
-    void OnDestroy(){deck?.Dispose();}
+    void OnDestroy(){deck?.Dispose();if(gameFont)Destroy(gameFont);}
     void OnDisable(){
         SaveDaily();
         if(motion[0]==null)return;
@@ -137,6 +137,6 @@ public partial class DesktopInputActivity : MonoBehaviour
         motion[4].Show(musicEnabled && wear && buds,dt);
         motion[5].Show(Active(M.Tablet),dt);
     }
-    void LateUpdate(){if(PlayingGames){GameLate();return;}if(!suspended){Pose();if(lab&&!typingPreview)LabCamera();TypeView();}}
+    void LateUpdate(){ShadeHands();if(PlayingGames){GameLate();return;}if(!suspended){Pose();if(lab&&!typingPreview)LabCamera();TypeView();}}
     void OnGUI(){if(PlayingGames)DrawGames();else if(!suspended){if(typingPreview)TypingPanel();else Panel();TypeFeedback();if(dailyPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"日常手账"))DailyOpen(0);if(miniPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"小游戏"))OpenGames();}}
 }

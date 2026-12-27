@@ -17,7 +17,7 @@ public partial class DesktopInputActivity {
         reads=Flag("reads");videos=Flag("videos");
     }
     void SaveCompanion(){
-        if(lab || simulate || !creator)return;
+        if(TypeTest || lab || simulate || !creator)return;
         if(totals!=null)PlayerPrefs.SetString(Pref+"counts",JsonUtility.ToJson(totals));
         desktop.Save();PlayerPrefs.Save();
     }
