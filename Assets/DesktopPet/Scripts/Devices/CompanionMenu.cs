@@ -77,7 +77,7 @@ public partial class DesktopInputActivity {
             if(Item(5,40,"放大"))desktop.size=Mathf.Min(680,desktop.size+36);
             if(Item(6,48,"窗口置顶",desktop.top))desktop.top=!desktop.top;
             if(Item(7,6,"活动联动"))menuPage=1;
-            if(Item(8,3,"陪伴数据"))menuPage=2;
+            if(Item(8,3,"日常手账"))menuPage=2;
             if(Item(9,4,"偏好设置"))menuPage=3;
         }else if(menuPage==1){
             Toggle(0,6,"键盘",ref keyboardEnabled,"keyboard");Toggle(1,3,"鼠标",ref mouseEnabled,"mouse");
@@ -95,7 +95,11 @@ public partial class DesktopInputActivity {
             if(Item(6,5,"睡一会儿"))Request("Sleep");
             if(Item(7,2,"互动玩耍"))Request("Celebrate");
             if(Tile(new Rect(14,276,324,46),38,"退出桌宠",pink))Application.Quit();
-        }else DataPage();
+        }else if(menuPage==4)DataPage();else {
+            for(int i=0;i<6;i++)if(Item(i,new[]{3,54,36,6,48,4}[i],tabsDaily[i]))DailyOpen(i);
+            if(Item(6,3,"旧版累计"))menuPage=4;
+            
+        }
         GUI.matrix=old;
         if(Event.current.type==EventType.Repaint)released=false;
     }

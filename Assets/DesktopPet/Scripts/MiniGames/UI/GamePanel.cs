@@ -285,6 +285,7 @@ public partial class DesktopInputActivity {
         }
         var old=GUI.matrix;var off=offset;float k=uiScale;
         GUI.matrix=Matrix4x4.TRS(off,Quaternion.identity,new Vector3(k,k,1));uiMouse=Event.current.mousePosition;
+        if(page>=0){DailyView();GUI.matrix=old;return;}
         #if UNITY_EDITOR
         if(miniPreview && Event.current.type==EventType.MouseDown)PreviewPointer?.Invoke(uiMouse);
         #endif

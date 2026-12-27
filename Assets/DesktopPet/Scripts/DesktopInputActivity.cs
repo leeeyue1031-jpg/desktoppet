@@ -37,7 +37,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     public static readonly bool Smoke=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--companion-smoke")>=0;
     public static readonly bool CheckCreator=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--creator-smoke")>=0;
     System.Collections.IEnumerator Start(){
-        StartDaily();if(miniPreview)OpenGames();
+        StartDaily();if(dailyPreview)DailyOpen(0);else if(miniPreview)OpenGames();
         if(!creator || lab)yield break;
         if(GameCheck){yield return CheckWindow();yield break;}
         if(CheckCreator){
