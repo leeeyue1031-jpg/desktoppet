@@ -95,9 +95,14 @@ public partial class DesktopInputActivity {
             if(Item(6,5,"睡一会儿"))Request("Sleep");
             if(Item(7,2,"互动玩耍"))Request("Celebrate");
             if(Tile(new Rect(14,276,324,46),38,"退出桌宠",pink))Application.Quit();
+        }else if(menuPage==5){
+            for(int i=0;i<6;i++)if(Item(i,36,shelfNames[i]))BagPage(i);
         }else if(menuPage==4)DataPage();else {
             for(int i=0;i<6;i++)if(Item(i,new[]{3,54,36,6,48,4}[i],tabsDaily[i]))DailyOpen(i);
             if(Item(6,3,"旧版累计"))menuPage=4;
+            if(Item(7,6,"打字设置"))BagPage(5);
+            if(Item(8,36,"宝箱",true))BagPage(0);
+            if(Item(9,54,"背包装扮"))menuPage=5;
             
         }
         GUI.matrix=old;

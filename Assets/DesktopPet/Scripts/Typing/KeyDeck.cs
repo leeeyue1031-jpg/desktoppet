@@ -9,7 +9,7 @@ public sealed class KeyDeck {
   public Transform key;
   public TextMesh legend;
   public MeshRenderer mesh;
-  public Material rest;
+  public Material rest,original;
   public float travel,pulse;
   public string label;
   public Vector3 Contact=>key.TransformPoint(0,.031f,0);
@@ -47,7 +47,7 @@ public sealed class KeyDeck {
     label.characterSize=name.Length==1?.0225f:name.Length<=3?.014f:.011f;
     label.GetComponent<MeshRenderer>().sharedMaterial=font.material;
     var mesh=t.GetComponent<MeshRenderer>();if(custom)mesh.sharedMaterial=custom;
-    var c=new Cap{vk=id,key=t,mesh=mesh,legend=label,label=name,rest=mesh.sharedMaterial};
+    var c=new Cap{vk=id,key=t,mesh=mesh,legend=label,label=name,original=mesh.sharedMaterial,rest=mesh.sharedMaterial};
     keys.Add(id,c);all.Add(c);
    }
   }
@@ -74,6 +74,13 @@ public sealed class KeyDeck {
    var p=c.key.localPosition;p.y=.089f-c.travel*t.depth;c.key.localPosition=p;
    c.mesh.sharedMaterial=press&&t.glow?lit:c.rest;
    c.legend.gameObject.SetActive(t.letters);
+  }
+ }
+ int paintId;
+ public void Paint(int rgb){
+  if(rgb==paintId)return;paintId=rgb;
+  foreach(var cap in all){
+   cap.mesh.sharedMaterial=cap.rest=rgb==0?cap.original:shape.ColorMaterial(cap.label.Length>1?rgb:((rgb&0xfefefe)>>1)+0x7f7f7f);
   }
  }
  public void Dispose(){shape.Dispose();Object.Destroy(font);}

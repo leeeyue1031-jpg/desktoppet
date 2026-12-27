@@ -45,7 +45,10 @@ public partial class DesktopInputActivity
                 if(mouse.middleButton.wasPressedThisFrame)buttons|=4;
             }
             float scroll=mouse==null || !mouse.enabled?0:mouse.scroll.ReadValue().y;
-            if(Counting && diary.Mouse(buttons,havePoint?(point-prevPoint).magnitude:0,scroll,Clock)!=0)totals.mouse++;
+            if(Counting){
+                int clicks=diary.Mouse(buttons,havePoint?(point-prevPoint).magnitude:0,scroll,Clock);
+                if(clicks!=0){totals.mouse++;if(chestRules)EarnPaw(chestRules.clickPoints*((clicks&1)+((clicks>>1)&1)+((clicks>>2)&1)));}
+            }
             float px=Input.mousePosition.x/Mathf.Max(1,Screen.width);
             bool onPanel=Application.isFocused && (settings || (lab && (px<.225f || px>.75f)));
             if(!onPanel && !overPet && !settings)MouseAction(buttons,Mathf.Clamp(scroll,-3,3),havePoint?point-prevPoint:Vector2.zero);

@@ -25,6 +25,7 @@ string Field(float x,float y,float w,string value,int cap=32){
  return GUI.TextField(r,value??"",cap,style);
 }
 void DailyView(){
+ if(dailyPage==6){DrawBag();return;}
  if(GUIFocusReset){GUI.FocusControl(null);GUIFocusReset=false;}
  Soft(new Rect(288,84,652,614),Milk,30);
  for(int i=0;i<6;i++)if(DB(18+i*138,18,130,tabsDaily[i],i==dailyPage,45))DailyOpen(i);
@@ -39,7 +40,7 @@ void DailyPose(){
  FrameGame();var c=playCam;c.backgroundColor=C(0xc3e7dd);
  c.orthographicSize*=1.32f;
  c.transform.position+=c.transform.right*1.42f;
- DailyProps();
+ if(dailyPage==6)DisplayBag();else DailyProps();
 }
 
 }

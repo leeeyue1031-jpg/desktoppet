@@ -97,7 +97,7 @@ public partial class DesktopInputActivity {
         Shelf();
     }
     partial void EndGames(){
-        dailyPage=-1;SaveDaily();ClearDailyProps();
+        if(deck!=null)deck.Root.gameObject.SetActive(false);dailyPage=-1;selection="";giftAt=-12;SaveDaily();ClearDailyProps();
         if(replacement.IsValid())replacement.Destroy();
         table?.Dispose();table=null;GameRound=null;
         if(gameSound)Destroy(gameSound);if(ownsListener && gameListener)Destroy(gameListener);

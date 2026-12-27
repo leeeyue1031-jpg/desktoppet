@@ -8,7 +8,7 @@ public partial class DesktopInputActivity {
  void LoadTyping(){
   if(!typingProfile)return;
   tune=typingPreview?typingProfile.settings:typingProfile.settings.Copy();
-  if(!lab&&PlayerPrefs.HasKey(ProfilePref))JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString(ProfilePref),tune);
+  if(!lab&&!TypeTest&&PlayerPrefs.HasKey(ProfilePref))JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString(ProfilePref),tune);
  }
  MaterialPropertyBlock pawShade;
  float lastShade;

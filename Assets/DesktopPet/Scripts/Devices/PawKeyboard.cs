@@ -102,7 +102,7 @@ public partial class DesktopInputActivity
     void Hit(int index,int side){
         if(!keyboardEnabled)return;
         if(TypeTest&&!Application.isFocused)testHits++;
-        if(Counting){totals.keys++;diary.Key(local,Clock);}
+        if(Counting){totals.keys++;diary.Key(local,Clock);if(chestRules)EarnPaw(chestRules.keyPoints);}
         if(!ActiveForTyping)return;
         sessions.Touch(M.Keyboard,tune?.idle??keyboardIdle);
         if(deck!=null&&!tune.privacy)deck.Find(index,side).pulse=.21f;
