@@ -13,13 +13,13 @@ public partial class DesktopInputActivity {
         }
     }
     Totals totals;
-    bool Counting=>!lab && creator && !simulate && totals!=null;
+    bool Counting=>LiveDaily && !locked && !diary.off && totals!=null;
     void Count(){
         if(!Counting)return;
         totals.Day(DateTime.Now);
         totals.total+=dt;totals.today+=dt;
         if(Active(M.Gamepad))totals.pad+=dt;
-        if(Active(M.Tablet) && tipDown)totals.pen+=dt;
+        if(Active(M.Tablet) && tipDown && !simulatedDrawing)totals.pen+=dt;
         if(listening)totals.music+=dt;
         if(action=="Read")totals.read+=dt;
         if(action=="WatchVideo")totals.video+=dt;

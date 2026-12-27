@@ -103,6 +103,7 @@ public partial class DesktopInputActivity {
         var r=GameRound;
         if(r==null || r.Paused || r.State==Step.Over || r.Cooldown>0)return;
         if(r.Accuse()){
+            if(Counting){diary.now.catches++;SaveDaily();}
             Say(dice.Next(2)==0?miniSettings.caught:miniSettings.excuse,Move.Guilty,1.3f);Sound(4);SyncTurn();
         }else {Say(miniSettings.protest,Move.Angry,1.3f);Sound(3);}
     }

@@ -24,7 +24,7 @@ public partial class DesktopInputActivity
     }
     void MouseAction(int mask,float scroll,Vector2 delta){
         if(!mouseEnabled)return;
-        if(Counting && (mask!=0 || scroll!=0))totals.mouse++;
+        
         if(mask!=0 || scroll!=0 || (Active(M.Mouse)&&delta.sqrMagnitude>9))sessions.Touch(M.Mouse,mouseIdle);
         for(int i=0;i<3;i++)if((mask&(1<<i))!=0)clickEnd[i]=sessions.Now+.085f;
         if(scroll!=0){wheel=(wheel+scroll*28)%360;clickEnd[2]=sessions.Now+.11f;}
@@ -45,6 +45,7 @@ public partial class DesktopInputActivity
                 if(mouse.middleButton.wasPressedThisFrame)buttons|=4;
             }
             float scroll=mouse==null || !mouse.enabled?0:mouse.scroll.ReadValue().y;
+            if(Counting && diary.Mouse(buttons,havePoint?(point-prevPoint).magnitude:0,scroll,Clock)!=0)totals.mouse++;
             float px=Input.mousePosition.x/Mathf.Max(1,Screen.width);
             bool onPanel=Application.isFocused && (settings || (lab && (px<.225f || px>.75f)));
             if(!onPanel && !overPet && !settings)MouseAction(buttons,Mathf.Clamp(scroll,-3,3),havePoint?point-prevPoint:Vector2.zero);

@@ -37,7 +37,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     public static readonly bool Smoke=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--companion-smoke")>=0;
     public static readonly bool CheckCreator=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--creator-smoke")>=0;
     System.Collections.IEnumerator Start(){
-        if(miniPreview)OpenGames();
+        StartDaily();if(miniPreview)OpenGames();
         if(!creator || lab)yield break;
         if(GameCheck){yield return CheckWindow();yield break;}
         if(CheckCreator){
@@ -86,6 +86,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     bool quitting;
     void OnApplicationQuit()=>quitting=true;
     void OnDisable(){
+        SaveDaily();
         if(motion[0]==null)return;
         if(PlayingGames){
             // During unload the skinned children may have been destroyed before this camera.
@@ -107,7 +108,7 @@ public partial class DesktopInputActivity : MonoBehaviour
         book?.Hide();tv?.Hide();
     }
     void Update(){
-        RestorePose();WindowTick();
+        RestorePose();WindowTick();DailyFrame();
         if(PlayingGames){GameUpdate();return;}
         if(creator && creator.editing){
             if(!suspended){ResetAll();manual=false;Perform("Idle");}

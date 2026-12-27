@@ -64,7 +64,7 @@ public partial class DesktopInputActivity {
         bool left=Down(1),right=Down(2);
         if(right && !oldRight && overPet && !heldPet)settings=!settings;
         if(!settings && overPet && left && !oldLeft){
-            if(Counting)totals.touches++;
+            if(Counting){totals.touches++;diary.now.touches++;}
             manual=false;heldPet=true;pressPoint=p;pressTime=sessions.Now;lastInput=sessions.Now;
             sessions.Stop((M)15);
         }
@@ -85,7 +85,7 @@ public partial class DesktopInputActivity {
         }else if(overPet && !settings && !left && Mode==M.Idle){
             hoverDistance+=Mathf.Min(25,delta.magnitude);
             if(hoverDistance>54 && sessions.Now>petCooldown){
-                if(Counting)totals.touches++;
+                if(Counting){totals.touches++;diary.now.touches++;}
                 hoverDistance=0;petCooldown=sessions.Now+1.1f;
                 Perform("PetReaction",y>1.65f?1.5f:y>1?.92f:1.18f);
             }
