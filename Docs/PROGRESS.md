@@ -64,3 +64,5 @@ PetCreator 场景 Play 后点铅笔进入编辑，左栏看图标及中文类别
 ## 打字与开箱
 
 backup-before-typing-rework-2026-12-28 b5a09ef 已核对远端。feature/typing-rework-and-chests 分支 2de9544 构图资产，c09c1fe 键盘，52fb554 双爪，f76e06d 失焦验证，0484aa5 规则和存档，8a0ce98 背包和装备，813f456 深度与预览。见 [操作教程](Tutorials/打字与宝箱.md)、[打字实录](Validation/Typing/) 和 [开箱实录](Validation/Chest/)。
+
+4.2 构图参数在 Inspector 顶部直接显示，已验证播放中写盘和第二次启动恢复。

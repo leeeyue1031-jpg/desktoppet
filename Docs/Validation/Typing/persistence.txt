@@ -1,0 +1,2 @@
+ProfileWrite.log PROFILE PASS live camera and deck, saved during Play
+ProfileReload.log PROFILE PASS restart yaw=4.25 pitch=8.5 face=2.75 compensation=0.75 tilt=31.5
