@@ -42,9 +42,9 @@ namespace PetGames {
         public Match(Game kind,int level,Mode policy,int low,int high,int bestOf,Random random){
             Kind=kind;Difficulty=level;Policy=policy;lo=low;hi=high;Required=bestOf/2+1;rng=random;
         }
-        public void StartRound(){
+        public void StartRound(bool previewPetFirst=false){
             if(Round!=0 && (State!=Step.Over || Complete))return;
-            First=Kind==Game.Water?rng.Next(1,3):Round%2+1;
+            First=previewPetFirst?2:Kind==Game.Water?rng.Next(1,3):Round%2+1;
             Side=First;Round++;Winner=Turns=LastSide=0;Last=Planned=-1;
             Record="";attempted=Paused=false;Cooldown=0;
             scheduled=Policy!=Mode.Fair && rng.NextDouble()<AttemptChance;

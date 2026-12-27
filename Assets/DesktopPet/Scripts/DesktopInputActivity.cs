@@ -39,6 +39,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     System.Collections.IEnumerator Start(){
         if(miniPreview)OpenGames();
         if(!creator || lab)yield break;
+        if(GameCheck){yield return CheckWindow();yield break;}
         if(CheckCreator){
             simulate=true;
             yield return new WaitForSecondsRealtime(2f);

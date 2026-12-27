@@ -32,7 +32,7 @@ public partial class DesktopInputActivity {
         return (new Vector2(p.x,Screen.height-p.y)-offset)/uiScale;
     }
     void TextAt(Rect r,string value,int size=20,bool left=false,Color? color=null){
-        gameLabel.normal.textColor=color??InkMini;
+        gameLabel.hover.textColor=gameLabel.active.textColor=gameLabel.normal.textColor=color??InkMini;
         gameLabel.alignment=left?TextAnchor.MiddleLeft:TextAnchor.MiddleCenter;
         gameLabel.fontSize=size;
         GUI.Label(r,value,gameLabel);
@@ -45,8 +45,8 @@ public partial class DesktopInputActivity {
     void Dot(float x,float y,float size,Color c)=>Card(BoxAt(x,y,size,size),c,size*.5f);
     void Stroke(Vector2 a,Vector2 b,float width,Color color){
         var old=GUI.matrix;var d=b-a;
-        GUIUtility.RotateAroundPivot(Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg,a);
-        Card(new Rect(a.x-width/2,a.y-width/2,d.magnitude+width,width),color,width/2);
+        GUI.matrix=old*Matrix4x4.TRS(a,Quaternion.Euler(0,0,Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg),Vector3.one);
+        Card(new Rect(-width/2,-width/2,d.magnitude+width,width),color,width/2);
         GUI.matrix=old;
     }
     bool Tap(Rect r){
@@ -216,8 +216,8 @@ public partial class DesktopInputActivity {
             screen==Step.Over?(r.Streak>=5?"还敢再来吗？":r.Streak<=-5?"摸摸我好吗？":r.Winner==3?"再比一次！":r.Winner==2?"嘿嘿，我赢了！":"下次一定赢你！"):
             Tension()>=.79f?"我可以不看吗？":r.Side==2?"唔……":"到你啦！";
         if(r.Trying || r.State==Step.Human || r.State==Step.Think || r.State==Step.Over){
-            if(Tap(new Rect(128,96,318,276))){
-                if(screen==Step.Over)Say("好啦，继续玩吧！",Move.PatReaction,1.45f);
+            if(Tap(new Rect(128,96,318,r.Trying?391:276))){
+                if(screen==Step.Over){Say("好啦，继续玩吧！",Move.PatReaction,1.45f);}
                 else if(r.Trying)CatchPet();
             }
         }
@@ -256,9 +256,8 @@ public partial class DesktopInputActivity {
         level=Tabs(161,Levels,level);policy=(GM)Tabs(218,Policies,(int)policy);
         if(ButtonAt(new Rect(577,277,328,40),"按当前设置开局",Lemon,17))NewMatch();
         if(ButtonAt(new Rect(577,328,328,40),"强制作弊演示（新调皮局）",Peach,17)){
-            policy=GM.Trick;NewMatch();r=GameRound;
-            if(r.Side==1)PlayValue(selected==Game.Bomb?lower:0);
-            if(!r.Scheme()){NewMatch();r=GameRound;if(r.Side==1)PlayValue(selected==Game.Bomb?upper:0);r.Scheme();}
+            policy=GM.Trick;NewMatch(true);r=GameRound;
+            r.Scheme();SyncTurn();
             showDebug=false;
         }
         if(ButtonAt(new Rect(577,380,157,39),"宠物胜",Color.white,17)){if(r==null||r.State==Step.Over)NewMatch();GameRound.Finish(2);showDebug=false;}

@@ -6,6 +6,32 @@ using GM=PetGames.Mode;
 using Random=System.Random;
 
 public partial class DesktopInputActivity {
+    public static readonly bool GameCheck=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--games-smoke")>=0;
+    System.Collections.IEnumerator CheckWindow(){
+        simulate=true;creator.editing=false;
+        yield return new WaitForSecondsRealtime(1.2f);
+        bool ok=desktop.Active;
+        Debug.Log($"MINI desktop {Screen.width}x{Screen.height} overlay={desktop.Active}");
+        OpenGames();
+        yield return new WaitForSecondsRealtime(.8f);
+        Debug.Log($"MINI games {Screen.width}x{Screen.height} overlay={desktop.Active}");
+        ok&=!desktop.Active && Screen.width>600 && Screen.height>400;
+        foreach(Game kind in System.Enum.GetValues(typeof(Game))){
+            SelectGame(kind);NewMatch();gameSpeed=2;
+            float deadline=Time.unscaledTime+24;
+            while(GameRound.Winner==0 && Time.unscaledTime<deadline){
+                var r=GameRound;
+                if(r.State==Step.Human)PlayValue(kind==Game.Nine?System.Array.IndexOf(r.Board.Cells,0):kind==Game.Bomb?(r.Bomb.Low+r.Bomb.High)/2:0);
+                if(r.Trying)CatchPet();
+                yield return null;
+            }
+            Debug.Log($"MINI {kind} winner={GameRound.Winner} turns={GameRound.Turns}");
+            ok&=GameRound.Winner!=0 && Mode==PetActivityMode.Idle;
+        }
+        CloseGames();yield return new WaitForSecondsRealtime(.7f);
+        Debug.Log($"MINI restored overlay={desktop.Active}");
+        Application.Quit(ok && desktop.Active?0:1);
+    }
     public Match GameRound {get;private set;}
     public IPlayPreferences PlayPreferences {get;set;}
     public event System.Action<Game,int> RoundFinished;
@@ -29,7 +55,7 @@ public partial class DesktopInputActivity {
         selected=kind;GameRound=null;screen=Step.Rules;entry="";manualUntil=noticeEnd=pressEnd=0;
         currentMove=(Move)(-1);
     }
-    public void NewMatch(){
+    public void NewMatch(bool demonstrate=false){
         SelectGame(selected);
         var config=miniSettings;
         GameRound=new Match(selected,level,policy,lower,upper,best,dice){
@@ -37,12 +63,13 @@ public partial class DesktopInputActivity {
             Window=Mathf.Max(.5f,config.interruptWindow),ThinkTime=Mathf.Max(.2f,config.thinking),
             Penalty=Mathf.Max(.1f,config.accusationCooldown)};
         GameRound.Settled+=winner=>RoundFinished?.Invoke(selected,winner);
-        ContinueRound();
+        ContinueRound(demonstrate && miniPreview);
     }
-    public void ContinueRound(){
-        GameRound.StartRound();revision=-1;seenTurns=0;
+    public void ContinueRound(bool demo=false){
+        GameRound.StartRound(demo && miniPreview);revision=-1;seenTurns=0;
         noticeEnd=pressEnd=manualUntil=0;entry="";SyncTurn();
     }
+    void OnApplicationPause(bool pausedBySystem){if(pausedBySystem && GameRound!=null)GameRound.Paused=true;}
     void Shelf(){SelectGame(selected);screen=Step.Shelf;}
     void Sound(int k){
         if(gameSound && miniSettings.sounds!=null && k<miniSettings.sounds.Length && miniSettings.sounds[k])
@@ -91,7 +118,7 @@ public partial class DesktopInputActivity {
             manualUntil=noticeEnd=0;Sound(r.Winner==2?3:1);
             if(selected==Game.Water)Sound(2);
         }else if(screen==Step.Scheme)Sound(4);
-        else if(screen==Step.Retreat && manualMove!=Move.Guilty)Say("刚刚什么也没发生～",Move.Smug,.55f);
+        else if(screen==Step.Retreat && gameTime>=noticeEnd)Say("刚刚什么也没发生～",Move.Smug,.55f);
     }
     partial void GameUpdate(){
         var r=GameRound;
