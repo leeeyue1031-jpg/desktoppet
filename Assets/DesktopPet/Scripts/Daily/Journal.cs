@@ -3,7 +3,7 @@ using UnityEngine;
 using System.Linq;
 using System.Collections.Generic;
 public partial class DesktopInputActivity {
-bool calendarOpen;
+bool calendarOpen,inspectionDaily;
 static string PickPhrase(int id,string choices){var list=choices.Split('|');return list[id%list.Length];}
 public static string Story(DailyRow r){
  int i=DailyLedger.Date(r.date).DayOfYear;
@@ -86,7 +86,7 @@ void PrintDaily(string text){
  var lines=new System.Text.StringBuilder("爪 印 日 常\n\n");int k=0;
  foreach(char ch in text.Replace("\n"," ")){lines.Append(ch);if(++k==21){lines.AppendLine();k=0;}}
  tm.text=lines.ToString();cam.targetTexture=target;cam.Render();RenderTexture.active=target;tex.ReadPixels(new Rect(0,0,1400,960),0,0);tex.Apply();
- System.IO.File.WriteAllBytes(ExportPath("card.png"),tex.EncodeToPNG());Tell("图片已存至文档 / DesktopPet");
+ System.IO.File.WriteAllBytes(dailyPreview&&inspectionDaily?"Logs/DailyCard.png":ExportPath("card.png"),tex.EncodeToPNG());Tell("图片已存至文档 / DesktopPet");
  }finally{foreach(var e in parts)e.Key.layer=e.Value;cam.targetTexture=null;RenderTexture.active=prev;RenderTexture.ReleaseTemporary(target);Destroy(tex);Destroy(root);}
 }
 }

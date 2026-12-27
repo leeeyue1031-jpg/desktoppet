@@ -53,7 +53,7 @@ void Climate(){
  if(dailyPreview||PlayingGames||locked||heldPet||settings||listening||!autonomous||creator&&creator.editing||Mode!=PetActivityMode.Idle||action!="Idle"||Clock<ambientAt||sessions.Now-lastInput<10)return;
  ambientAt=Clock+120;
  string w=diary.online?Today.weather:"";
- Perform(w.StartsWith("雷")?"Surprised":w.StartsWith("雨")?"Curious":new[]{"Stretch","Curious","SitIdle","Yawn","ScratchHead","Eat","SitIdle","Yawn"}[segment]);
+ Perform(w.StartsWith("雷")?"Surprised":w.StartsWith("雨")||w.StartsWith("雾")?"Curious":w.StartsWith("雪")?"LookAround":w.StartsWith("晴")?"Stretch":w.StartsWith("高温")?"GroomFace":w.StartsWith("低温")?"Shy":new[]{"Stretch","Curious","SitIdle","Yawn","ScratchHead","Eat","SitIdle","Yawn"}[segment]);
 }
 void WeatherView(){
  DL(310,102,605,$"{local:HH:mm}   ·   {slots[segment]}   {Today.festival}",22);
@@ -75,13 +75,13 @@ void WeatherView(){
  foreach(var r in diary.rows){
  if(erase==0)r.Clear();if(erase==1){r.note=r.story=r.stamp="";r.favorite=false;}
  if(erase==2)r.lucky=false;if(erase==3)r.food="";
- if(erase==4||erase==0)r.rewards="";if(erase==5)r.weather="";
+ if(erase==4||erase==0)r.rewards="";if(erase==5){r.weather="";r.story="";}
  if(erase==2&&r!=Today)r.fortune="";
  }
  if(erase==0){Array.Clear(diary.baseline,0,10);diary.previousKeys=0;diary.previousTime=0;diary.streak=diary.record=0;diary.Break();totals=new Totals();SaveCompanion();}
  if(erase==2)Tell("今日签保留，避免重复抽取");
  if(erase==3){diary.chosen="";diary.dishes.Clear();SeedMeals(diary);result=editingFood=null;}
- if(erase==4){RefreshGrowth();for(int i=0;i<10;i++)diary.baseline[i]+=levelsDaily[i];diary.baseline[7]=0;diary.streak=diary.record=0;diary.earned.Clear();diary.disabled.Clear();}
+ if(erase==4){RefreshGrowth();Today.rewards="";for(int i=0;i<10;i++)diary.baseline[i]+=levelsDaily[i];diary.baseline[7]=0;diary.streak=diary.record=0;diary.earned.Clear();diary.disabled.Clear();}
  if(erase==5){diary.online=false;diary.city=diary.cache="";diary.lat=diary.lon=0;diary.fetched=0;}
  erase=-1;SaveDaily(true);}
  }

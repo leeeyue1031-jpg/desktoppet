@@ -85,6 +85,7 @@ public static class DailyReview
             if(i==3)Set(d,"result",d.diary.dishes[0]);
             if(i==5)Call(d,"Climate");
             yield return new WaitForSecondsRealtime(.4f);
+            if(i==2){Set(d,"inspectionDaily",true);Call(d,"PrintDaily",d.diary.now.fortune);Verify(File.Exists("Logs/DailyCard.png"),"render texture card");}
             ScreenCapture.CaptureScreenshot(Dir+i+".png");
             yield return new WaitForSecondsRealtime(.24f);
             Verify(!d.diary.off,"view "+i);

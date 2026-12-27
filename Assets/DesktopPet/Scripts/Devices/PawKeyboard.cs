@@ -54,6 +54,11 @@ public partial class DesktopInputActivity
         }
         Row("1234567890",30,10);Row("QWERTYUIOP",30,10);Row("ASDFGHJKL",20,9);Row("ZXCVBNM",11,6);
         void Bind(int vk,Key k,int index)=>bindings.Add(new Binding(vk,k,index));
+        Bind(36,Key.Home,30);Bind(35,Key.End,39);Bind(45,Key.Insert,37);Bind(46,Key.Delete,38);
+        Bind(33,Key.PageUp,37);Bind(34,Key.PageDown,38);Bind(20,Key.CapsLock,20);
+        Bind(91,Key.LeftMeta,1);Bind(92,Key.RightMeta,5);
+        Bind(106,Key.NumpadMultiply,37);Bind(107,Key.NumpadPlus,38);Bind(109,Key.NumpadMinus,39);
+        Bind(110,Key.NumpadPeriod,36);Bind(111,Key.NumpadDivide,35);
         Bind(32,Key.Space,3);Bind(13,Key.Enter,28);Bind(8,Key.Backspace,39);Bind(9,Key.Tab,20);
         Bind(160,Key.LeftShift,10);Bind(161,Key.RightShift,17);Bind(162,Key.LeftCtrl,0);
         Bind(163,Key.RightCtrl,6);Bind(164,Key.LeftAlt,2);Bind(165,Key.RightAlt,4);

@@ -37,6 +37,7 @@ void DailyProps(){
  packet.localPosition=new Vector3(0,.58f+Mathf.Sin(phase*Mathf.PI)*.55f,1.22f);
  packet.localRotation=Quaternion.Euler(0,0,360*phase);
  float u=gameTime-drawAt;
+ if(shake>0&&!Input.GetMouseButton(0))shake=0;
  float wave=(shake>0||u<.6f||gameTime-serve<1)?Mathf.Sin(gameTime*21):0;
  bucket.localRotation=Quaternion.Euler(0,0,wave*16);
  stick.localPosition=new Vector3(0,.39f+Mathf.Max(0,Mathf.Sin(Mathf.Clamp01(u/1.2f)*Mathf.PI))*.61f,0);

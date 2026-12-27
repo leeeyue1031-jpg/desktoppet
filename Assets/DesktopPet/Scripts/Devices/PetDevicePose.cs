@@ -161,6 +161,11 @@ public partial class DesktopInputActivity
         float t=sessions.Now;
         groove=Mathf.Lerp(groove,listening && musicEnabled?Mathf.Sin(t*5):0,1-Mathf.Exp(-dt*10));
         LivingPose();
+        if(diary!=null && diary.online && autonomous && Mode==M.Idle && !heldPet && !settings && !listening && action=="Idle" && Today.weather.StartsWith("大风")){
+            float breeze=Mathf.Sin(5*t)*9;
+            joints[5].Add(0,0,breeze);joints[6].Add(0,0,breeze);
+            joints[4].Add(0,2*breeze,0);joints[7].Add(0,0,breeze);
+        }
         joints[3].Add(procedural?Mathf.Sin(t*2)*.75f:0,0,groove*2);
         joints[2].Add(groove*(EnabledPrize("2-3600")?6:2),0,groove*(EnabledPrize("2-36000")?9:4));
         if(Active(M.Keyboard)&&EnabledPrize("0-200000"))joints[3].Add(3*(beats[0].Amount(t)+beats[1].Amount(t)),0,0);

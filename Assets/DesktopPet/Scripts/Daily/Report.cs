@@ -35,8 +35,9 @@ void StatsView(){
  int n=graph==1?7:30;bool heat=graph==3;var first=heat?new DateTime(end.Year,1,1):end.AddDays(1-n);
  if(heat)n=end.DayOfYear;
  Vector2 prev=default;int peak=Math.Max(1,diary.rows.Max(r=>r.keys));
+ var lookup=diary.rows.ToDictionary(r=>r.date);
  for(int i=0;i<n;i++){
- var date=first.AddDays(i);var row=diary.Find(DailyLedger.Id(date));int k=row?.keys??0;int j=i+((int)first.DayOfWeek+6)%7;
+ var date=first.AddDays(i);lookup.TryGetValue(DailyLedger.Id(date),out var row);int k=row?.keys??0;int j=i+((int)first.DayOfWeek+6)%7;
  float x=heat?326+j/7*11:328+i*568f/(n-1),y=heat?345+j%7*18:455-112f*k/peak;
  if(!heat&&i>0)Stroke(prev,new Vector2(x,y),3,Lime);prev=new Vector2(x,y);
  var rect=BoxAt(x,y,heat?9:13,heat?15:13);Card(rect,k==0?C(0xeadfc8):Color.Lerp(Lime,C(0x20856d),Mathf.Sqrt((float)k/peak)),4);
