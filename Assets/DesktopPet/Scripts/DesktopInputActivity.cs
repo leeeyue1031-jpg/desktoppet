@@ -77,7 +77,7 @@ public partial class DesktopInputActivity : MonoBehaviour
         // A manually attached preview controller must never show just because a pad is connected.
         foreach(var t in pet.GetComponentsInChildren<Transform>(true))
             if(t.name=="Gamepad")t.gameObject.SetActive(false);
-        InitKeys();
+        LoadTyping();InitKeys();
     }
     void OnEnable(){
         if(motion[0]!=null)InitPose();
@@ -135,6 +135,6 @@ public partial class DesktopInputActivity : MonoBehaviour
         motion[4].Show(musicEnabled && wear && buds,dt);
         motion[5].Show(Active(M.Tablet),dt);
     }
-    void LateUpdate(){if(PlayingGames){GameLate();return;}if(!suspended){Pose();if(lab)LabCamera();}}
+    void LateUpdate(){if(PlayingGames){GameLate();return;}if(!suspended){Pose();if(lab&&!typingPreview)LabCamera();TypeView();}}
     void OnGUI(){if(PlayingGames)DrawGames();else if(!suspended){Panel();if(dailyPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"日常手账"))DailyOpen(0);if(miniPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"小游戏"))OpenGames();}}
 }
