@@ -19,7 +19,7 @@ public partial class DesktopInputActivity {
   local=DateTime.Now;
   diary=dailyPreview?new DailyLedger():DailyLedger.Load(DailyPath);
   if(diary.rows.Count==0 && totals!=null){diary.previousKeys=totals.keys;diary.previousTime=totals.total;}
-  diary.Day(local);if(diary.dishes.Count==0)SeedMeals(diary);
+  diary.Day(local);if(!diary.seeded&&diary.dishes.Count==0)SeedMeals(diary);
   RoundFinished+=(kind,winner)=>{
    if(!Counting)return;
    var r=diary.now;r.games++;if(winner==1){r.wins++;diary.record=Math.Max(diary.record,++diary.streak);}

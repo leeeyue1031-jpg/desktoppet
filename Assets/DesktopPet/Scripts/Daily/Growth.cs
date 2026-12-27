@@ -30,6 +30,7 @@ void RefreshGrowth(){
  }
  levelsDaily[0]+=diary.previousKeys;levelsDaily[7]=diary.record;
  levelsDaily[2]=(long)diary.rows.Sum(r=>r.music);levelsDaily[3]=(long)diary.rows.Sum(r=>r.pen);levelsDaily[4]=(long)diary.rows.Sum(r=>r.pad);levelsDaily[6]=(long)(diary.previousTime+diary.rows.Sum(r=>r.time));
+ for(int i=0;i<10;i++)levelsDaily[i]=Math.Max(0,levelsDaily[i]-diary.baseline[i]);
  bool changed=false;
  foreach(var p in prizes)if(p.kind>=0&&p.kind<10&&levelsDaily[p.kind]>=p.target&&!diary.earned.Contains(p.id)){
  diary.earned.Add(p.id);Today.rewards+=p.title+" ";changed=true;}

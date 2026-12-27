@@ -14,12 +14,20 @@ public static string Story(DailyRow r){
  if(r.games>0)words.Add($"玩了{r.games}局，我赢了{r.losses}局，你赢了{r.wins}局。");
  if(r.catches>0)words.Add($"被你抓到{r.catches}次小动作，喵。");
  if(r.touches>0)words.Add($"我们互动了{r.touches}次。");
+ if(r.longest>=5)words.Add("最长的一段键盘小曲有"+SpanDaily(r.longest)+"。");
+ if(!string.IsNullOrEmpty(r.weather))words.Add("天气小卡上写着"+r.weather+"。");
  if(r.music>=1)words.Add("一起听了"+SpanDaily(r.music)+"音乐。");
  if(r.pen>=1)words.Add("画笔忙了"+SpanDaily(r.pen)+"。");
  if(r.pad>=1)words.Add("手柄动了"+SpanDaily(r.pad)+"。");
  if(r.time>=1)words.Add("我陪了你"+SpanDaily(r.time)+"。");
- words.Add(PickPhrase(i,"下页见。|合上本子，抱抱。|明天也给我留个位置吧。|想给今天贴颗星。|小爪子收工。|这一页我喜欢。|写到这里刚刚好。|想把今天折成纸飞机。|晚一点再见啦。|给自己一个小小的赞。|期待下一页。|把今天轻轻收好。|今天值得一个句号。|这页就叫小日子吧。|想和你慢慢走。|纸上有我的好心情。"));
+ words.Add(JournalTail(i));
  return string.Join("",words);
+ }
+ public static string JournalTail(int i){
+ var images="小爪印|一朵纸花|猫咪邮票|星星贴纸|一条小鱼|橘色丝带|奶茶色的云|小小的月亮|一只纸船|格子胶带|一片叶子|金色小铃铛|小蘑菇|蓝色蝴蝶结".Split('|');
+ var phrases="想在页角画个{0}。|这页配上{0}就好了。|今天的书签，想选{0}。|把{0}送给明天的我。|这段日子，像不像{0}？|我给这页取名叫「{0}」。|要用{0}当落款吗？|给你留个{0}当纪念。|下次一起画{0}吧。|好想收集{0}呀。|梦里见，记得带上{0}。|把{0}藏进想象的口袋。".Split('|');
+ if(i%4!=0)return string.Format(phrases[(i/14)%12],images[i%14]);
+ return PickPhrase(i,"下页见。|合上本子，抱抱。|明天也给我留个位置吧。|想给今天贴颗星。|小爪子收工。|这一页我喜欢。|写到这里刚刚好。|想把今天折成纸飞机。|晚一点再见啦。|给自己一个小小的赞。|期待下一页。|把今天轻轻收好。|今天值得一个句号。|这页就叫小日子吧。|想和你慢慢走。|纸上有我的好心情。");
 }
 void CalendarDaily(bool food){
  var first=new DateTime(historyDate.Year,historyDate.Month,1);

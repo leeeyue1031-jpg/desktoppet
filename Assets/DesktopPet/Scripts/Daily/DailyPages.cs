@@ -9,6 +9,7 @@ string toast="";
 float toastUntil;
 void Tell(string s){toast=s;toastUntil=Time.unscaledTime+3;}
 public void DailyOpen(int n){
+ if(diary==null)return;
  if(!PlayingGames)OpenGames();
  if(!PlayingGames)return;
  dailyPage=n;gameTime=0;drawAt=serve=-10;shake=0;GUIFocusReset=true;

@@ -136,5 +136,5 @@ public partial class DesktopInputActivity : MonoBehaviour
         motion[5].Show(Active(M.Tablet),dt);
     }
     void LateUpdate(){if(PlayingGames){GameLate();return;}if(!suspended){Pose();if(lab)LabCamera();}}
-    void OnGUI(){if(PlayingGames)DrawGames();else if(!suspended){Panel();if(miniPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"小游戏"))OpenGames();}}
+    void OnGUI(){if(PlayingGames)DrawGames();else if(!suspended){Panel();if(dailyPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"日常手账"))DailyOpen(0);if(miniPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"小游戏"))OpenGames();}}
 }

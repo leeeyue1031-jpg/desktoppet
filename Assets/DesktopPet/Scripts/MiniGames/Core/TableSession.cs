@@ -30,6 +30,15 @@ public partial class DesktopInputActivity {
         }
         CloseGames();yield return new WaitForSecondsRealtime(.7f);
         Debug.Log($"MINI restored overlay={desktop.Active}");
+        diary=new DailyLedger();local=System.DateTime.Now;diary.Day(local);SeedMeals(diary);
+        for(int i=0;i<6;i++){
+            DailyOpen(i);yield return new WaitForSecondsRealtime(i==0?.85f:.28f);
+            ok&=dailyPage==i && !desktop.Active;
+            if(i==2){DrawFortune();string saved=Today.fortune;DrawFortune();ok&=Today.fortune==saved && saved.Length>10;}
+            Debug.Log($"DAILY view={i} isolated={simulate} managed={System.GC.GetTotalMemory(false)}");
+        }
+        CloseGames();yield return new WaitForSecondsRealtime(.85f);
+        Debug.Log($"DAILY checks={ok} restored={desktop.Active}");
         Application.Quit(ok && desktop.Active?0:1);
     }
     public Match GameRound {get;private set;}

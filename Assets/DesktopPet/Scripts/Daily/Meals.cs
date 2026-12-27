@@ -22,7 +22,7 @@ static readonly string[] menuBase={
 "午餐 食堂 清淡|清汤馄饨 鸡蛋面 紫菜蛋花汤 山药排骨 黑米饭 西兰花炒虾仁 清蒸鸡 南瓜饭 蔬菜汤 鸡胸沙拉 杂粮饭 菌菇汤",
 "晚餐 夜宵 粉面 辣味|螺蛳粉 重庆小面 酸辣粉 担担面 麻辣米线 油泼面 肥肠粉 豌杂面 酸汤面 燃面 麻辣拌面 红油抄手"};
 public static void SeedMeals(DailyLedger l){
- foreach(var line in menuBase){var p=line.Split('|');foreach(var n in p[1].Split())l.dishes.Add(new Dish{name=n,tags=p[0]+" 估算",price=5+3*n.Length});}
+ l.seeded=true;foreach(var line in menuBase){var p=line.Split('|');foreach(var n in p[1].Split())l.dishes.Add(new Dish{name=n,tags=p[0]+" 估算",price=5+3*n.Length});}
 }
 int mealMode,avoidDays,indexMeal;string include="",exclude="",low="0",high="999",options="",dishName="",tags="",cost="15";
 bool stars,onlyCustom,manage,foodLog;

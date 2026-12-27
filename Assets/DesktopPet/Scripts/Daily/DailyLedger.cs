@@ -19,7 +19,8 @@ using UnityEngine;
 }
 [Serializable] public class DailyLedger {
  public int version=1,streak,record;
- public bool off,online;
+ public long[] baseline=new long[10];
+ public bool off,online,seeded;
  public long previousKeys;
  public double previousTime;
  public string city="",cache="",birth="",birthday="",schedule="360 540 690 810 870 1050 1170 1380";
@@ -40,7 +41,7 @@ using UnityEngine;
   now=Find(id);if(now==null){now=new DailyRow{date=id};rows.Add(now);}
   Break();
  }
- public void Break(){run=0;last=cursor=-100;buttons=0;}
+ public void Break(){second=minute=-1;run=0;last=cursor=-100;buttons=0;}
  public void Key(DateTime t,double clock){
   if(off)return;Day(t);
   long s=t.Ticks/TimeSpan.TicksPerSecond;
