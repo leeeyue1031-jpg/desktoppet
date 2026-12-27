@@ -17,6 +17,28 @@ public partial class DesktopInputActivity
     readonly PawBeat[] beats={new(),new()};
     sealed class PawBeat {
         float start=-1, length;
+        float attack,fall,hold,recoil;
+        public float height,impact;
+        public string phase="垂放";
+        public void Play(float now,int key,TypingProfile.Values cfg,float ready){
+            float factor=Mathf.Clamp((now-start)*4,.58f,1);
+            start=now+ready;cap=key;
+            attack=cfg.lift*.001f*factor;fall=cfg.strike*.001f*factor;
+            hold=cfg.hold*.001f*factor;recoil=cfg.returnMs*.001f*factor;
+            length=attack+fall+hold+recoil;
+        }
+        public void Sample(float now,TypingProfile.Values cfg){
+            float t=now-start;impact=0;height=0;
+            if(cap<0||t>=length){phase="准备";cap=-1;return;}
+            if(t<0){phase="就位";return;}
+            if(t<attack){phase="抬手";height=cfg.rise*Mathf.SmoothStep(0,1,t/attack);return;}
+            t-=attack;
+            if(t<fall){phase="下落";impact=Mathf.SmoothStep(0,1,t/fall);height=cfg.rise*(1-impact);return;}
+            t-=fall;
+            if(t<hold){phase="接触";impact=1;return;}
+            float u=(t-hold)/recoil;phase="回弹";impact=1-Mathf.SmoothStep(0,1,Mathf.Min(1,u*2));
+            height=cfg.bounce*Mathf.Sin(u*Mathf.PI);
+        }
         public int cap=-1;
         public void Strike(float now,int index){
             length=Mathf.Clamp((now-start)*.82f,.065f,.17f);
@@ -83,8 +105,18 @@ public partial class DesktopInputActivity
         if(!ActiveForTyping)return;
         sessions.Touch(M.Keyboard,tune?.idle??keyboardIdle);
         if(deck!=null&&!tune.privacy)deck.Find(index,side).pulse=.145f;
-        if(Active(M.Keyboard))beats[side].Strike(sessions.Now,index);
+        if(!Active(M.Keyboard))return;
+        if(deck==null){beats[side].Strike(sessions.Now,index);return;}
+        if(tune.sound&&miniSettings&&miniSettings.sounds.Length>0){
+            if(!tapAudio){tapAudio=gameObject.AddComponent<AudioSource>();tapAudio.playOnAwake=false;}
+            tapAudio.PlayOneShot(miniSettings.sounds[0],.15f);
+        }
+        var b=beats[side];b.Play(sessions.Now,tune.privacy?0:index,tune,(1-motion[0].Weight)*tune.appear*.7f);
+        if(tune.bubble&&!tune.privacy){bubbleSide=side;bubbleTime=sessions.Now+.33f;bubbleName=deck.Find(index,side).label;}
+        fxAt=sessions.Now+.18f;
     }
+    AudioSource tapAudio;
+    float bubbleTime,fxAt;int bubbleSide;string bubbleName;
     KeyDeck deck;
     readonly bool[] pushed=new bool[256];
     void EnsureDeck(){
@@ -113,7 +145,9 @@ public partial class DesktopInputActivity
         }
         if(deck!=null){
             if(Active(M.Keyboard)&&(!tune.hide||System.Array.IndexOf(pushed,true)>=0))sessions.Touch(M.Keyboard,tune.idle);
+            if(tune.privacy||sessions.Now>bubbleTime)bubbleName=null;
             if(Active(M.Keyboard)||motion[0].Weight>0)deck.Animate(dt,tune,pushed);
+            foreach(var b in beats)b.Sample(sessions.Now,tune);
             return;
         }
         float l=beats[0].Amount(sessions.Now),r=beats[1].Amount(sessions.Now);
@@ -130,5 +164,6 @@ public partial class DesktopInputActivity
         System.Array.Clear(physicalDown,0,physicalDown.Length);
         foreach(var key in caps)key?.Clear();
         foreach(var beat in beats)beat.cap=-1;
+        bubbleName=null;
     }
 }

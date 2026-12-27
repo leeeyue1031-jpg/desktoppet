@@ -127,6 +127,7 @@ public partial class DesktopInputActivity : MonoBehaviour
         if(!padEnabled)sessions.Stop(M.Gamepad);
         if(!tabletEnabled)sessions.Stop(M.Tablet);
         Touch();
+        if(typingPreview)SimTyping();
         if(!heldPet){PenState();GamepadState();Keys();Pointer();}
         AudioState();DetectPastime();Life();Count();
         motion[0].Show(Active(M.Keyboard),dt,tune?.appear??.125f);
@@ -137,5 +138,5 @@ public partial class DesktopInputActivity : MonoBehaviour
         motion[5].Show(Active(M.Tablet),dt);
     }
     void LateUpdate(){if(PlayingGames){GameLate();return;}if(!suspended){Pose();if(lab&&!typingPreview)LabCamera();TypeView();}}
-    void OnGUI(){if(PlayingGames)DrawGames();else if(!suspended){Panel();if(dailyPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"日常手账"))DailyOpen(0);if(miniPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"小游戏"))OpenGames();}}
+    void OnGUI(){if(PlayingGames)DrawGames();else if(!suspended){if(typingPreview)TypingPanel();else Panel();TypeFeedback();if(dailyPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"日常手账"))DailyOpen(0);if(miniPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"小游戏"))OpenGames();}}
 }

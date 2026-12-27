@@ -131,8 +131,17 @@ public partial class DesktopInputActivity
             at=Part(1,"PawContact").position+new Vector3((click[1]-click[0])*.035f,.11f-.042f*Mathf.Max(click[0],Mathf.Max(click[1],click[2])),0);
             use=true;
         }else if(Active(M.Keyboard)){
-            var beat=beats[side];float strike=beat.Amount(sessions.Now);
+            var beat=beats[side];float strike=tune==null?beat.Amount(sessions.Now):0;
             at=motion[0].root.position+new Vector3(sign*.36f,.345f,0);
+            if(deck!=null){
+                int playerSide=right?0:1;
+                var b=beats[playerSide];
+                var neutral=deck.Root.TransformPoint(sign*.435f,.12f,0);
+                bool exact=tune.precise&&!tune.privacy&&b.cap>0;
+                Vector3 target=exact?deck.Find(b.cap,playerSide).Contact:neutral;
+                at=Vector3.Lerp(neutral,target,Mathf.Clamp01(b.impact*2+b.height*5));
+                at+=deck.Root.up*Mathf.Lerp(.22f,.088f,b.impact)+Vector3.up*b.height;
+            }
             if(deck==null && beat.cap>=0 && caps[beat.cap].t){
                 var key=caps[beat.cap].t;
                 at.x=Mathf.Lerp(at.x,motion[0].root.position.x+sign*Mathf.Abs(key.position.x-motion[0].root.position.x),.65f);
@@ -173,7 +182,14 @@ public partial class DesktopInputActivity
         }
         joints[3].Add(procedural?Mathf.Sin(t*2)*.75f:0,0,groove*2);
         joints[2].Add(groove*(EnabledPrize("2-3600")?6:2),0,groove*(EnabledPrize("2-36000")?9:4));
-        if(Active(M.Keyboard)&&EnabledPrize("0-200000"))joints[3].Add(3*(beats[0].Amount(t)+beats[1].Amount(t)),0,0);
+        if(Active(M.Keyboard)&&tune!=null){
+            float force=tune.body*(beats[0].impact+beats[1].impact);
+            float lean=tune.body*(beats[0].impact-beats[1].impact);
+            joints[3].Add((EnabledPrize("0-200000")?3:1)*force,0,-lean*2);
+            if(joints[3].t)joints[3].t.position-=Vector3.up*(force*.021f);
+            joints[5].Add(0,0,force*6);joints[6].Add(0,0,-force*6);
+            joints[7].Add(0,0,4*lean);joints[4].Add(0,lean*8,0);
+        }
         if(procedural && pet.look.modules[1].id!="none")joints[4].Add(0,Mathf.Sin(t*2.7f)*6,0);
         if(procedural && pet.look.modules[0].id!="none"){
             joints[5].Add(0,0,Mathf.Sin(t*2.8f)*2);
