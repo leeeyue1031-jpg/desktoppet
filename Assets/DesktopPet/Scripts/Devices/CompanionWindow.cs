@@ -51,7 +51,7 @@ public partial class DesktopInputActivity {
             Active=false;
             SetWindowLong(h,-20,ex);SetWindowLong(h,-16,style);
             var a=Area((int)x+size/2,(int)y+size/2);
-            int w=Math.Min(1280,a.right-a.left),height=Math.Min(760,a.bottom-a.top);
+            int w=Math.Min(980,a.right-a.left),height=Math.Min(740,a.bottom-a.top);
             SetWindowPos(h,new IntPtr(-2),(a.left+a.right-w)/2,(a.top+a.bottom-height)/2,w,height,0x30);
         }
         void Tray(){
@@ -132,7 +132,7 @@ public partial class DesktopInputActivity {
     readonly CompanionWindow desktop=new();
     void WindowTick(){
         if(!creator||lab)return;
-        desktop.Tick(creator.editing,creator.previewCamera);
+        desktop.Tick(creator.editing || PlayingGames,creator.previewCamera);
         if(desktop.command=="menu")settings=true;
         if(desktop.command=="edit")creator.Reopen(false);
         if(desktop.command=="exit")Application.Quit();

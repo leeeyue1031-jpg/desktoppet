@@ -71,7 +71,7 @@ public partial class DesktopInputActivity {
             if(Item(0,54,"重新捏宠") || Item(1,1,"更换装饰")){
                 creator.Reopen(menuPoint.x>176);settings=false;
             }
-            if(Item(2,2,"互动玩耍",true))Request("Celebrate");
+            if(Item(2,36,"小游戏",true))OpenGames();
             if(Item(3,5,"休息一下"))Request("Sleep");
             if(Item(4,41,"缩小"))desktop.size=Mathf.Max(260,desktop.size-36);
             if(Item(5,40,"放大"))desktop.size=Mathf.Min(680,desktop.size+36);
@@ -93,7 +93,7 @@ public partial class DesktopInputActivity {
             if(Item(4,0,"结束陪伴"))Request("Idle");
             if(Item(5,3,"打招呼"))Request("Wave");
             if(Item(6,5,"睡一会儿"))Request("Sleep");
-            if(Item(7,1,"跳一下"))Request("Jump");
+            if(Item(7,2,"互动玩耍"))Request("Celebrate");
             if(Tile(new Rect(14,276,324,46),38,"退出桌宠",pink))Application.Quit();
         }else DataPage();
         GUI.matrix=old;

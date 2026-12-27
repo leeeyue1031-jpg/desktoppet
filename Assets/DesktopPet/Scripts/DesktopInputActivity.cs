@@ -37,6 +37,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     public static readonly bool Smoke=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--companion-smoke")>=0;
     public static readonly bool CheckCreator=System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--creator-smoke")>=0;
     System.Collections.IEnumerator Start(){
+        if(miniPreview)OpenGames();
         if(!creator || lab)yield break;
         if(CheckCreator){
             simulate=true;
@@ -85,7 +86,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     void OnApplicationQuit()=>quitting=true;
     void OnDisable(){
         if(motion[0]==null)return;
-        Application.runInBackground=previousBackground;
+        CloseGames();Application.runInBackground=previousBackground;
         if(pet && lab)pet.expressionClock=-1;
         SaveCompanion();ResetAll();ReleasePose();DisposeProps();desktop.Dispose(quitting);if(uiFont)Destroy(uiFont);
     }
@@ -100,6 +101,7 @@ public partial class DesktopInputActivity : MonoBehaviour
     }
     void Update(){
         RestorePose();WindowTick();
+        if(PlayingGames){GameUpdate();return;}
         if(creator && creator.editing){
             if(!suspended){ResetAll();manual=false;Perform("Idle");}
             suspended=true;return;
@@ -125,6 +127,6 @@ public partial class DesktopInputActivity : MonoBehaviour
         motion[4].Show(musicEnabled && wear && buds,dt);
         motion[5].Show(Active(M.Tablet),dt);
     }
-    void LateUpdate(){if(!suspended){Pose();if(lab)LabCamera();}}
-    void OnGUI(){if(!suspended)Panel();}
+    void LateUpdate(){if(PlayingGames){GameLate();return;}if(!suspended){Pose();if(lab)LabCamera();}}
+    void OnGUI(){if(PlayingGames)DrawGames();else if(!suspended){Panel();if(miniPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"小游戏"))OpenGames();}}
 }
