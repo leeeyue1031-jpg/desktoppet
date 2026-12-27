@@ -101,7 +101,7 @@ public partial class DesktopInputActivity
     bool ActiveForTyping=>!Active(M.Gamepad) && !Active(M.Tablet);
     void Hit(int index,int side){
         if(!keyboardEnabled)return;
-        if(TypeTest&&!Application.isFocused)testHits++;
+        if(TypeTest&&OtherWindowActive())testHits++;
         if(Counting){totals.keys++;diary.Key(local,Clock);}
         if(chestRules)EarnPaw(chestRules.keyPoints);
         if(!ActiveForTyping)return;
@@ -134,8 +134,15 @@ public partial class DesktopInputActivity
             var board=Keyboard.current;
             foreach(var b in bindings){
                 var control=Application.isFocused && board!=null?board[b.key]:null;
+                // Layered no-activate windows can retain Unity focus while another app is typing.
+                // Never select the physical state source with Application.isFocused.
+                #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+                bool down=Down(b.vk);
+                bool pressed=!physicalDown[b.vk]&&(down||(control!=null&&control.wasPressedThisFrame&&!control.isPressed));
+                #else
                 bool down=control!=null?control.isPressed:Down(b.vk);
-                bool pressed=control!=null?control.wasPressedThisFrame:down&&!physicalDown[b.vk];
+                bool pressed=!physicalDown[b.vk]&&(down||(control!=null&&control.wasPressedThisFrame));
+                #endif
                 physicalDown[b.vk]=down;
                 if(deck!=null&&tune!=null){
                     int side=System.Array.IndexOf(typingProfile.left,b.vk)>=0?0:1;
