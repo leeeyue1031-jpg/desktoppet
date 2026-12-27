@@ -56,3 +56,7 @@ PetCreator 场景 Play 后点铅笔进入编辑，左栏看图标及中文类别
 ## 桌面小游戏
 
 备份分支 backup-before-minigames-2026-12-27（89428ec），开发分支 feature/minigames。9a65d5b 入口与场景，3dd2df7 井字棋，a3ec094 数字炸弹，a362b83 水枪，d63c2bb 回合与抓现行，b6e8b4a 道具与声音，89ae412 桌面接入，6dfb856 验收与动作配置。见 [玩法](Tutorials/小游戏.md)、[实录](Validation/MiniGames/) 和 [回归结果](TEST_REPORT.md)。
+
+## 爪印日常
+
+备份 backup-before-daily-features-2026-12-28 d21576c。feature/daily-features 分支包括 6e35238 汇总，4ea0560 图表，8ba849e 抽签，d48edfe 饮食，0b33cf6 环境，face3f9 成长，44c5079 手账，5776d79 预览，298a3c2 窗口，61b6028 道具和天气测试。见 [教程](Tutorials/爪印日常.md) 和 [实录](Validation/Daily/)。

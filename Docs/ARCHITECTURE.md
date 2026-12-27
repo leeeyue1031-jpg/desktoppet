@@ -76,3 +76,9 @@ Windows 测试构建通过 CompanionBuild.Windows 把 PetCreator 作为首场景
 PetCreator 与 MiniGamesPreview 共用 DesktopInputActivity 的 TableSession、GamePanel 和 Table.asset。进入桌面游戏时暂时退出透明窗口并挂起设备动作，使用同一只宠物。退出时清理临时表情、动画图与道具，恢复桌面窗口和输入。场景卸载时若蒙皮已经销毁，跳过外观重绘。预览外观与正式存档隔离。
 
 MiniGames 下的规则类不依赖 Game View。Match 管理局内回合、延迟提交、抓现行窗口和比分。界面只在合法阶段提交动作，调皮模式被抓时撤销待执行动作。表情和程序姿态叠加在原角色上，相同骨架的 Generic 动画可替换默认动作。Legacy 和 Humanoid 片段跳过。情绪和连胜不写入长期性格。
+
+## 爪印日常
+
+Scripts/Daily 以 DailyLedger 的日汇总为事实来源。沿用 DesktopInputActivity 的键盘边沿、指针、真实笔接触、媒体状态、手柄死区、小游戏 Settled 和 Accuse。手账与里程碑读汇总，不重放事件。输入关闭时由 Counting 和 Tick 双重限制。预览与命令行验收不走正式文件。日常面板借用已有窗口和桌面游戏生命周期，通过 dailyPage 分派，退出释放生成网格和临时姿态。作息在低优先级空闲状态触发。独立相机导出只看隔离图层。
+
+版本 1 JSON 与 Vanilla-v2 分开，首启继承旧累计。20 秒检查点、主动事件和退出时写入临时文件再替换，保留上一版。未识别的新版禁止写回。清除操作删除备份。图表按日读 24 个桶，数据量尚不需要 SQLite。大型长期历史的查询与完整写入仍需压测。

@@ -1,0 +1,21 @@
+Daily-EditMode-63cabc9.xml {'id': '2', 'testcasecount': '37', 'result': 'Passed', 'total': '37', 'passed': '37', 'failed': '0', 'inconclusive': '0', 'skipped': '0', 'asserts': '0', 'engine-version': '3.5.0.0', 'clr-version': '4.0.30319.42000', 'start-time': '2026-12-27 18:02:36Z', 'end-time': '2026-12-27 18:02:37Z', 'duration': '1.0038197'}
+Daily-PlayMode-63cabc9.xml {'id': '2', 'testcasecount': '2', 'result': 'Passed', 'total': '2', 'passed': '2', 'failed': '0', 'inconclusive': '0', 'skipped': '0', 'asserts': '0', 'engine-version': '3.5.0.0', 'clr-version': '4.0.30319.42000', 'start-time': '2026-12-27 18:03:05Z', 'end-time': '2026-12-27 18:03:09Z', 'duration': '4.1478992'}
+DailyPlay C# diagnostic lines 0
+Curl error 7: Failed to connect to 127.0.0.1 port 1 after 2036 ms: Could not connect to server
+DailyBuild C# diagnostic lines 0
+COMPANION_BUILD Succeeded bytes=127518107 warnings=0 errors=0
+DailyPlayer C# diagnostic lines 0
+MINI desktop 394x394 overlay=True
+MINI games 958x684 overlay=False
+MINI Nine winner=2 turns=6
+MINI Bomb winner=1 turns=8
+MINI Water winner=2 turns=2
+MINI restored overlay=True
+DAILY view=0 isolated=True managed=3497984
+DAILY view=1 isolated=True managed=3596288
+DAILY view=2 isolated=True managed=3739648
+DAILY view=3 isolated=True managed=3977216
+DAILY view=4 isolated=True managed=4169728
+DAILY view=5 isolated=True managed=4239360
+DAILY checks=True restored=True
+SHA256 38051e802d304ba3fe4aef8dfa8a7a31ed055504d39234c39b9d42943def3806
