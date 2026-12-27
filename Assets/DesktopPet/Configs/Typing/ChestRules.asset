@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54be08e7894d42a3b2d7d680608b69bb, type: 3}
+  m_Name: ChestRules
+  m_EditorClassIdentifier:
+  chestName: 爪印礼箱
+  seconds: 1800
+  cost: 1000
+  capacity: 5
+  combine: 10
+  pity: 50
+  keyPoints: 1
+  clickPoints: 1
+  weights: 8a020000fa000000500000001200000002000000
+  items:
+  - id: key-e19878
+    title: 杏仁拿铁
+    rarity: 0
+    slot: 0
+    rgb: 14784632
+    weight: 1
+  - id: key-89aa7a
+    title: 青草苏打
+    rarity: 0
+    slot: 0
+    rgb: 9022074
+    weight: 1
+  - id: key-528fb7
+    title: 蓝莓冰
+    rarity: 1
+    slot: 0
+    rgb: 5410743
+    weight: 1
+  - id: key-e07696
+    title: 桃桃奶盖
+    rarity: 1
+    slot: 0
+    rgb: 14710422
+    weight: 1
+  - id: key-55699e
+    title: 午夜海盐
+    rarity: 2
+    slot: 0
+    rgb: 5597598
+    weight: 1
+  - id: key-9b72c1
+    title: 紫藤花园
+    rarity: 2
+    slot: 0
+    rgb: 10187457
+    weight: 1
+  - id: key-26a799
+    title: 极光湾
+    rarity: 3
+    slot: 0
+    rgb: 2533273
+    weight: 1
+  - id: key-cf4e62
+    title: 红丝绒
+    rarity: 3
+    slot: 0
+    rgb: 13586018
+    weight: 1
+  - id: key-393058
+    title: 星河墨
+    rarity: 4
+    slot: 0
+    rgb: 3747928
+    weight: 1
+  - id: key-dc941c
+    title: 金橘糖
+    rarity: 4
+    slot: 0
+    rgb: 14455836
+    weight: 1
+  - id: pin-e19878
+    title: 杏花
+    rarity: 0
+    slot: 1
+    rgb: 14784632
+    weight: 1
+  - id: pin-89aa7a
+    title: 青叶
+    rarity: 0
+    slot: 1
+    rgb: 9022074
+    weight: 1
+  - id: pin-528fb7
+    title: 晴空
+    rarity: 1
+    slot: 1
+    rgb: 5410743
+    weight: 1
+  - id: pin-e07696
+    title: 樱桃
+    rarity: 1
+    slot: 1
+    rgb: 14710422
+    weight: 1
+  - id: pin-55699e
+    title: 蓝铃
+    rarity: 2
+    slot: 1
+    rgb: 5597598
+    weight: 1
+  - id: pin-9b72c1
+    title: 紫罗兰
+    rarity: 2
+    slot: 1
+    rgb: 10187457
+    weight: 1
+  - id: pin-26a799
+    title: 孔雀石
+    rarity: 3
+    slot: 1
+    rgb: 2533273
+    weight: 1
+  - id: pin-cf4e62
+    title: 红宝石
+    rarity: 3
+    slot: 1
+    rgb: 13586018
+    weight: 1
+  - id: pin-393058
+    title: 暗夜星
+    rarity: 4
+    slot: 1
+    rgb: 3747928
+    weight: 1
+  - id: pin-dc941c
+    title: 日冕
+    rarity: 4
+    slot: 1
+    rgb: 14455836
+    weight: 1
+  - id: title-e19878
+    title: 摸鱼能手
+    rarity: 0
+    slot: 2
+    rgb: 14784632
+    weight: 1
+  - id: title-89aa7a
+    title: 软爪新星
+    rarity: 0
+    slot: 2
+    rgb: 9022074
+    weight: 1
+  - id: title-528fb7
+    title: 猫猫乐手
+    rarity: 1
+    slot: 2
+    rgb: 5410743
+    weight: 1
+  - id: title-e07696
+    title: 键盘小厨
+    rarity: 1
+    slot: 2
+    rgb: 14710422
+    weight: 1
+  - id: title-55699e
+    title: 星夜旅人
+    rarity: 2
+    slot: 2
+    rgb: 5597598
+    weight: 1
+  - id: title-9b72c1
+    title: 云端画家
+    rarity: 2
+    slot: 2
+    rgb: 10187457
+    weight: 1
+  - id: title-26a799
+    title: 极光信使
+    rarity: 3
+    slot: 2
+    rgb: 2533273
+    weight: 1
+  - id: title-cf4e62
+    title: 节拍大师
+    rarity: 3
+    slot: 2
+    rgb: 13586018
+    weight: 1
+  - id: title-393058
+    title: 月亮守护者
+    rarity: 4
+    slot: 2
+    rgb: 3747928
+    weight: 1
+  - id: title-dc941c
+    title: 金爪传说
+    rarity: 4
+    slot: 2
+    rgb: 14455836
+    weight: 1

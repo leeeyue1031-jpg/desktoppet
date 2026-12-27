@@ -5,6 +5,8 @@ using System.Collections.Generic;
 [DefaultExecutionOrder(150)]
 public partial class DesktopInputActivity : MonoBehaviour
 {
+    public ChestRules chestRules;
+    public bool chestPreview;
     public PetPreview pet;
     public GameObject[] devices;
     public bool lab, simulate, keyboardEnabled=true, mouseEnabled=true, musicEnabled=true, padEnabled=true, tabletEnabled=true;
