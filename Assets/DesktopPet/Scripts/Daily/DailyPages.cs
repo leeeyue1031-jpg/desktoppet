@@ -13,7 +13,6 @@ public void DailyOpen(int n){
  if(!PlayingGames)OpenGames();
  if(!PlayingGames)return;
  dailyPage=n;gameTime=0;drawAt=serve=-10;shake=0;GUIFocusReset=true;
- if(diary==null)return;
  historyDate=local.Date;fromDate=local.Date.AddDays(-6).ToString("yyyyMMdd");toDate=local.ToString("yyyyMMdd");
 }
 bool GUIFocusReset;

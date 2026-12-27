@@ -60,7 +60,7 @@ void StatsView(){
  if(DB(310,622,140,"导出 CSV")){
  var csv="日期,按键,输入秒,陪伴秒,音乐秒,手柄秒,真笔秒,左键,右键,中键\n"+string.Join("\n",rows.Select(r=>$"{r.date},{r.keys},{(int)r.input},{(int)r.time},{(int)r.music},{(int)r.pad},{(int)r.pen},{r.left},{r.right},{r.middle}"));
  System.IO.File.WriteAllText(ExportPath("report.csv"),csv,System.Text.Encoding.UTF8);Tell("已导出至文档 / DesktopPet");}
- if(DB(464,622,140,"报告图片"))PrintDaily(msg+"   "+string.Join(" · ",data));
+ if(DB(464,622,140,"报告图片"))PrintDaily($"{start:yyyy.MM.dd} — {end:yyyy.MM.dd}  "+msg+"  输入 "+data[1]+" · 陪伴 "+data[2]+" · 音乐 "+data[3]);
  if(DB(618,622,142,diary.off?"开启统计":"暂停统计",!diary.off)){diary.off=!diary.off;diary.Break();SaveDaily();}
  if(DB(775,622,144,"数据管理"))DailyOpen(5);
 }

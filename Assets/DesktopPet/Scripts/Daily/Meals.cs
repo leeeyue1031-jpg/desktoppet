@@ -62,7 +62,7 @@ void MealView(){
  var pool=general?options.Split().Where(t=>t!="").Select(t=>new Dish{name=t}).ToList():diary.dishes.Where(f=>Fits(f,include,exclude,min,max)&&(!stars||f.star)&&(!onlyCustom||f.custom)&&(avoidDays==0||!diary.rows.Any(r=>r.date>=DailyLedger.Id(local.AddDays(-avoidDays))&&r.food.Split('|').Contains(f.name)))).ToList();
  if(result!=null&&!(general?pool.Any(f=>f.name==result.name)&&result.tags==null:pool.Contains(result)))result=null;
  if(DB(322,410,566,(result==null?"帮我选":"换一个")+"   ·   "+pool.Count+" 个候选",true,46)){
- if(pool.Count>1)pool.Remove(result);if(pool.Count>0){result=pool[dice.Next(pool.Count)];serve=gameTime;Sound(5);}else Tell("没有符合条件的选项");}
+ if(pool.Count>1&&result!=null)pool.RemoveAll(f=>f.name==result.name);if(pool.Count>0){result=pool[dice.Next(pool.Count)];serve=gameTime;Sound(5);}else Tell("没有符合条件的选项");}
  if(result!=null){
  if(gameTime-serve<1)DL(324,491,564,pool[(int)(gameTime*15)%pool.Count].name,24);
  else{
