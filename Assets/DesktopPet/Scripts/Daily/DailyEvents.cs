@@ -7,7 +7,7 @@ public partial class DesktopInputActivity {
  double climateAt;
  double saveDailyAt,lockAt;
  bool locked;
- int page=-1;
+ int dailyPage=-1;
  bool LiveDaily=>!lab&&!simulate&&creator&&!Smoke&&!CheckCreator&&!GameCheck&&diary!=null&&diary.version==1;
  string DailyPath=>System.IO.Path.Combine(Application.persistentDataPath,"daily-v1.json");
  void SaveDaily(bool purge=false){

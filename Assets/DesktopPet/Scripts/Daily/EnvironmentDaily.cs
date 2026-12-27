@@ -46,7 +46,7 @@ void Climate(){
  int minutes=local.Hour*60+local.Minute;segment=7;int i=0;
  foreach(var s in diary.schedule.Split()){if(int.TryParse(s,out int n)&&minutes>=n)segment=i;i++;}
  if(diary.online&&diary.city!=""&&Clock>retry&&DateTime.UtcNow.Ticks-diary.fetched>TimeSpan.TicksPerHour)StartCoroutine(Fetch(false));
- if(PlayingGames||locked||heldPet||settings||listening||!autonomous||creator&&creator.editing||Mode!=PetActivityMode.Idle||action!="Idle"||Clock<ambientAt||sessions.Now-lastInput<10)return;
+ if(dailyPreview||PlayingGames||locked||heldPet||settings||listening||!autonomous||creator&&creator.editing||Mode!=PetActivityMode.Idle||action!="Idle"||Clock<ambientAt||sessions.Now-lastInput<10)return;
  ambientAt=Clock+120;
  string w=diary.online?Today.weather:"";
  Perform(w.StartsWith("雷")?"Surprised":w.StartsWith("雨")?"Curious":new[]{"Stretch","Curious","SitIdle","Yawn","ScratchHead","Eat","SitIdle","Yawn"}[segment]);

@@ -103,7 +103,7 @@ namespace PetGames {
             o.transform.SetParent(p,false);o.transform.localPosition=pos;o.transform.localScale=size;return o.transform;
         }
         // Three rounded sections form a bevel without modifying the pet mesh.
-        Transform Round(Transform p,float x,float y,float z,float w,float h,float d,float r,int c){
+        public Transform Round(Transform p,float x,float y,float z,float w,float h,float d,float r,int c){
             var t=Group(p,"圆角构件",new Vector3(x,y,z));
             const int n=24;
             var v=new Vector3[3*n+2];var idx=new List<int>();

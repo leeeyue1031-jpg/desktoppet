@@ -88,7 +88,7 @@ public partial class DesktopInputActivity {
         Shelf();
     }
     partial void EndGames(){
-        page=-1;SaveDaily();ClearDailyProps();
+        dailyPage=-1;SaveDaily();ClearDailyProps();
         if(replacement.IsValid())replacement.Destroy();
         table?.Dispose();table=null;GameRound=null;
         if(gameSound)Destroy(gameSound);if(ownsListener && gameListener)Destroy(gameListener);
@@ -190,7 +190,7 @@ public partial class DesktopInputActivity {
         pet.Expression(e.eye,e.mouth,600,move==Move.Guilty || move==Move.Smug);
     }
     partial void GameLate(){
-        if(page>=0){DailyPose();return;}
+        if(dailyPage>=0){DailyPose();return;}
         if(table==null || !playCam)return;
         var r=GameRound;
         SwitchMotion(PlanMove());

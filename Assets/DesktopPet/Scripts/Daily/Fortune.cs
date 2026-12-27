@@ -15,7 +15,7 @@ static readonly string[] linesDaily={
 int topic,archive;bool browsing;float shake,drawAt=-10;
 public static int RankAt(int[] weights,int roll){for(int i=0;i<weights.Length;i++){roll-=Math.Max(0,weights[i]);if(roll<0)return i;}return 4;}
 public void DrawFortune(int forced=-1){
- if(Today.fortune!=""&&!dailyPreview)return;
+ if(!string.IsNullOrEmpty(Today.fortune)&&(!dailyPreview||forced<0))return;
  int rank=dailyPreview&&forced>=0?forced:RankAt(fortuneWeights,dice.Next(Math.Max(1,fortuneWeights.Sum(x=>Math.Max(0,x)))));
  int n=dice.Next(18),id=topic*18+n+1;
  string Pick(string s){var list=s.Split();return list[dice.Next(list.Length)];}
