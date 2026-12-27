@@ -16,12 +16,12 @@ void SaveBag(){
  try{collection.Write(BagPath);}catch(Exception){Debug.LogWarning("Collection save failed");}
 }
 void BagClock(){
- if(collection==null||collection.version!=1||!LiveDaily||locked)return;
+ if(collection==null||collection.version!=1||(!LiveDaily&&!TypeTest)||locked)return;
  collection.Tick(Time.unscaledDeltaTime,chestRules);
  if(Clock>=bagAt){bagAt=Clock+12;SaveBag();}
 }
 void EarnPaw(int points){
- if(Counting&&collection?.version==1)collection.points+=points;
+ if((Counting||TypeTest&&!simulate)&&collection?.version==1)collection.points+=points;
 }
 bool Transaction(Action<CollectionSave> act){
  try{
@@ -68,7 +68,11 @@ void DrawBag(){
  PlayerPrefs.SetString(ProfilePref,JsonUtility.ToJson(tune));PlayerPrefs.Save();Tell("设置已保存");}
  if(DB(659,292,242,"使用工程默认值")){
  PlayerPrefs.DeleteKey(ProfilePref);PlayerPrefs.Save();tune=typingProfile.settings.Copy();}
- DL(661,365,240,"关闭隐私并主动开启精确反馈后，旁观者可能看见具体按键。",16,110);
+ DL(664,366,234,"展开 "+(int)(1000*tune.appear)+" 毫秒");
+ tune.appear=GUI.HorizontalSlider(new Rect(666,408,224,18),tune.appear,.04f,.2f);
+ DL(664,435,234,"前后位置 "+tune.front.ToString("0.00"));
+ tune.front=GUI.HorizontalSlider(new Rect(666,477,224,18),tune.front,.55f,1);
+ DL(661,518,240,"关闭隐私并主动开启精确反馈后，旁观者可能看见具体按键。",16,110);
  }else{
  DL(355,99,576,$"敲击点数   {collection.points:N0}      礼箱   {collection.boxes} / {chestRules.capacity}      下一个   {TimeToChest()}",18);
  Card(new Rect(376,145,518,9),C(0xeadfc7));Card(new Rect(376,145,518*(collection.boxes>=chestRules.capacity?1:(float)collection.elapsed/chestRules.seconds),9),Peach);
@@ -95,7 +99,7 @@ void ChestView(){
 void CraftView(){
  for(int i=0;i<4;i++)if(DB(365+i*137,187,128,tiers[i],fuseRank==i)){fuseRank=i;confirmCraft=false;}
  var plan=collection.Plan(chestRules,fuseRank);
- DL(364,247,553,$"保留首件、已装备、收藏及锁定物品  ·  {plan.Count}/{chestRules.combine}");
+ DL(364,247,601,$"保留首件、已装备、收藏及锁定物品  ·  {plan.Count}/{chestRules.combine}");
  var list=string.Join("   ",plan.GroupBy(s=>s).Select(g=>chestRules.Get(g.Key).title+" × "+g.Count()));
  Card(new Rect(374,297,528,158),C(0xffedc7));DL(390,302,492,list==""?"暂时没有可用重复物品":list,18,145);
  if(plan.Count==chestRules.combine&&DB(453,487,364,confirmCraft?"确认消耗上述物品":"合成一件"+tiers[fuseRank+1],true,51)){
@@ -129,13 +133,13 @@ void InventoryView(){
 }
 void BagDebug(){
  DL(21,78,286,"模拟背包 · 不写正式档",16);
- if(DB(15,455,145,"+1000 点"))collection.points+=1000;
- if(DB(172,455,150,"+30 分钟"))for(int i=0;i<1800;i++)collection.Tick(1,chestRules);
- if(DB(15,504,145,"补满礼箱")){collection.boxes=chestRules.capacity;collection.points+=chestRules.cost*chestRules.capacity;}
- if(DB(172,504,150,"指定 "+tiers[forceTier])){collection.boxes=1;collection.points+=chestRules.cost;RollBag(1,forceTier);forceTier=(forceTier+1)%5;}
- if(DB(15,553,145,"全部 × 11"))foreach(var item in chestRules.items)for(int n=0;n<11;n++)collection.Grant(item.id);
- if(DB(172,553,150,"触发保底")){collection.misses=chestRules.pity;collection.boxes=1;collection.points+=chestRules.cost;RollBag(1);}
- if(DB(15,604,145,"恢复测试")){var path=System.IO.Path.Combine(Application.temporaryCachePath,"PreviewBag.json");collection.Write(path);collection=CollectionSave.Load(path);Tell("已读回预览档");}
- if(DB(172,604,150,"重置")){collection=new CollectionSave();awards.Clear();BagPage(0);}
+ if(DB(15,503,145,"+1000 点"))collection.points+=1000;
+ if(DB(172,503,150,"+30 分钟"))for(int i=0;i<1800;i++)collection.Tick(1,chestRules);
+ if(DB(15,552,145,"补满礼箱")){collection.boxes=chestRules.capacity;collection.points+=chestRules.cost*chestRules.capacity;}
+ if(DB(172,552,150,"指定 "+tiers[forceTier])){collection.boxes=1;collection.points+=chestRules.cost;RollBag(1,forceTier);forceTier=(forceTier+1)%5;}
+ if(DB(15,601,145,"全部 × 11"))foreach(var item in chestRules.items)for(int n=0;n<11;n++)collection.Grant(item.id);
+ if(DB(172,601,150,"触发保底")){collection.misses=chestRules.pity;collection.boxes=1;collection.points+=chestRules.cost;RollBag(1);}
+ if(DB(15,652,145,"恢复测试")){var path=System.IO.Path.Combine(Application.temporaryCachePath,"PreviewBag.json");collection.Write(path);collection=CollectionSave.Load(path);Tell("已读回预览档");}
+ if(DB(172,652,150,"重置")){collection=new CollectionSave();awards.Clear();BagPage(0);}
 }
 }

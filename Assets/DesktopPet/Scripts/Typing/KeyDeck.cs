@@ -18,12 +18,13 @@ public sealed class KeyDeck {
  readonly List<Cap> all=new();
  readonly PlayTable shape=new PlayTable("Marshmallow");
  public Transform Root=>shape.Root;
- readonly Font font;
+ readonly Font font;readonly Material ink;
  readonly Material lit;
  public readonly bool mini;
- public KeyDeck(bool compact, Material custom){
+ public KeyDeck(bool compact, Material custom,Shader shader){
   mini=compact;
   font=Font.CreateDynamicFontFromOSFont(new[]{"Arial","Microsoft YaHei"},48);
+  ink=new Material(font.material);if(shader)ink.shader=shader;
   lit=shape.ColorMaterial(0xff947d);
   float w=mini?1.67f:2.05f;
   shape.Round(Root,0,-.039f,0,w,.116f,.832f,.102f,0xcc806a);
@@ -45,7 +46,7 @@ public sealed class KeyDeck {
     label.font=font;label.fontSize=48;label.text=name;label.anchor=TextAnchor.MiddleCenter;
     label.color=new Color32(52,28,34,255);label.fontStyle=FontStyle.Bold;
     label.characterSize=name.Length==1?.0225f:name.Length<=3?.014f:.011f;
-    label.GetComponent<MeshRenderer>().sharedMaterial=font.material;
+    label.GetComponent<MeshRenderer>().sharedMaterial=ink;
     var mesh=t.GetComponent<MeshRenderer>();if(custom)mesh.sharedMaterial=custom;
     var c=new Cap{vk=id,key=t,mesh=mesh,legend=label,label=name,original=mesh.sharedMaterial,rest=mesh.sharedMaterial};
     keys.Add(id,c);all.Add(c);
@@ -62,11 +63,12 @@ public sealed class KeyDeck {
    Row(4,"Ctrl Win Alt Space Alt Ctrl < v >",162,91,164,32,165,163,37,40,39);
   }
   for(int i=0;i<10;i++)keys[96+i]=keys[48+i];
-  for(int i=0;i<12;i++)keys[112+i]=keys[49+i%10==58?48:49+i%10];
+  for(int i=0;i<12;i++)keys[112+i]=keys[48+(i+1)%10];
   Root.gameObject.SetActive(false);
  }
  public Cap Find(int vk,int side)=>keys.TryGetValue(vk,out var c)?c:keys[side==0?162:13];
  public void Animate(float dt,TypingProfile.Values t,bool[] down){
+  ink.mainTexture=font.material.mainTexture;
   foreach(var c in all){
    bool held=down[c.vk];c.pulse=Mathf.Max(0,c.pulse-dt);
    bool press=!t.privacy&&(held||c.pulse>0);
@@ -83,5 +85,5 @@ public sealed class KeyDeck {
    cap.mesh.sharedMaterial=cap.rest=rgb==0?cap.original:shape.ColorMaterial(cap.label.Length>1?rgb:((rgb&0xfefefe)>>1)+0x7f7f7f);
   }
  }
- public void Dispose(){shape.Dispose();Object.Destroy(font);}
+ public void Dispose(){shape.Dispose();Object.Destroy(font);Object.Destroy(ink);}
 }

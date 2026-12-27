@@ -11,7 +11,7 @@ public class ChestRules:ScriptableObject {
  [Min(0)]public int pity,keyPoints,clickPoints;
  public int[] weights;
  public Item[] items;
- public Item Get(string id)=>Array.Find(items,item=>item.id==id);
+ public Item Get(string id){if(string.IsNullOrEmpty(id))return null;foreach(var item in items)if(item.id==id)return item;return null;}
  public Item Pick(System.Random random,int rank){
   int sum=0;foreach(var item in items)if(item.rarity==rank)sum+=Math.Max(0,item.weight);
   if(sum<=0)throw new InvalidOperationException("Empty rarity");

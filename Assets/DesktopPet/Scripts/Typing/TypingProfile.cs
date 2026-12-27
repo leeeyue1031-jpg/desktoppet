@@ -29,7 +29,8 @@ public class TypingProfile:ScriptableObject {
   public bool privacy,letters,glow,sink,bubble,precise,mini,effects,sound,hide;
   public Values Copy()=>(Values)MemberwiseClone();
  }
- public Values settings;
+ [InspectorName("构图与动作参数")] public Values settings;
+ public Shader ink;
  public Material keyMaterial;
  [Tooltip("由左手负责的虚拟键码，其他归右手")]public int[] left;
 }

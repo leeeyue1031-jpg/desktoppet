@@ -31,7 +31,7 @@ void ApplyCollection(){
  }
  if(pinShape!=null&&head){
     pinShape.Root.gameObject.SetActive(!suspended);
-    pinShape.Root.SetPositionAndRotation(head.position+new Vector3(-.42f*(1+pet.look.Weight(0)*.14f),.32f,.54f),Quaternion.Euler(0,0,8*Mathf.Sin(Time.unscaledTime*2)));
+    pinShape.Root.SetPositionAndRotation(head.position+new Vector3(-.42f*(1+pet.look.Weight(0)*.14f),.77f,.44f),Quaternion.Euler(0,0,8*Mathf.Sin(Time.unscaledTime*2)));
  }
  if(deck!=null)deck.Paint(Cosmetic(0)?.rgb??0);
 }
@@ -50,7 +50,7 @@ void DisplayBag(){
  if(!gift){
  table.Root.gameObject.SetActive(false);
  gift=new GameObject("礼物").transform;gift.SetParent(table.Root,false);
- gift.localPosition=new Vector3(0,.46f,1.04f);gift.localScale=Vector3.one*.8f;
+ gift.localPosition=new Vector3(0,.53f,1.04f);gift.localScale=Vector3.one*.8f;
  table.Round(gift,0,0,0,1,.56f,.71f,.09f,0xf88b75);
  table.Round(gift,0,0,0,.156f,.57f,.725f,.02f,0xffec99);
  lid=new GameObject("盖子").transform;lid.SetParent(gift,false);lid.localPosition=new Vector3(0,.31f,-.36f);
@@ -67,9 +67,9 @@ void DisplayBag(){
  var prize=chestRules.Get(selection);
  var item=Cosmetic(0);
  if(section==1||section==2||section==4){
- if(deck==null){deck=new KeyDeck(false,null);motion[0]=new PropMotion(deck.Root);}
- deck.Root.gameObject.SetActive(item!=null);
- deck.Root.SetPositionAndRotation(new Vector3(0,.42f,1),Quaternion.Euler(32,0,0));deck.Root.localScale=Vector3.one*.81f;
+ EnsureDeck();
+ deck.Root.gameObject.SetActive(item!=null);if(item!=null)deck.Animate(.1f,tune,pushed);
+ deck.Root.SetPositionAndRotation(new Vector3(tune.offset,tune.height,1),Quaternion.Euler(tune.tilt,0,0));deck.Root.localScale=Vector3.one*.81f*tune.scale;
  }else if(deck!=null)deck.Root.gameObject.SetActive(false);
   
  if(!show)return;

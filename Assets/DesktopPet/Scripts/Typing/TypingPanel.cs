@@ -49,7 +49,7 @@ void TypingPanel(){
  if(TB(20,90,200,simulate?"模拟 · 切换真实":"真实 · 切换模拟",!simulate)){simulate=!simulate;repeatTyping=0;}
  int[] keys={65,76,32,13,160,0};
  for(int i=0;i<6;i++)if(TB(20+i%2*103,145+i/2*49,97,new[]{"左 · A","右 · L","Space","Enter","Shift","双爪"}[i])){
- simulate=true;repeatTyping=0;if(i==5){TypeDemo(65);TypeDemo(76);}else TypeDemo(keys[i]);}
+ if(!simulate){ResetAll();previousMode=simulate=true;}repeatTyping=0;if(i==5){TypeDemo(65);TypeDemo(76);}else TypeDemo(keys[i]);}
  for(int i=0;i<4;i++){int n=new[]{2,5,12,24}[i];if(TB(20+i%2*103,312+i/2*49,97,n+" 次/秒",repeatTyping==n)){simulate=true;repeatTyping=n;}}
  if(TB(20,418,200,"停止模拟"))repeatTyping=0;
  if(TB(20,467,200,"接触点 / 手部目标",debugContacts))debugContacts=!debugContacts;
@@ -64,7 +64,7 @@ void TypingPanel(){
  UnityEditor.EditorUtility.SetDirty(typingProfile);UnityEditor.AssetDatabase.SaveAssetIfDirty(typingProfile);
  #endif
  }
- if(TB(973,640,208,"恢复推荐构图")){tune=comparisons[2].settings.Copy();}
+ if(TB(973,640,208,"恢复推荐构图")){typingProfile.settings=comparisons[2].settings.Copy();tune=typingProfile.settings;}
  GUI.matrix=mat;
 }
 string PawPhase(int i)=>Active(PetActivityMode.Keyboard)?beats[i].phase:motion[0].Weight>0?"收回":"垂放";

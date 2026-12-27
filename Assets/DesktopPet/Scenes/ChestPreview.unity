@@ -281,6 +281,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 620011a162569a948b50bd78b0f68211, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  typingProfile: {fileID: 11400000, guid: 087f37a489d84868bd06b4c943f7cef1, type: 2}
+  comparisons:
+  - {fileID: 11400000, guid: c19deda8ce4f499ab97f04ab6db7cff2, type: 2}
+  - {fileID: 11400000, guid: 4fa70e6203724f868a89ad7cd3e9e46c, type: 2}
+  - {fileID: 11400000, guid: 156ac017a77645c1af37776f0a63509b, type: 2}
   chestRules: {fileID: 11400000, guid: 1ff90d0afeb94ce3b60fa9a33588d3fb, type: 2}
   miniSettings: {fileID: 11400000, guid: ea92296939894583839eabfa41912d2e, type: 2}
   miniPreview: 0

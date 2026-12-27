@@ -102,7 +102,8 @@ public partial class DesktopInputActivity
     void Hit(int index,int side){
         if(!keyboardEnabled)return;
         if(TypeTest&&!Application.isFocused)testHits++;
-        if(Counting){totals.keys++;diary.Key(local,Clock);if(chestRules)EarnPaw(chestRules.keyPoints);}
+        if(Counting){totals.keys++;diary.Key(local,Clock);}
+        if(chestRules)EarnPaw(chestRules.keyPoints);
         if(!ActiveForTyping)return;
         sessions.Touch(M.Keyboard,tune?.idle??keyboardIdle);
         if(deck!=null&&!tune.privacy)deck.Find(index,side).pulse=.21f;
@@ -122,7 +123,7 @@ public partial class DesktopInputActivity
     readonly bool[] pushed=new bool[256];
     void EnsureDeck(){
         if(tune==null || (deck!=null&&deck.mini==tune.mini))return;
-        deck?.Dispose();deck=new KeyDeck(tune.mini,typingProfile.keyMaterial);
+        deck?.Dispose();deck=new KeyDeck(tune.mini,typingProfile.keyMaterial,typingProfile.ink);
         motion[0]=new PropMotion(deck.Root);
     }
     partial void Keys(){
@@ -136,7 +137,7 @@ public partial class DesktopInputActivity
                 bool down=control!=null?control.isPressed:Down(b.vk);
                 bool pressed=control!=null?control.wasPressedThisFrame:down&&!physicalDown[b.vk];
                 physicalDown[b.vk]=down;
-                if(deck!=null){
+                if(deck!=null&&tune!=null){
                     int side=System.Array.IndexOf(typingProfile.left,b.vk)>=0?0:1;
                     if(pressed)Hit(b.vk,side);
                     if(down)pushed[deck.Find(b.vk,side).vk]=true;
@@ -144,7 +145,7 @@ public partial class DesktopInputActivity
                 seen[b.cap]|=down;
             }
         }
-        if(deck!=null){
+        if(deck!=null&&tune!=null){
             if(Active(M.Keyboard)&&(!tune.hide||System.Array.IndexOf(pushed,true)>=0))sessions.Touch(M.Keyboard,tune.idle);
             if(tune.privacy||sessions.Now>bubbleTime)bubbleName=null;
             if(Active(M.Keyboard)||motion[0].Weight>0)deck.Animate(dt,tune,pushed);
