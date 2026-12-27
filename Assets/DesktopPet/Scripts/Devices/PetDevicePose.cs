@@ -162,7 +162,8 @@ public partial class DesktopInputActivity
         groove=Mathf.Lerp(groove,listening && musicEnabled?Mathf.Sin(t*5):0,1-Mathf.Exp(-dt*10));
         LivingPose();
         joints[3].Add(procedural?Mathf.Sin(t*2)*.75f:0,0,groove*2);
-        joints[2].Add(groove*2,0,groove*4);
+        joints[2].Add(groove*(EnabledPrize("2-3600")?6:2),0,groove*(EnabledPrize("2-36000")?9:4));
+        if(Active(M.Keyboard)&&EnabledPrize("0-200000"))joints[3].Add(3*(beats[0].Amount(t)+beats[1].Amount(t)),0,0);
         if(procedural && pet.look.modules[1].id!="none")joints[4].Add(0,Mathf.Sin(t*2.7f)*6,0);
         if(procedural && pet.look.modules[0].id!="none"){
             joints[5].Add(0,0,Mathf.Sin(t*2.8f)*2);

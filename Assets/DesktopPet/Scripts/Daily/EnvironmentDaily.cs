@@ -49,7 +49,7 @@ void Climate(){
  if(PlayingGames||locked||heldPet||settings||listening||!autonomous||creator&&creator.editing||Mode!=PetActivityMode.Idle||action!="Idle"||Clock<ambientAt||sessions.Now-lastInput<10)return;
  ambientAt=Clock+120;
  string w=diary.online?Today.weather:"";
- Perform(w.StartsWith("雷")?"CoverEars":w.StartsWith("雨")?"LookAround":new[]{"Stretch","LookAround","SitIdle","Yawn","ScratchHead","LookAround","SitIdle","Yawn"}[segment]);
+ Perform(w.StartsWith("雷")?"Surprised":w.StartsWith("雨")?"Curious":new[]{"Stretch","Curious","SitIdle","Yawn","ScratchHead","Eat","SitIdle","Yawn"}[segment]);
 }
 void WeatherView(){
  DL(310,102,605,$"{local:HH:mm}   ·   {slots[segment]}   {Today.festival}",22);

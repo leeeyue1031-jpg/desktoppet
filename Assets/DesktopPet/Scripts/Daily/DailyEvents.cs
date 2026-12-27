@@ -40,6 +40,7 @@ public partial class DesktopInputActivity {
   local=DateTime.Now;diary.Day(local);
   if(!locked)diary.Tick(Time.unscaledDeltaTime,Clock,listening&&musicEnabled,tabletEnabled&&tipDown&&!simulatedDrawing,padEnabled&&connected&&(buttons!=0||stickL!=Vector2.zero||stickR!=Vector2.zero||triggerL>0||triggerR>0));
   else diary.Break();
+  if(Counting&&Clock>=growthAt){growthAt=Clock+3;RefreshGrowth();}
   if(Clock>=climateAt){climateAt=Clock+2;Climate();}
   if(Clock>=saveDailyAt){saveDailyAt=Clock+20;SaveDaily();}
  }
