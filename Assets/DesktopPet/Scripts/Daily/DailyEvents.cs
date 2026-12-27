@@ -4,6 +4,7 @@ public partial class DesktopInputActivity {
  public bool dailyPreview;
  public DailyLedger diary;
  DateTime local;
+ double climateAt;
  double saveDailyAt,lockAt;
  bool locked;
  int page=-1;
@@ -18,7 +19,7 @@ public partial class DesktopInputActivity {
   local=DateTime.Now;
   diary=dailyPreview?new DailyLedger():DailyLedger.Load(DailyPath);
   if(diary.rows.Count==0 && totals!=null){diary.previousKeys=totals.keys;diary.previousTime=totals.total;}
-  diary.Day(local);
+  diary.Day(local);if(diary.dishes.Count==0)SeedMeals(diary);
   RoundFinished+=(kind,winner)=>{
    if(!Counting)return;
    var r=diary.now;r.games++;if(winner==1){r.wins++;diary.record=Math.Max(diary.record,++diary.streak);}
@@ -39,6 +40,7 @@ public partial class DesktopInputActivity {
   local=DateTime.Now;diary.Day(local);
   if(!locked)diary.Tick(Time.unscaledDeltaTime,Clock,listening&&musicEnabled,tabletEnabled&&tipDown&&!simulatedDrawing,padEnabled&&connected&&(buttons!=0||stickL!=Vector2.zero||stickR!=Vector2.zero||triggerL>0||triggerR>0));
   else diary.Break();
+  if(Clock>=climateAt){climateAt=Clock+2;Climate();}
   if(Clock>=saveDailyAt){saveDailyAt=Clock+20;SaveDaily();}
  }
 }
