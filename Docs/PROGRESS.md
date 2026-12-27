@@ -52,3 +52,7 @@ PetCreator 场景 Play 后点铅笔进入编辑，左栏看图标及中文类别
 核心提交按 git log 追溯。21d7f4e 代表动作，2faf0c9 窗口与托盘，d8b0dca 动态互动，9aef468 扩展轨道，36cb90c 菜单统计，087892a 书本和视频，d84bf0b 验收室和构建，e5a0190 卸载和取景修复，04856b5 多外观验收，bdd31cc 情绪计时和持笔修正。
 
 004222b 修正小窗重启捏宠尺寸，已通过 --creator-smoke 与 --companion-smoke。c09b77e 包含实录和资源来源。测试版位于 Builds/Companion，已校验的本地压缩包为 Builds/DesktopPet-Win64.zip，未将编译包加入公开源码。
+
+## 桌面小游戏
+
+备份分支 backup-before-minigames-2026-12-27（89428ec），开发分支 feature/minigames。9a65d5b 入口与场景，3dd2df7 井字棋，a3ec094 数字炸弹，a362b83 水枪，d63c2bb 回合与抓现行，b6e8b4a 道具与声音，89ae412 桌面接入，6dfb856 验收与动作配置。见 [玩法](Tutorials/小游戏.md)、[实录](Validation/MiniGames/) 和 [回归结果](TEST_REPORT.md)。

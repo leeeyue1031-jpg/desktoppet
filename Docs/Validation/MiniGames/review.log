@@ -1,0 +1,34 @@
+Unity 6000.0.25f1c1 / synthetic only
+OK preview and settings
+OK six sound cues
+View (729.00, 434.67) screen 1094x615 dpi 1.5
+UI click select Rules Bomb (749.71, 334.98)
+UI click start Human (802.00, 610.00)
+UI number button 1 (630.00, 334.00)
+UI number keyboard 17
+UI confirm moves 1
+OK GUI start, number pad, keyboard and submit
+OK UI clicked
+OK Nine complete frames=55 moves=6 winner=2
+OK Nine restart
+OK Nine exit
+OK Bomb complete frames=28 moves=3 winner=2
+OK Bomb restart
+OK Bomb exit
+OK Water complete frames=42 moves=5 winner=2
+OK Water restart
+OK Water exit
+OK stage theft
+OK catch cancels theft and allows one legal move
+OK saved appearance unchanged
+OK variant 0
+OK variant 1
+OK variant 2
+OK simulated keyboard before
+OK desktop exclusivity Nine
+OK desktop keyboard restored Nine
+OK desktop exclusivity Bomb
+OK desktop keyboard restored Bomb
+OK desktop exclusivity Water
+OK desktop keyboard restored Water
+PASS

@@ -69,3 +69,11 @@ Unity 6000.0.25f1c1 在原工程 Play Mode 运行。运行时程序集编译成�
 - 首轮曾出现 Unity 导入增量程序集未包含新脚本、卸载场景引用已销毁的书本、D3D11 毛色函数警告和跳跃裁头。修正卸载检查、着色器和取景后再跑。首轮及中间记录在 Logs/CompanionReview.initial.log、CompanionReview.firstMoodImport.log、CompanionBuild.initialMood.log。最终检查日志为 Logs/CompanionReview.log、DeviceReview.final.log、CompanionBuild.log、PetSmoke.log、WinSmokeFinal.txt。
 - Windows 测试程序使用 --companion-smoke 跳过存档，显示真实分层窗口、庆祝和菜单后自行退出。外部 WindowFromPoint 探测稳定期透明角落穿透、中心命中。窗口样式包含置顶与不激活。未验证每一种显示比例、全屏游戏、异屏拖动、托盘每项点击、真实存档重启或全部系统焦点切换。色键边缘可能有色边。无长时 CPU、内存和 GPU 指标。
 - 本次未制作完整食物道具、精确趴卧接地、足底锁定及每项独立 Blender 动画。部分动作共用姿态。镜头演示为现有模型的 Unity 相机输出，未拍摄用户桌面内容。
+
+## 桌面小游戏 · Unity 6000.0.25f1c1
+
+[运行记录](Validation/MiniGames/review.log) · [测试、构建与独立播放器日志摘录](Validation/MiniGames/results.txt) · [操作步骤](Tutorials/小游戏.md)
+
+- 最终批次 eb07263，EditMode 32/32，PlayMode 2/2。包含双方先手的困难井字棋搜索、胜负线、区间、固定水仓、连局、误判和中断。早期测试 e10a4bb 对抓现行后的合法落子误判为空格，改为分别检查提交前后。旧睡眠测试首次加载时帧序号越界，未修改旧逻辑，两次后续通过，仍有时序波动风险。
+- Logs/MiniPlay.log 图形验收通过，真实 Game View 自动事件输入 1 和 7，提交 17 仅走一手。其余流程使用模拟动作，三局结算、重开、退出、抓现行、三种外观、退出后模拟键盘恢复。保持对局直接停止 Play，未再出现销毁蒙皮访问异常。GIF 为实际渲染帧采样，无声音，非实时计速。外观检查不涵盖所有极值或逐帧接触误差。
+- Logs/MiniBuild.log 构建零错误零警告。Logs/MiniPlayer.log 使用 --games-smoke，透明桌宠 394×394 → 有边框窗口 958×684 → 恢复透明，三局结束，退出码 0。Unity Curl 35 证书校验失败和 42 回调中止，未定位网络服务，未关闭校验。未逐一复测真实设备或其他 DPI。压缩包校验 181 项通过，SHA256 为 538DC3FC4F19E82C9151DE32753D57E17E496FD564F6D292196F1D2DF3B21F5F。
