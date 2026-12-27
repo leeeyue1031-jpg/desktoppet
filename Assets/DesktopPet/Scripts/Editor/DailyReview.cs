@@ -101,6 +101,16 @@ public static class DailyReview
             yield return new WaitForSecondsRealtime(.22f);
             Verify(d.pet.look.Valid(),"look "+i);
         }
+        d.diary.online=true;d.diary.lat=31.22;d.diary.lon=121.46;
+        for(int i=0;i<2;i++){
+            d.simulateOffline=i==1;
+            if(i==1)d.diary.cache="cached";
+            d.StartCoroutine((IEnumerator)typeof(DesktopInputActivity).GetMethod("Fetch",Flags).Invoke(d,new object[]{false}));
+            while(Get<bool>(d,"fetching"))yield return null;
+            Record("Weather "+i+" "+Get<string>(d,"statusSky"));
+            if(i==1)Verify(d.diary.cache=="cached","offline cache");
+        }
+        d.diary.online=false;
         d.CloseGames();
         Verify(!d.PlayingGames,"exit");
     }

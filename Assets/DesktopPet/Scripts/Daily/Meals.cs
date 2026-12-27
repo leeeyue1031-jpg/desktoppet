@@ -68,10 +68,10 @@ void MealView(){
  else{
  DL(322,475,565,general?result.name:$"试试 {result.name}  ·  {result.price} 元  /  {result.tags}",18,56);
  if(!general){
- if(DB(319,548,130,"就吃这个"))Tell("选定了，吃完再记账");
+ if(DB(319,548,130,diary.chosen==result.name?"已选定":"就吃这个",diary.chosen==result.name)){diary.chosen=result.name;SaveDaily();Tell("选定了，吃完再记账");}
  if(DB(463,548,126,"收藏",result.star))result.star=!result.star;
  if(DB(605,548,128,"不喜欢"))result.ban=true;
- if(DB(748,548,143,"已经吃了",true)){Today.food+=result.name+"|";result=null;SaveDaily();Tell("已写进手账");}
+ if(DB(748,548,143,"已经吃了",true)){diary.chosen="";Today.food+=result.name+"|";result=null;SaveDaily();Tell("已写进手账");}
  }}}
  DL(316,615,595,"预置价格为估算。标签不能保证商家食材和过敏原安全。",15);
 }

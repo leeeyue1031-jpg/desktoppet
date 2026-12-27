@@ -21,6 +21,7 @@ using UnityEngine;
  public int version=1,streak,record;
  public long[] baseline=new long[10];
  public bool off,online,seeded;
+ public string chosen="";
  public long previousKeys;
  public double previousTime;
  public string city="",cache="",birth="",birthday="",schedule="360 540 690 810 870 1050 1170 1380";

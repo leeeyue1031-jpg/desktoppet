@@ -3,7 +3,8 @@ using UnityEngine;
 using System.Linq;
 using System.Collections.Generic;
 public partial class DesktopInputActivity {
-Transform bucket,pot,stick,spoon;
+Transform bucket,pot,stick,spoon,dialDaily,packet;
+readonly Transform[] tickets=new Transform[8];
 int forcedRank,skyIndex;
 void ClearDailyProps(){bucket=pot=stick=spoon=null;}
 void DailyProps(){
@@ -13,6 +14,14 @@ void DailyProps(){
  bucket=table.Round(table.Root,0,.77f,1.09f,.63f,.6f,.63f,.29f,0xbf6443);
  pot=table.Round(table.Root,0,.64f,1.05f,.9f,.34f,.86f,.38f,0x438484);
  table.Round(pot,0,.17f,0,.83f,.03f,.8f,.36f,0xffb75a);
+ dialDaily=table.Round(table.Root,0,1,1.27f,1.02f,.07f,1.02f,.5f,0xffcc78);
+ for(int i=0;i<8;i++){
+ float angle=i*Mathf.PI/4;
+ tickets[i]=table.Round(dialDaily,.335f*Mathf.Cos(angle),.055f,.335f*Mathf.Sin(angle),.175f,.068f,.173f,.07f,new[]{0xef8164,0x469d98,0xfff7cc,0x689bd6}[i%4]);
+ }
+ table.Round(dialDaily,0,.08f,0,.22f,.09f,.22f,.1f,0xfff4e1);
+ packet=table.Round(table.Root,0,.58f,1.22f,.46f,.17f,.25f,.05f,0xffb4b9);
+ for(int i=-1;i<=1;i+=2)table.Round(packet,i*.43f,0,0,.31f,.14f,.25f,.04f,0xf4d695);
  spoon=table.Round(pot,.1f,.38f,0,.07f,.62f,.07f,.03f,0x994826);
  for(int i=-1;i<=1;i+=2){table.Round(bucket,0,i*.19f,0,.65f,.07f,.65f,.29f,0xffc649);table.Round(pot,i*.51f,.06f,0,.21f,.09f,.12f,.04f,0x4d4642);}
  for(int i=0;i<9;i++){
@@ -20,7 +29,13 @@ void DailyProps(){
  if(i==4)stick=s;
  }
  }
- bucket.gameObject.SetActive(dailyPage==2);pot.gameObject.SetActive(dailyPage==3);
+ bucket.gameObject.SetActive(dailyPage==2);pot.gameObject.SetActive(dailyPage==3&&mealMode==0);
+ dialDaily.gameObject.SetActive(dailyPage==3&&mealMode==1);
+ packet.gameObject.SetActive(dailyPage==3&&mealMode==2);
+ float phase=Mathf.Clamp01(gameTime-serve);
+ dialDaily.localRotation=Quaternion.Euler(-62,0,0)*Quaternion.Euler(0,1080*(1-phase)*(1-phase),0);
+ packet.localPosition=new Vector3(0,.58f+Mathf.Sin(phase*Mathf.PI)*.55f,1.22f);
+ packet.localRotation=Quaternion.Euler(0,0,360*phase);
  float u=gameTime-drawAt;
  float wave=(shake>0||u<.6f||gameTime-serve<1)?Mathf.Sin(gameTime*21):0;
  bucket.localRotation=Quaternion.Euler(0,0,wave*16);

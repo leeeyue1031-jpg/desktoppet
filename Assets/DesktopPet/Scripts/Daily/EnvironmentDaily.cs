@@ -7,7 +7,7 @@ public partial class DesktopInputActivity {
 [Serializable] class Place {public string name,country,admin1;public double latitude,longitude;}
 [Serializable] class Forecast {public Sky current;}
 [Serializable] class Sky {public float temperature_2m,wind_speed_10m;public int weather_code;}
-Place[] places;string query="",statusSky="",scheduleEdit;bool fetching;double retry,ambientAt;int segment,erase=-1;
+Place[] places;[NonSerialized] public bool simulateOffline;string query="",statusSky="",scheduleEdit;bool fetching;double retry,ambientAt;int segment,erase=-1;
 static readonly string[] slots="晨起伸展 上午陪伴 午餐时间 午后小憩 下午茶 晚餐时间 晚间放松 夜深啦".Split();
 static readonly string[] clearLabels="统计 手账 签文 饮食 成长 天气".Split();
 public static string Festival(DateTime date){
@@ -27,6 +27,9 @@ System.Collections.IEnumerator Fetch(bool search){
 System.Collections.IEnumerator RequestSky(bool search){
  fetching=true;statusSky="连接中";retry=Clock+900;
  string url=search?"https://geocoding-api.open-meteo.com/v1/search?count=3&language=zh&name="+UnityEngine.Networking.UnityWebRequest.EscapeURL(query):FormattableString.Invariant($"https://api.open-meteo.com/v1/forecast?latitude={diary.lat}&longitude={diary.lon}&current=temperature_2m,weather_code,wind_speed_10m");
+ #if UNITY_EDITOR
+ if(dailyPreview && simulateOffline)url="https://127.0.0.1:1/";
+ #endif
  using var req=UnityEngine.Networking.UnityWebRequest.Get(url);req.timeout=9;
  yield return req.SendWebRequest();fetching=false;if(!diary.online)yield break;
  statusSky="暂不可用 · 保留缓存";
@@ -45,6 +48,7 @@ void Climate(){
  if(DailyLedger.Date(diary.rows[0].date).AddYears(1)==local.Date)Today.festival+=" 一周年";
  int minutes=local.Hour*60+local.Minute;segment=7;int i=0;
  foreach(var s in diary.schedule.Split()){if(int.TryParse(s,out int n)&&minutes>=n)segment=i;i++;}
+ if(diary.online&&diary.fetched>0&&new DateTime(diary.fetched,DateTimeKind.Utc).ToLocalTime().Date==local.Date)Today.weather=diary.cache;
  if(diary.online&&diary.city!=""&&Clock>retry&&DateTime.UtcNow.Ticks-diary.fetched>TimeSpan.TicksPerHour)StartCoroutine(Fetch(false));
  if(dailyPreview||PlayingGames||locked||heldPet||settings||listening||!autonomous||creator&&creator.editing||Mode!=PetActivityMode.Idle||action!="Idle"||Clock<ambientAt||sessions.Now-lastInput<10)return;
  ambientAt=Clock+120;
@@ -76,7 +80,7 @@ void WeatherView(){
  }
  if(erase==0){Array.Clear(diary.baseline,0,10);diary.previousKeys=0;diary.previousTime=0;diary.streak=diary.record=0;diary.Break();totals=new Totals();SaveCompanion();}
  if(erase==2)Tell("今日签保留，避免重复抽取");
- if(erase==3){diary.dishes.Clear();SeedMeals(diary);result=editingFood=null;}
+ if(erase==3){diary.chosen="";diary.dishes.Clear();SeedMeals(diary);result=editingFood=null;}
  if(erase==4){RefreshGrowth();for(int i=0;i<10;i++)diary.baseline[i]+=levelsDaily[i];diary.baseline[7]=0;diary.streak=diary.record=0;diary.earned.Clear();diary.disabled.Clear();}
  if(erase==5){diary.online=false;diary.city=diary.cache="";diary.lat=diary.lon=0;diary.fetched=0;}
  erase=-1;SaveDaily(true);}

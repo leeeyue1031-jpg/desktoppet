@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 public partial class DesktopInputActivity {
  public bool dailyPreview;
- public DailyLedger diary;
+ [NonSerialized] public DailyLedger diary;
  DateTime local;
  double climateAt;
  double saveDailyAt,lockAt;
@@ -38,7 +38,7 @@ public partial class DesktopInputActivity {
   if(Clock>=lockAt){lockAt=Clock+1;var h=OpenInputDesktop(0,false,1);locked=h==IntPtr.Zero;if(!locked)CloseDesktop(h);}
   #endif
   local=DateTime.Now;if(Today.date!=DailyLedger.Id(local)){Today.story=Story(Today);diary.Day(local);SaveDaily();}
-  if(!locked)diary.Tick(Time.unscaledDeltaTime,Clock,listening&&musicEnabled,tabletEnabled&&tipDown&&!simulatedDrawing,padEnabled&&connected&&(buttons!=0||stickL!=Vector2.zero||stickR!=Vector2.zero||triggerL>0||triggerR>0));
+  if(!locked&&!diary.off)diary.Tick(Time.unscaledDeltaTime,Clock,listening&&musicEnabled,tabletEnabled&&tipDown&&!simulatedDrawing,padEnabled&&connected&&(buttons!=0||stickL!=Vector2.zero||stickR!=Vector2.zero||triggerL>0||triggerR>0));
   else diary.Break();
   if(Counting&&Clock>=growthAt){growthAt=Clock+3;RefreshGrowth();}
   if(Clock>=climateAt){climateAt=Clock+2;Climate();}
