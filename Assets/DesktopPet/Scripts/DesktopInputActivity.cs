@@ -139,6 +139,6 @@ public partial class DesktopInputActivity : MonoBehaviour
         motion[4].Show(musicEnabled && wear && buds,dt);
         motion[5].Show(Active(M.Tablet),dt);
     }
-    void LateUpdate(){ShadeHands();if(PlayingGames)GameLate();else if(!suspended){Pose();if(lab&&!typingPreview)LabCamera();TypeView();}ApplyCollection();}
+    void LateUpdate(){if(PlayingGames)GameLate();else if(!suspended){Pose();if(lab&&!typingPreview)LabCamera();TypeView();}ApplyCollection();}
     void OnGUI(){if(PlayingGames)DrawGames();else if(!suspended){if(typingPreview)TypingPanel();else Panel();TypeFeedback();CollectionHud();if(chestPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"宝箱"))BagPage(0);else if(dailyPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"日常手账"))DailyOpen(0);if(miniPreview && GUI.Button(new Rect(Screen.width*.45f,8,128,40),"小游戏"))OpenGames();}}
 }

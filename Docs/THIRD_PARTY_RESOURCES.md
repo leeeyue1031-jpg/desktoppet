@@ -53,3 +53,8 @@ KuroCat 仍作为技术参考，沿用现有 KUROCAT_REFERENCE.md。没有新增
 ## 打字和宝箱
 
 参考 [KuroCat 研究](References/KUROCAT_TYPING_RESEARCH.md)、[Unity ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html)。搜索 [Asset Store Simple Low Poly Keys](https://assetstore.unity.com/packages/3d/props/tools/simple-low-poly-keys-3digitalis-231162)、[OpenUPM Inventory System](https://openupm.com/packages/com.arman.inventory-system/)、[GitHub Scriptable Objects](https://github.com/chark/unity-scriptable-objects) 和 Unity UPM 方案。未完成所有候选的再分发授权与移动兼容确认，未导入。键盘、礼箱、花钿复用本工程 PlayTable 圆角网格和原有 CC0 提示音，无新增运行包、插件或外部分发字体。仅 Windows Built-In 测试。
+
+
+## 键盘朝向与低频律动
+
+现有媒体探针扩展参考 https://github.com/naudio/NAudio (MIT) 的 WASAPI loopback 与 https://github.com/keijiro/Lasp (Unlicense) 的音频响应思路。保留 Windows 系统 COM 接口与现有独立进程，未引入新包。

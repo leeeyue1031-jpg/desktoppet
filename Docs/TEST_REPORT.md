@@ -99,3 +99,8 @@ Unity 6000.0.25f1c1 在原工程 Play Mode 运行。运行时程序集编译成�
 - 本地 Builds/DesktopPet-Typing-Win64.zip 校验 181 项，SHA256 F3CC956912C2220C0E7D791A4CE9FEA2D56EA7AA71D84D5F73E234133ED88F26。
 
 4.2 专项验收使用 TypingPersistenceCheck.Write 与 Reload 两个独立 Editor 进程。复制当前工程配置作为临时资产，在打字预览 Play 中通过 SerializedObject 修改构图，检查相机投影、俯角和键盘实测角度，调用与保存按钮相同的 SaveProfile。退出后重新启动 Unity，核对 5 个值全部一致。核对 GUID 后清理临时副本。正式资产未修改。验证走序列化与保存接口，未用鼠标逐个拖动滑块。原始结果见 [独立进程日志摘录](Validation/Typing/persistence.txt)。
+
+
+## 键盘朝向与低频律动
+
+Unity 6000.0.25f1c1 运行 TypingReview.CommandLine，合成输入原始结果见 Validation/Typing/review.log，本地 Logs/NewTyping.log。打开 TypingPreview 进入播放，交替按 A 和 L 查看键盘及爪色。PetMedia 编译有 CS1701 引用警告。Windows 默认输出 48 kHz 单声道测试音，约 40 ms 轮询，90 Hz [0,0,0,66,133,135,134,136,134,133,133,135,136,134]，3000 Hz [134,17,0,7,8,8,8,8,8,8,8,8,8,8]，静音 [8,1,0,0,0,0,0,0,0,0,0,0,0,0]。未复测真实按键与播放器端到端。打开设备实验室真实模式，播放支持的播放器并查看系统混音低频提示，暂停应回正。仅支持浮点混音，其他程序声音可干扰。

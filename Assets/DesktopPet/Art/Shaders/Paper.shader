@@ -9,7 +9,7 @@ Shader "DesktopPet/Paper" {
  #include "AnimalCoat.cginc"
  struct Input {float4 vertex:POSITION;float3 normal:NORMAL;float2 uv:TEXCOORD0;float2 depth:TEXCOORD1;};
  struct Out {float4 pos:SV_POSITION;float shade:TEXCOORD0;float3 rest:TEXCOORD1;};
- float _TypingShade; float4 _Color,_BaseTint,_Second,_Mark,_FeatureTint[5],_Layout[5],_Feature[5]; float4 _Gaze;
+ float4 _Color,_BaseTint,_Second,_Mark,_FeatureTint[5],_Layout[5],_Feature[5]; float4 _Gaze;
  float _Part,_Coat;
  sampler2D _Atlas, _DecorationAtlas;
  float4 _Badge,_BadgeTint,_AccessoryOffset;
@@ -56,7 +56,6 @@ Shader "DesktopPet/Paper" {
        c=paint(c,float2(i.rest.x,i.rest.z),2,float2(0,1.406),float2(.295,.18));
        c=paint(c,q,3,float2(.55,1.395),float2(.20,.16));
     }
-    if(_Part==5)c*=lerp(float3(1,1,1),float3(.96,.76,.67),_TypingShade);
     return fixed4(c*i.shade,1);
  }
  ENDCG

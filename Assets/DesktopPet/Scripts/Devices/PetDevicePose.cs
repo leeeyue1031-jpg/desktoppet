@@ -77,7 +77,7 @@ public partial class DesktopInputActivity
         if(tune==null)motion[0].root.position=new Vector3(both?-.22f:0,.39f+height,.67f+front);
         else if(motion[0].Weight>0){
             var keyboard=motion[0].root;
-            keyboard.SetPositionAndRotation(new Vector3(tune.offset+(both?-.24f:0),tune.height+height,tune.front+front),Quaternion.Euler(tune.tilt,0,0));
+            keyboard.SetPositionAndRotation(new Vector3(tune.offset+(both?-.24f:0),tune.height+height,tune.front+front),KeyDeck.FacingPet(tune.tilt));
             keyboard.localScale*=tune.scale*(both?.82f:1);
         }
         motion[1].root.position=new Vector3((both?.88f:.51f)+mouseTravel.x,.34f+height,.56f+front+mouseTravel.y);
@@ -134,10 +134,10 @@ public partial class DesktopInputActivity
             var beat=beats[side];float strike=tune==null?beat.Amount(sessions.Now):0;
             at=motion[0].root.position+new Vector3(sign*.36f,.345f,0);
             if(deck!=null){
-                int playerSide=right?0:1;
+                int playerSide=right?1:0;
                 var b=beats[playerSide];
-                var neutral=deck.Root.TransformPoint(sign*.435f,.12f,0);
-                bool exact=tune.precise&&!tune.privacy&&b.cap>0;
+                var neutral=deck.Root.TransformPoint(-sign*.435f,.12f,0);
+                bool exact=!tune.privacy&&b.cap>0;
                 Vector3 target=exact?deck.Find(b.cap,playerSide).Contact:neutral;
                 at=Vector3.Lerp(neutral,target,Mathf.Clamp01(b.impact*2+b.height*5));
                 at+=deck.Root.up*Mathf.Lerp(.22f,.088f,b.impact)+Vector3.up*b.height;
@@ -173,7 +173,7 @@ public partial class DesktopInputActivity
     partial void Pose(){
         foreach(var j in joints)j.Save();
         float t=sessions.Now;
-        groove=Mathf.Lerp(groove,listening && musicEnabled?Mathf.Sin(t*5):0,1-Mathf.Exp(-dt*10));
+        groove=Mathf.Lerp(groove,MusicMotion(Time.realtimeSinceStartup),1-Mathf.Exp(-dt*10));
         LivingPose();
         if(diary!=null && diary.online && autonomous && Mode==M.Idle && !heldPet && !settings && !listening && action=="Idle" && Today.weather.StartsWith("大风")){
             float breeze=Mathf.Sin(5*t)*9;

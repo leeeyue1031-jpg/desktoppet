@@ -69,7 +69,7 @@ void DisplayBag(){
  if(section==1||section==2||section==4){
  EnsureDeck();
  deck.Root.gameObject.SetActive(item!=null);if(item!=null)deck.Animate(.1f,tune,pushed);
- deck.Root.SetPositionAndRotation(new Vector3(tune.offset,tune.height,1),Quaternion.Euler(tune.tilt,0,0));deck.Root.localScale=Vector3.one*.81f*tune.scale;
+ deck.Root.SetPositionAndRotation(new Vector3(tune.offset,tune.height,1),KeyDeck.FacingPet(tune.tilt));deck.Root.localScale=Vector3.one*.81f*tune.scale;
  }else if(deck!=null)deck.Root.gameObject.SetActive(false);
   
  if(!show)return;

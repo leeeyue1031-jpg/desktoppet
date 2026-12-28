@@ -26,7 +26,7 @@ public class TypingProfile:ScriptableObject {
   [InspectorName("身体联动"),Range(0,1.5f)]public float body;
   [InspectorName("展开耗时"),Range(.04f,.2f)]public float appear;
   [InspectorName("空闲收起秒数"),Range(1,10)]public float idle;
-  public bool privacy,letters,glow,sink,bubble,precise,mini,effects,sound,hide;
+  public bool privacy,letters,glow,bubble,mini,effects,sound,hide;
   public Values Copy()=>(Values)MemberwiseClone();
  }
  [InspectorName("构图与动作参数")] public Values settings;

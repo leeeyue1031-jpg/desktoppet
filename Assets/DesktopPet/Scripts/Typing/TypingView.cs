@@ -13,16 +13,6 @@ public partial class DesktopInputActivity {
    catch(System.ArgumentException){tune=typingProfile.settings.Copy();}
   }
  }
- MaterialPropertyBlock pawShade;
- float lastShade;
- void ShadeHands(){
-  float shade=tune==null||PlayingGames||suspended?0:motion[0].Weight;
-  if(shade==0&&lastShade==0)return;
-  lastShade=shade;pawShade??=new MaterialPropertyBlock();
-  foreach(var hand in paws)if(hand){
-   hand.GetPropertyBlock(pawShade);pawShade.SetFloat("_TypingShade",shade);hand.SetPropertyBlock(pawShade);
-  }
- }
  void TypeView(){
   if(tune==null)return;
   var cam=GetComponent<Camera>();

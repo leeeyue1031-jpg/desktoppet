@@ -22,7 +22,7 @@ void TypeFeedback(){
  if(Event.current.type!=EventType.Repaint)return;
  var p=GetComponent<Camera>().WorldToScreenPoint(deck.Root.position);
  if(!tune.privacy&&tune.bubble&&bubbleName!=null){
- var r=BoxAt(p.x+(bubbleSide==0?-1:1)*Screen.height*.27f,Screen.height-p.y-Screen.height*.19f,64,28);
+ var r=BoxAt(p.x+(bubbleSide==0?1:-1)*Screen.height*.27f,Screen.height-p.y-Screen.height*.19f,64,28);
  Card(r,Lemon);GUI.Label(r,bubbleName,new GUIStyle(GUI.skin.label){alignment=TextAnchor.MiddleCenter,normal={textColor=InkMini},fontStyle=FontStyle.Bold});
  }
  if(tune.effects&&fxAt>sessions.Now)for(int s=-1;s<=1;s+=2)Dot(p.x+s*Screen.height*.31f,Screen.height-p.y-36+120*(fxAt-sessions.Now),6,Lemon);
@@ -84,7 +84,7 @@ void TypeSettings(float x,float y,float w){
  if(TB(x,y,w,blocked?title+" · 已屏蔽":title,flag&&!blocked)&&!blocked)flag=!flag;y+=45;
  }
  FlagButton("隐私模式",ref tune.privacy);FlagButton("显示字母",ref tune.letters);FlagButton("按键高亮",ref tune.glow,true);
- FlagButton("按键气泡",ref tune.bubble,true);FlagButton("键帽下沉",ref tune.sink,true);FlagButton("精确追踪",ref tune.precise,true);
+ FlagButton("按键气泡",ref tune.bubble,true);
  FlagButton("迷你键盘",ref tune.mini);FlagButton("打字星光",ref tune.effects);FlagButton("打字音效",ref tune.sound);
  FlagButton("自动收起",ref tune.hide);
  for(int i=0;i<3;i++)if(TB(x+i*w/3,y,w/3-4,"ABC"[i].ToString())){

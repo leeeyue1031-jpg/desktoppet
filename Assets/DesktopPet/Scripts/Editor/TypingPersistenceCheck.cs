@@ -72,7 +72,7 @@ public static class TypingPersistenceCheck
                     var deck=(KeyDeck)typeof(DesktopInputActivity).GetField("deck",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(d);
                     var camera=d.GetComponent<Camera>();
                     if(!camera.orthographic || Mathf.Abs(camera.transform.forward.y+Mathf.Sin(8.5f*Mathf.Deg2Rad))>.001f||
-                        Mathf.Abs(deck.Root.eulerAngles.x-31.5f)>.001f)throw new Exception("Live values not applied");
+                        Mathf.Abs(Vector3.Angle(deck.Root.up,Vector3.up)-31.5f)>.001f)throw new Exception("Live values not applied");
                     if(!TypingInspector.SaveProfile(copy))throw new IOException("Asset dirty after save");
                     Debug.Log("PROFILE PASS live camera and deck, saved during Play");
                     SessionState.SetInt(Flag+"rc",0);

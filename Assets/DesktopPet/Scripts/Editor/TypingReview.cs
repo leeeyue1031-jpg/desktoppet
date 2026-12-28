@@ -82,7 +82,7 @@ public static class TypingReview
         var v=d.typingProfile.settings.Copy();Set(d,"tune",v);
         Snap("controls");yield return new WaitForSecondsRealtime(.25f);
         Set(d,"cleanType",true);Snap("idle");yield return new WaitForSecondsRealtime(.24f);
-        v.idle=1;v.privacy=false;v.precise=v.sink=v.glow=v.bubble=true;
+        v.idle=1;v.privacy=false;v.glow=v.bubble=true;
         for(int i=0;i<3;i++){
             var src=d.comparisons[i].settings;
             v.pitch=src.pitch;v.yaw=src.yaw;v.face=src.face;

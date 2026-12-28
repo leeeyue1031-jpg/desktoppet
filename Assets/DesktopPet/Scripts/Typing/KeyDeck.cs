@@ -4,6 +4,7 @@ using PetGames;
 
 // The actor looks along +Z. Screen left is positive world X.
 public sealed class KeyDeck {
+ public static Quaternion FacingPet(float tilt)=>Quaternion.Euler(tilt,0,0)*Quaternion.AngleAxis(180,Vector3.up);
  public class Cap {
   public int vk;
   public Transform key;
@@ -72,7 +73,7 @@ public sealed class KeyDeck {
   foreach(var c in all){
    bool held=down[c.vk];c.pulse=Mathf.Max(0,c.pulse-dt);
    bool press=!t.privacy&&(held||c.pulse>0);
-   c.travel=t.privacy?0:Mathf.MoveTowards(c.travel,press&&t.sink?1:0,dt*22);
+   c.travel=t.privacy?0:Mathf.MoveTowards(c.travel,press?1:0,dt*22);
    var p=c.key.localPosition;p.y=.089f-c.travel*t.depth;c.key.localPosition=p;
    c.mesh.sharedMaterial=press&&t.glow?lit:c.rest;
    c.legend.gameObject.SetActive(t.letters);

@@ -31,9 +31,7 @@ public sealed class TypingInspector : Editor
             using (new EditorGUI.DisabledScope(values.FindPropertyRelative("privacy").boolValue))
             {
                 Toggle("glow","高亮按键");
-                Toggle("sink","键帽下沉");
                 Toggle("bubble","按键气泡");
-                Toggle("precise","精确追踪");
             }
             Toggle("mini","迷你键盘");
             Toggle("effects","打字特效");

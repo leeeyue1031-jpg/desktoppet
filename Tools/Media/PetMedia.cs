@@ -34,13 +34,27 @@ class PetMedia {
     }
     static int Main(){
         string line;
+        BassMeter meter=null;
         while((line=Console.ReadLine())!=null){
+            if(line=="?"){
+                try{
+                    if(meter==null){meter=new BassMeter();meter.Open();}
+                    Console.WriteLine(meter.Read());
+                }catch{
+                    if(meter!=null)meter.Dispose();
+                    meter=null;
+                    Console.WriteLine(-1);
+                }
+                continue;
+            }
             try {var parts=line.Split('|');
                 int music=Read(parts[0].Split(';'));
+                if((music!=3 || parts.Length<3) && meter!=null){meter.Dispose();meter=null;}
                 if(parts.Length==1)Console.WriteLine(music);
                 else Console.WriteLine(music+"|"+Read(parts[1].Split(';')));}
             catch{Console.WriteLine(-1);}
         }
+        if(meter!=null)meter.Dispose();
         return 0;
     }
 }

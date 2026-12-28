@@ -147,7 +147,7 @@ public partial class DesktopInputActivity
             rightScroll=GUILayout.BeginScrollView(rightScroll);
             L(simulate?"模拟输入 · 非真机":"真实设备 · 本机");
             L(Activity+(wear?(buds?" + 耳塞":" + 耳机"):""));
-            L("音乐 · "+(simulate?new[]{"关闭","打开","暂停","播放"}[Mathf.Clamp(playback,0,3)]:audioInfo));
+            L("音乐 · "+(simulate?new[]{"关闭","打开","暂停","播放"}[Mathf.Clamp(playback,0,3)]:audioInfo+bassInfo));
             L("手柄 · "+(connected?"已连接":"未连接")+"   "+(buttons==0?"":"按下"));
             L(Active(M.Tablet)?(simulatedDrawing?"模拟绘画 · 无压感":(simulate?"模拟笔":"Unity Pen")+"  "+pressure.ToString("P0"))+(tipDown?" 落笔":" 抬笔"):"笔 · 待机");
             L((paused?"已暂停":speed<1?"慢放":"播放中")+"  ·  "+(listening?"律动":"呼吸"));
